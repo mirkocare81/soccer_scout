@@ -13,27 +13,27 @@
     "Matteo Bignotti": {
       "ruolo": "Terzino (TS/TD)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Matteo_Bignotti.jpg"
     },
     "Gabriele Buttarelli": {
       "ruolo": "Esterno (EST)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Gabriele_Buttarelli.jpg"
     },
     "Lorenzo Carè": {
-      "ruolo": "Difensore centrale (DC)",
+      "ruolo": "Portiere (POR)",
       "partite": {},
       "foto_path": "player_photos/Lorenzo_Car.jpg"
     },
     "Antonio Cavuoto": {
-      "ruolo": "Centrocampista (CEN)",
+      "ruolo": "Portiere (POR)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Antonio_Cavuoto.jpg"
     },
     "Andrea Comai": {
       "ruolo": "Esterno (EST)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Andrea_Comai.jpg"
     },
     "Edoardo Cominelli": {
       "ruolo": "Portiere (POR)",
@@ -43,12 +43,12 @@
     "Samuele Cullè": {
       "ruolo": "Portiere (POR)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Samuele_Cull.jpg"
     },
     "Michele Felice": {
       "ruolo": "Centrocampista (CC)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Michele_Felice.jpg"
     },
     "Alessandro Grande": {
       "ruolo": "Centrocampista (CC)",
@@ -76,24 +76,24 @@
       "foto_path": null
     },
     "Mario Montanari": {
-      "ruolo": "Difensore centrale (DC)",
+      "ruolo": "Portiere (POR)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Mario_Montanari.jpg"
     },
     "Giovanni Porricelli": {
-      "ruolo": "Difensore centrale (DC)",
+      "ruolo": "Portiere (POR)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Giovanni_Porricelli.jpg"
     },
     "Nicolò Scuri": {
-      "ruolo": "Difensore centrale (DC)",
+      "ruolo": "Portiere (POR)",
       "partite": {},
       "foto_path": null
     },
     "Pietro Sguaizer": {
       "ruolo": "Attaccante (ATT)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Pietro_Sguaizer.jpg"
     },
     "Filippo Tobanelli": {
       "ruolo": "Centrocampista (CC)",
@@ -103,12 +103,12 @@
     "Daniele Tonni": {
       "ruolo": "Esterno (EST)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Daniele_Tonni.jpg"
     },
     "Francesco Vita": {
       "ruolo": "Centrocampista (CC)",
       "partite": {},
-      "foto_path": null
+      "foto_path": "player_photos/Francesco_Vita.jpg"
     },
     "Marco Cau": {
       "ruolo": "Portiere (POR)",
@@ -1905,7 +1905,7 @@
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
     }
   },
-  "partita_attiva": "S.Carlo Rezzato (08/11/2026)",
+  "partita_attiva": "Imperia Rezzato (28/11/2026)",
   "ui_theme": {
     "bg_main": "#070d19",
     "bg_card": "#0f172a",
@@ -1930,7 +1930,8 @@
       "📊 Grafici & Analisi Visiva",
       "⚖️ Confronto Giocatori",
       "🟨 Fair Play",
-      "🎬 Altri Video"
+      "🎬 Altri Video",
+      "🏅 MVP"
     ],
     "schede_attive": [
       "📋 Setup Partite & Formazioni",
@@ -1949,8 +1950,8 @@
   },
   "statistiche_accessi": {
     "Mirko": {
-      "count": 21,
-      "ultimo_accesso": "30/11/2026 09:52"
+      "count": 22,
+      "ultimo_accesso": "30/11/2026 11:16"
     },
     "Mr. Alessandro": {
       "count": 3,
