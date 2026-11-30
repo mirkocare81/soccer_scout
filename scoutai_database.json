@@ -1722,7 +1722,7 @@
           "gestione_palla": "Altalenante",
           "gol_fatti": 0,
           "assist": 0,
-          "errori_gravi": 1,
+          "errori_gravi": 0,
           "ammonito": false,
           "espulso": false
         },
@@ -1766,7 +1766,7 @@
           "gestione_palla": "Altalenante",
           "gol_fatti": 0,
           "assist": 0,
-          "errori_gravi": 0,
+          "errori_gravi": 1,
           "ammonito": false,
           "espulso": false
         },
@@ -1795,7 +1795,7 @@
         "Pietro Sguaizer": {
           "ruolo_campo": "AT",
           "minuti": 65,
-          "impatto_partita": "Ordinato",
+          "impatto_partita": "Sottotono",
           "gestione_palla": "Pulita",
           "gol_fatti": 1,
           "assist": 0,
@@ -1941,6 +1941,7 @@
       "📈 Riepilogo Squadra",
       "⚖️ Confronto Giocatori",
       "📊 Grafici & Analisi Visiva",
+      "🏅 MVP",
       "🟨 Fair Play",
       "👤 Gestione Rosa",
       "🎨 Editor Grafica"
