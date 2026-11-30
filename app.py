@@ -38,7 +38,7 @@ st.set_page_config(
 )
 
 # =====================================================================
-# COSTANTI RUOLI, AREE DI GIOCO, PARAMETRI SNELLI & UTENTI HOME
+# COSTANTI RUOLI, AREE DI GIOCO, PARAMETRI SNELLI (2 DECIMALI) & UTENTI HOME
 # =====================================================================
 RUOLI_DIFENSORI = ["TS", "DC", "TD"]
 RUOLI_CENTROCAMPISTI = ["CDC", "CC", "TQ"]
@@ -47,46 +47,46 @@ TUTTI_RUOLI_MOVIMENTO = RUOLI_DIFENSORI + RUOLI_CENTROCAMPISTI + RUOLI_ATTACCANT
 
 OPZIONI_IMPATTO_PARTITA = ["Decisivo", "Positivo", "Ordinato", "Sottotono", "In difficoltà"]
 DELTA_IMPATTO_PARTITA = {
-    "Decisivo": 0.9,
-    "Positivo": 0.5,
-    "Ordinato": 0.1,
-    "Sottotono": -0.4,
-    "In difficoltà": -0.8,
+    "Decisivo": 0.90,
+    "Positivo": 0.50,
+    "Ordinato": 0.10,
+    "Sottotono": -0.40,
+    "In difficoltà": -0.80,
 }
 SCALA_IMPATTO_PARTITA = {
-    "Decisivo": 2.0,
-    "Positivo": 1.0,
-    "Ordinato": 0.0,
-    "Sottotono": -1.0,
-    "In difficoltà": -2.0,
+    "Decisivo": 2.00,
+    "Positivo": 1.00,
+    "Ordinato": 0.00,
+    "Sottotono": -1.00,
+    "In difficoltà": -2.00,
 }
 
 OPZIONI_GESTIONE_PALLA = ["Dominante", "Pulita", "Altalenante", "Imprecisa"]
 DELTA_GESTIONE_PALLA = {
-    "Dominante": 0.6,
-    "Pulita": 0.3,
-    "Altalenante": -0.1,
-    "Imprecisa": -0.5,
+    "Dominante": 0.60,
+    "Pulita": 0.30,
+    "Altalenante": -0.10,
+    "Imprecisa": -0.50,
 }
 SCALA_GESTIONE_PALLA = {
-    "Dominante": 2.0,
-    "Pulita": 1.0,
-    "Altalenante": -0.5,
-    "Imprecisa": -2.0,
+    "Dominante": 2.00,
+    "Pulita": 1.00,
+    "Altalenante": -0.50,
+    "Imprecisa": -2.00,
 }
 
 OPZIONI_SICUREZZA_PORTIERE = ["Dominante", "Affidabile", "Altalenante", "Insicuro"]
 DELTA_SICUREZZA_PORTIERE = {
-    "Dominante": 0.7,
-    "Affidabile": 0.3,
-    "Altalenante": -0.2,
-    "Insicuro": -0.7,
+    "Dominante": 0.70,
+    "Affidabile": 0.30,
+    "Altalenante": -0.20,
+    "Insicuro": -0.70,
 }
 SCALA_SICUREZZA_PORTIERE = {
-    "Dominante": 2.0,
-    "Affidabile": 1.0,
-    "Altalenante": -0.5,
-    "Insicuro": -2.0,
+    "Dominante": 2.00,
+    "Affidabile": 1.00,
+    "Altalenante": -0.50,
+    "Insicuro": -2.00,
 }
 
 # Coordinate percentuali sul campo (x: 0=sinistra, 100=destra; y: 0=attacco alto, 100=porta propria basso)
@@ -157,24 +157,24 @@ STILI_TATTICI_OPZIONI = [
 PESI_AREA_GIOCO = {
     "DIFENSORE": {
         "etichetta": "Difesa",
-        "impatto": 1.4,
-        "gestione": 1.5,
-        "assist": 0.8,
-        "errori": 1.4,
+        "impatto": 1.40,
+        "gestione": 1.50,
+        "assist": 0.80,
+        "errori": 1.40,
     },
     "CENTROCAMPISTA": {
         "etichetta": "Centrocampo",
-        "impatto": 1.3,
-        "gestione": 1.4,
-        "assist": 1.1,
-        "errori": 1.2,
+        "impatto": 1.30,
+        "gestione": 1.40,
+        "assist": 1.10,
+        "errori": 1.20,
     },
     "ATTACCANTE": {
         "etichetta": "Attacco",
-        "impatto": 1.4,
-        "gestione": 0.8,
-        "assist": 1.3,
-        "errori": 0.8,
+        "impatto": 1.40,
+        "gestione": 0.80,
+        "assist": 1.30,
+        "errori": 0.80,
     },
 }
 
@@ -195,6 +195,15 @@ TUTTE_LE_SCHEDE_APP = [
 
 UTENTI_EXTRA_HOME = ["Mr Fabio", "Mirko", "Mr. Alessandro"]
 
+
+def fmt_dec2(val):
+    """Formatta un valore numerico con esattamente 2 decimali."""
+    try:
+        return f"{float(val):.2f}"
+    except Exception:
+        return "0.00"
+
+
 def ottieni_opzioni_accesso_home(db_giocatori):
     """Restituisce la lista utenti per la Home includendo Mr Fabio, Mirko, Mr. Alessandro e tutta la rosa."""
     nomi_rosa = list((db_giocatori or {}).keys())
@@ -205,6 +214,7 @@ def ottieni_opzioni_accesso_home(db_giocatori):
             opzioni.append(u_clean)
     return opzioni if opzioni else UTENTI_EXTRA_HOME.copy()
 
+
 def ottieni_profilo_home_attivo():
     """Restituisce il profilo selezionato all'accesso nella Home se disponibile."""
     return (
@@ -212,6 +222,7 @@ def ottieni_profilo_home_attivo():
         or st.session_state.get("ultimo_utente_home")
         or st.query_params.get("utente", "")
     )
+
 
 def sincronizza_client_localstorage(utente_da_salvare=None):
     """Salva su localStorage del client l'utente scelto oppure lo legge e aggiorna ?utente= al primo caricamento."""
@@ -248,6 +259,7 @@ def sincronizza_client_localstorage(utente_da_salvare=None):
             width=0,
         )
 
+
 def normalizza_impatto_partita(valore):
     val = str(valore or "").strip()
     if val in DELTA_IMPATTO_PARTITA:
@@ -260,6 +272,7 @@ def normalizza_impatto_partita(valore):
         "Pessima": "In difficoltà",
     }
     return mappa_vecchia.get(val, "Ordinato")
+
 
 def normalizza_gestione_palla(valore):
     val = str(valore or "").strip()
@@ -274,11 +287,13 @@ def normalizza_gestione_palla(valore):
     }
     return mappa_vecchia.get(val, "Pulita")
 
+
 def normalizza_sicurezza_portiere(valore):
     val = str(valore or "").strip()
     if val in DELTA_SICUREZZA_PORTIERE:
         return val
     return "Affidabile"
+
 
 def calcola_media_giudizio(valori, opzioni, scala):
     """Restituisce l'etichetta media su scala ordinata."""
@@ -290,6 +305,7 @@ def calcola_media_giudizio(valori, opzioni, scala):
     media_val = sum(valori_validi) / len(valori_validi)
     return min(opzioni, key=lambda k: abs(scala[k] - media_val))
 
+
 def estrai_fairplay_compat(d_p):
     """Estrae i flag booleani ammonito ed espulso da una prestazione giocatore."""
     if not isinstance(d_p, dict):
@@ -297,6 +313,7 @@ def estrai_fairplay_compat(d_p):
     amm = bool(d_p.get("ammonito", d_p.get("ammonizione", False)))
     esp = bool(d_p.get("espulso", d_p.get("espulsione", False)))
     return {"ammonito": amm, "espulso": esp}
+
 
 def get_macro_ruolo(ruolo_specifico):
     if ruolo_specifico in RUOLI_DIFENSORI:
@@ -307,8 +324,10 @@ def get_macro_ruolo(ruolo_specifico):
         return "ATTACCANTE"
     return "CENTROCAMPISTA"
 
+
 def get_etichetta_area(ruolo_specifico):
     return PESI_AREA_GIOCO[get_macro_ruolo(ruolo_specifico)]["etichetta"]
+
 
 def ruolo_default_da_rosa(ruolo_rosa_str):
     r = (ruolo_rosa_str or "").upper()
@@ -325,6 +344,7 @@ def ruolo_default_da_rosa(ruolo_rosa_str):
     if "TQ" in r:
         return "TQ"
     return "CC"
+
 
 def estrai_dati_movimento_compat(d_p):
     """Legge i parametri snelli mantenendo retrocompatibilità con eventuali dati storici."""
@@ -348,6 +368,7 @@ def estrai_dati_movimento_compat(d_p):
         "espulso": fp["espulso"],
     }
 
+
 def estrai_dati_portiere_compat(d_p):
     """Legge i parametri snelli del portiere mantenendo retrocompatibilità con dati storici."""
     sicurezza = normalizza_sicurezza_portiere(d_p.get("sicurezza_portiere", "Affidabile"))
@@ -366,6 +387,77 @@ def estrai_dati_portiere_compat(d_p):
         "ammonito": fp["ammonito"],
         "espulso": fp["espulso"],
     }
+
+
+def calcola_bonus_malus_2dec(p, is_portiere=False):
+    """
+    Restituisce un dizionario con i singoli bonus/malus e il totale bonus/malus
+    formattati a 2 decimali (round(..., 2)).
+    """
+    minuti_giocati = int(p.get("minuti", 0))
+    if minuti_giocati <= 0:
+        return {
+            "totale": 0.00,
+            "impatto_bm": 0.00,
+            "gestione_bm": 0.00,
+            "gol_bm": 0.00,
+            "assist_bm": 0.00,
+            "errori_bm": 0.00,
+            "espulsione_bm": 0.00,
+            "sicurezza_bm": 0.00,
+            "parate_bm": 0.00,
+            "gol_subiti_bm": 0.00,
+        }
+
+    fattore_tempo = min(1.0, max(0.35, minuti_giocati / 60.0))
+
+    if is_portiere:
+        dp = estrai_dati_portiere_compat(p)
+        sicurezza_bm = round(DELTA_SICUREZZA_PORTIERE.get(dp["sicurezza_portiere"], 0.00) * fattore_tempo, 2)
+        parate_bm = round(dp["parate_decisive"] * 0.50, 2)
+        gol_subiti_bm = round(-(dp["gol_subiti"] * 0.30), 2)
+        errori_bm = round(-(dp["errori_gravi"] * 1.00), 2)
+        espulsione_bm = -1.00 if dp["espulso"] else 0.00
+        totale = round(sicurezza_bm + parate_bm + gol_subiti_bm + errori_bm + espulsione_bm, 2)
+        return {
+            "totale": totale,
+            "impatto_bm": 0.00,
+            "gestione_bm": 0.00,
+            "gol_bm": 0.00,
+            "assist_bm": 0.00,
+            "errori_bm": errori_bm,
+            "espulsione_bm": espulsione_bm,
+            "sicurezza_bm": sicurezza_bm,
+            "parate_bm": parate_bm,
+            "gol_subiti_bm": gol_subiti_bm,
+        }
+
+    ruolo_campo = p.get("ruolo_campo", "CC")
+    macro_ruolo = get_macro_ruolo(ruolo_campo)
+    pesi = PESI_AREA_GIOCO[macro_ruolo]
+    dm = estrai_dati_movimento_compat(p)
+
+    impatto_bm = round((DELTA_IMPATTO_PARTITA.get(dm["impatto_partita"], 0.00) * pesi["impatto"]) * fattore_tempo, 2)
+    gestione_bm = round((DELTA_GESTIONE_PALLA.get(dm["gestione_palla"], 0.00) * pesi["gestione"]) * fattore_tempo, 2)
+    gol_bm = round(dm["gol_fatti"] * 1.00, 2)
+    assist_bm = round(dm["assist"] * (0.50 * pesi["assist"]), 2)
+    errori_bm = round(-(dm["errori_gravi"] * (0.60 * pesi["errori"])), 2)
+    espulsione_bm = -1.00 if dm["espulso"] else 0.00
+    totale = round(impatto_bm + gestione_bm + gol_bm + assist_bm + errori_bm + espulsione_bm, 2)
+
+    return {
+        "totale": totale,
+        "impatto_bm": impatto_bm,
+        "gestione_bm": gestione_bm,
+        "gol_bm": gol_bm,
+        "assist_bm": assist_bm,
+        "errori_bm": errori_bm,
+        "espulsione_bm": espulsione_bm,
+        "sicurezza_bm": 0.00,
+        "parate_bm": 0.00,
+        "gol_subiti_bm": 0.00,
+    }
+
 
 def valori_base_giocatore(nome_g, is_portiere, is_riserva, db_giocatori):
     """Restituisce i valori iniziali/azzerati per un giocatore nel modello snello e visivo."""
@@ -394,6 +486,7 @@ def valori_base_giocatore(nome_g, is_portiere, is_riserva, db_giocatori):
         "ammonito": False,
         "espulso": False,
     }
+
 
 def ripristina_parametri_partita(partita_sel, p_dati, db_giocatori):
     """Riporta ai valori base i parametri della partita senza modificare il ruolo già impostato."""
@@ -462,6 +555,7 @@ def ripristina_parametri_partita(partita_sel, p_dati, db_giocatori):
     st.session_state["partita_attiva"] = partita_sel
     salva_dati_su_disco()
 
+
 def parse_frazione(val_str):
     """Restituisce (numeratore, denominatore) da stringhe tipo '5/5' o '0/1'."""
     try:
@@ -471,6 +565,7 @@ def parse_frazione(val_str):
     except Exception:
         pass
     return 0, 0
+
 
 def hex_to_rgba(hex_color, alpha):
     """Converte un colore HEX (#rrggbb) in stringa rgba(r, g, b, alpha)."""
@@ -483,6 +578,7 @@ def hex_to_rgba(hex_color, alpha):
     alpha_clamped = max(0.0, min(1.0, float(alpha)))
     return f"rgba({r}, {g}, {b}, {alpha_clamped:.2f})"
 
+
 # =====================================================================
 # GESTIONE LOGO, IMMAGINE HOME, FOTO GIOCATORI, SICUREZZA & SYNC GITHUB
 # =====================================================================
@@ -491,8 +587,10 @@ HOME_IMAGE_PATH = "eagle.jpg" if os.path.exists("eagle.jpg") else ("eagle.png" i
 DB_FILE = "scoutai_database.json"
 PLAYER_PHOTOS_DIR = "player_photos"
 
+
 def _hash_pin(pin_str):
     return hashlib.sha256((pin_str or "").encode("utf-8")).hexdigest()
+
 
 def salva_foto_giocatore(nome_giocatore, uploaded_file):
     """Salva l'immagine caricata in player_photos/ e restituisce il percorso relativo."""
@@ -509,12 +607,14 @@ def salva_foto_giocatore(nome_giocatore, uploaded_file):
         f.write(uploaded_file.getbuffer())
     return file_path
 
+
 def ottieni_foto_valida(nome_giocatore, db_giocatori):
     """Restituisce il percorso della foto se esiste davvero su disco, altrimenti None."""
     foto_path = db_giocatori.get(nome_giocatore, {}).get("foto_path")
     if foto_path and os.path.exists(foto_path):
         return foto_path
     return None
+
 
 def costruisci_payload_database():
     """Restituisce il dizionario completo dello stato/database salvabile su disco o in backup JSON."""
@@ -530,6 +630,7 @@ def costruisci_payload_database():
         "categorie_video": st.session_state.get("categorie_video", ["Allenamenti", "Clip Tattiche", "Motivazione"]),
         "altri_video": st.session_state.get("altri_video", []),
     }
+
 
 def applica_payload_database(payload):
     """Applica un dizionario di backup/database validato allo session_state e lo salva su disco."""
@@ -585,6 +686,7 @@ def applica_payload_database(payload):
     salva_dati_su_disco()
     return True, f"Backup importato: {len(giocatori_imp)} giocatori e {len(partite_imp)} partite ripristinati."
 
+
 def _get_github_sync_cfg():
     """Legge la configurazione [github_sync] da st.secrets se presente e completa."""
     try:
@@ -608,12 +710,14 @@ def _get_github_sync_cfg():
         "branch": branch,
     }
 
+
 def _github_headers(token):
     return {
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
     }
+
 
 def _leggi_json_github(cfg):
     """Restituisce (payload_dict, sha_str) oppure (None, None) se il file non esiste ancora."""
@@ -635,6 +739,7 @@ def _leggi_json_github(cfg):
         return None, sha
     decoded_text = base64.b64decode(raw_b64).decode("utf-8")
     return json.loads(decoded_text), sha
+
 
 def _scrivi_json_github(cfg, payload_dict, commit_message="Aggiorna stato ScoutAI"):
     """Crea o aggiorna il file JSON su GitHub; in caso di 409/422 rilegge lo SHA più recente e ritenta."""
@@ -662,6 +767,7 @@ def _scrivi_json_github(cfg, payload_dict, commit_message="Aggiorna stato ScoutA
 
     resp.raise_for_status()
 
+
 def salva_dati_su_disco():
     """Salva lo stato in locale (se possibile) e lo sincronizza su GitHub se configurato in st.secrets."""
     data_to_save = costruisci_payload_database()
@@ -682,6 +788,7 @@ def salva_dati_su_disco():
         except Exception as e:
             print(f"Errore sincronizzazione GitHub: {e}")
 
+
 def carica_dati_da_disco():
     """Carica il JSON di stato da GitHub se configurato in st.secrets, con fallback al file locale."""
     gh_cfg = _get_github_sync_cfg()
@@ -700,6 +807,7 @@ def carica_dati_da_disco():
         except Exception:
             pass
     return None
+
 
 def inizializza_sicurezza_ruoli(dati_salvati):
     if "auth_config" not in st.session_state:
@@ -730,11 +838,13 @@ def inizializza_sicurezza_ruoli(dati_salvati):
     if "is_admin" not in st.session_state:
         st.session_state["is_admin"] = False
 
+
 def is_sola_lettura():
     """Restituisce True se l'utente corrente è in modalità lettura limitata (ragazzi)."""
     return (not st.session_state.get("is_admin", False)) and bool(
         st.session_state.get("auth_config", {}).get("read_only_boys", True)
     )
+
 
 def render_controllo_schede_ui(key_prefix="admin"):
     """Controllo condiviso per attivare/nascondere le schede da Pannello Admin o Editor Grafica."""
@@ -770,6 +880,7 @@ def render_controllo_schede_ui(key_prefix="admin"):
 
     return nuove_attive if nuove_attive else ["📈 Riepilogo Squadra"], bool(applica_admin)
 
+
 def estrai_youtube_id(url):
     if not url:
         return None
@@ -785,6 +896,7 @@ def estrai_youtube_id(url):
         return url
     return None
 
+
 def parse_data_partita(data_str):
     """Converte una stringa data in oggetto datetime per ordinamento sicuro."""
     for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
@@ -793,6 +905,7 @@ def parse_data_partita(data_str):
         except ValueError:
             continue
     return datetime.min
+
 
 # =====================================================================
 # INIZIALIZZAZIONE STATO TEMA & DATABASE
@@ -817,249 +930,6 @@ PRESET_TEMI = {
         "glow_intensity": 25, "glow_width": 14, "custom_css": ""
     },
 }
-
-
-# =====================================================================
-# CALCOLO TOP 3 PARTITA, MVP PARTITA & MVP STAGIONE (LOGICA TOP 3)
-# =====================================================================
-def _calcola_voto_giocatore_partita_top3(nome_giocatore, d_p, db_giocatori):
-    """Calcola un voto numerico (4.0 - 10.0) a partire dai parametri di gara per la TOP 3."""
-    if not isinstance(d_p, dict):
-        return None
-    if int(d_p.get("minuti", 0)) <= 0:
-        return None
-
-    ruolo_campo = d_p.get("ruolo_campo") or ruolo_default_da_rosa(
-        (db_giocatori or {}).get(nome_giocatore, {}).get("ruolo", "")
-    )
-    is_portiere = (ruolo_campo == "POR") or ("sicurezza_portiere" in d_p) or ("parate_decisive" in d_p)
-
-    voto = 6.0
-    if is_portiere:
-        p = estrai_dati_portiere_compat(d_p)
-        voto += DELTA_SICUREZZA_PORTIERE.get(p["sicurezza_portiere"], 0.0)
-        voto += min(p["parate_decisive"] * 0.25, 1.5)
-        voto -= p["gol_subiti"] * 0.35
-        voto -= p["errori_gravi"] * 0.60
-    else:
-        m = estrai_dati_movimento_compat(d_p)
-        area = get_macro_ruolo(ruolo_campo)
-        pesi = PESI_AREA_GIOCO.get(area, PESI_AREA_GIOCO["CENTROCAMPISTA"])
-
-        voto += DELTA_IMPATTO_PARTITA.get(m["impatto_partita"], 0.0) * (pesi["impatto"] / 1.3)
-        voto += DELTA_GESTIONE_PALLA.get(m["gestione_palla"], 0.0) * (pesi["gestione"] / 1.4)
-        voto += m["gol_fatti"] * 0.80
-        voto += m["assist"] * 0.50 * (pesi["assist"] / 1.1)
-        voto -= m["errori_gravi"] * 0.50 * (pesi["errori"] / 1.2)
-
-    fp = estrai_fairplay_compat(d_p)
-    if fp["espulso"]:
-        voto -= 1.00
-
-    return max(4.0, min(10.0, round(voto, 2)))
-
-
-def _estrai_contributi_giocatore_partita_top3(nome_giocatore, d_p, db_giocatori):
-    """Restituisce flag portiere, gol, assist, punti (gol+assist) e gol_subiti."""
-    if not isinstance(d_p, dict):
-        return {
-            "is_portiere": False,
-            "gol": 0,
-            "assist": 0,
-            "punti": 0,
-            "gol_subiti": 0,
-        }
-
-    ruolo_campo = d_p.get("ruolo_campo") or ruolo_default_da_rosa(
-        (db_giocatori or {}).get(nome_giocatore, {}).get("ruolo", "")
-    )
-    is_portiere = (ruolo_campo == "POR") or ("sicurezza_portiere" in d_p) or ("parate_decisive" in d_p)
-
-    if is_portiere:
-        p = estrai_dati_portiere_compat(d_p)
-        return {
-            "is_portiere": True,
-            "gol": 0,
-            "assist": 0,
-            "punti": 0,
-            "gol_subiti": int(p["gol_subiti"]),
-        }
-
-    m = estrai_dati_movimento_compat(d_p)
-    gol = int(m["gol_fatti"])
-    assist = int(m["assist"])
-    return {
-        "is_portiere": False,
-        "gol": gol,
-        "assist": assist,
-        "punti": gol + assist,
-        "gol_subiti": 0,
-    }
-
-
-def calcola_top3_partita_top3(partita_dati, db_giocatori=None):
-    """
-    Calcola e restituisce la TOP 3 di una singola partita, includendo eventuali
-    pari merito sull'ultimo posto utile (3° posto).
-    """
-    db_giocatori = db_giocatori if db_giocatori is not None else st.session_state.get("database_giocatori", {})
-    prestazioni = (partita_dati or {}).get("dati_prestazione", {})
-    formazione = (partita_dati or {}).get("formazione", {})
-
-    maglia_by_nome = {}
-    for k_str, nome_g in formazione.items():
-        if nome_g and nome_g not in maglia_by_nome:
-            maglia_by_nome[nome_g] = str(k_str)
-
-    candidati = []
-    for nome_g, d_p in prestazioni.items():
-        if not nome_g or not isinstance(d_p, dict):
-            continue
-        voto = _calcola_voto_giocatore_partita_top3(nome_g, d_p, db_giocatori)
-        if voto is None:
-            continue
-        contrib = _estrai_contributi_giocatore_partita_top3(nome_g, d_p, db_giocatori)
-        candidati.append({
-            "giocatore": nome_g,
-            "maglia": maglia_by_nome.get(nome_g, str(db_giocatori.get(nome_g, {}).get("numero", ""))),
-            "voto": voto,
-            "is_portiere": contrib["is_portiere"],
-            "gol": contrib["gol"],
-            "assist": contrib["assist"],
-            "punti": contrib["punti"],
-            "gol_subiti": contrib["gol_subiti"],
-        })
-
-    if not candidati:
-        return []
-
-    candidati.sort(key=lambda x: (-x["voto"], x["giocatore"]))
-
-    voti_unici = sorted({c["voto"] for c in candidati}, reverse=True)
-    soglia_voto = voti_unici[min(2, len(voti_unici) - 1)]
-
-    top3 = [c for c in candidati if c["voto"] >= soglia_voto]
-    for item in top3:
-        item["pari_merito_terzo"] = (item["voto"] == soglia_voto and len(voti_unici) >= 3)
-    return top3
-
-
-def calcola_mvp_partita_top3(partita_dati, db_giocatori=None):
-    """Restituisce l'MVP (o gli MVP in caso di parità sul voto massimo) della partita."""
-    top3 = calcola_top3_partita_top3(partita_dati, db_giocatori=db_giocatori)
-    if not top3:
-        return []
-    voto_max = top3[0]["voto"]
-    return [c for c in top3 if c["voto"] == voto_max]
-
-
-def calcola_mvp_stagione_top3(database_partite=None, db_giocatori=None, includi_archiviate=False):
-    """
-    Restringe i candidati ai soli giocatori presenti almeno una volta nella TOP 3
-    di almeno una gara e applica i criteri in sequenza fermandosi al primo che
-    individua un solo giocatore:
-      1. Media voto stagionale più alta
-      2. Gol + Assist (oppure -gol_subiti per i portieri) più alto
-      3. Media voto più alta per minor numero di punti fatti (gol + assist)
-    """
-    database_partite = database_partite if database_partite is not None else st.session_state.get("database_partite", {})
-    db_giocatori = db_giocatori if db_giocatori is not None else st.session_state.get("database_giocatori", {})
-
-    presenze_top3 = set()
-    aggregato = {}
-
-    for _, p_dati in database_partite.items():
-        if not isinstance(p_dati, dict):
-            continue
-        if not includi_archiviate and bool(p_dati.get("archiviata", False)):
-            continue
-
-        top3_gara = calcola_top3_partita_top3(p_dati, db_giocatori=db_giocatori)
-        for item in top3_gara:
-            presenze_top3.add(item["giocatore"])
-
-        prestazioni = p_dati.get("dati_prestazione", {})
-        for nome_g, d_p in prestazioni.items():
-            if not nome_g or not isinstance(d_p, dict):
-                continue
-            voto = _calcola_voto_giocatore_partita_top3(nome_g, d_p, db_giocatori)
-            if voto is None:
-                continue
-            contrib = _estrai_contributi_giocatore_partita_top3(nome_g, d_p, db_giocatori)
-
-            if nome_g not in aggregato:
-                aggregato[nome_g] = {
-                    "giocatore": nome_g,
-                    "is_portiere": contrib["is_portiere"],
-                    "somma_voti": 0.0,
-                    "partite_giocate": 0,
-                    "gol": 0,
-                    "assist": 0,
-                    "punti": 0,
-                    "gol_subiti": 0,
-                }
-
-            rec = aggregato[nome_g]
-            rec["is_portiere"] = rec["is_portiere"] or contrib["is_portiere"]
-            rec["somma_voti"] += voto
-            rec["partite_giocate"] += 1
-            rec["gol"] += contrib["gol"]
-            rec["assist"] += contrib["assist"]
-            rec["punti"] += contrib["punti"]
-            rec["gol_subiti"] += contrib["gol_subiti"]
-
-    candidati = []
-    for nome_g in presenze_top3:
-        if nome_g not in aggregato:
-            continue
-        rec = aggregato[nome_g].copy()
-        gare = max(1, rec["partite_giocate"])
-        rec["media_voto"] = round(rec["somma_voti"] / gare, 3)
-        rec["valore_criterio_2"] = (-rec["gol_subiti"]) if rec["is_portiere"] else rec["punti"]
-        candidati.append(rec)
-
-    if not candidati:
-        return {
-            "vincitori": [],
-            "criterio_decisivo": "Nessun candidato idoneo (nessuna partita con TOP 3 registrata)",
-            "classifica": [],
-        }
-
-    # 1. Media voto stagionale più alta
-    max_media = max(c["media_voto"] for c in candidati)
-    rimasti = [c for c in candidati if c["media_voto"] == max_media]
-    if len(rimasti) == 1:
-        criterio_decisivo = "1. Media voto stagionale più alta"
-    else:
-        # 2. Gol + Assist (oppure -gol_subiti per i portieri) più alto
-        max_c2 = max(c["valore_criterio_2"] for c in rimasti)
-        rimasti = [c for c in rimasti if c["valore_criterio_2"] == max_c2]
-        if len(rimasti) == 1:
-            criterio_decisivo = "2. Gol + Assist (oppure -gol_subiti per portieri) più alto"
-        else:
-            # 3. Media voto più alta per minor numero di punti fatti (gol + assist)
-            min_punti = min(c["punti"] for c in rimasti)
-            rimasti = [c for c in rimasti if c["punti"] == min_punti]
-            if len(rimasti) == 1:
-                criterio_decisivo = "3. Media voto più alta per minor numero di punti fatti (gol + assist)"
-            else:
-                criterio_decisivo = "Parità assoluta anche dopo i 3 criteri"
-
-    candidati.sort(
-        key=lambda c: (
-            -c["media_voto"],
-            -c["valore_criterio_2"],
-            c["punti"],
-            c["giocatore"],
-        )
-    )
-
-    return {
-        "vincitori": [r["giocatore"] for r in rimasti],
-        "criterio_decisivo": criterio_decisivo,
-        "classifica": candidati,
-    }
-
 
 dati_salvati = carica_dati_da_disco()
 inizializza_sicurezza_ruoli(dati_salvati)
@@ -1340,6 +1210,7 @@ st.markdown(f"""
 </style>
 """, unsafe_allow_html=True)
 
+
 def mostra_notifica_tema(messaggio, icona="✅"):
     st.markdown(f"""
     <div class="scoutai-theme-toast">
@@ -1347,6 +1218,7 @@ def mostra_notifica_tema(messaggio, icona="✅"):
         <div style="font-weight: 600; color: {tema['text_color']};">{messaggio}</div>
     </div>
     """, unsafe_allow_html=True)
+
 
 # =====================================================================
 # SCHERMATA HOME DI ACCESSO
@@ -1472,64 +1344,34 @@ with col_title_h:
 
 st.divider()
 
+
 # =====================================================================
-# MOTORE DI CALCOLO VOTO SNELLO & VISIVO (PESATO PER AREA DI GIOCO + ESPULSIONE -1)
+# MOTORE DI CALCOLO VOTO & BONUS/MALUS A 2 DECIMALI
 # =====================================================================
 def calcola_voto(p, is_portiere=False):
+    """Calcola il voto finale a 2 decimali partendo da 6.00 + totale bonus/malus a 2 decimali."""
     try:
         minuti_giocati = int(p.get("minuti", 80))
         if minuti_giocati <= 0:
             return None
 
-        fattore_tempo = min(1.0, max(0.35, minuti_giocati / 60.0))
-        rating = 6.0
-
-        if is_portiere:
-            dati_p = estrai_dati_portiere_compat(p)
-            delta_sic = DELTA_SICUREZZA_PORTIERE.get(dati_p["sicurezza_portiere"], 0.0)
-            parate_dec = dati_p["parate_decisive"]
-            gol_sub = dati_p["gol_subiti"]
-            errori_g = dati_p["errori_gravi"]
-
-            rating += delta_sic * fattore_tempo
-            rating += parate_dec * 0.5
-            rating -= gol_sub * 0.3
-            rating -= errori_g * 1.0
-            if dati_p["espulso"]:
-                rating -= 1.0
-        else:
-            ruolo_campo = p.get("ruolo_campo", "CC")
-            macro_ruolo = get_macro_ruolo(ruolo_campo)
-            pesi = PESI_AREA_GIOCO[macro_ruolo]
-
-            dati_m = estrai_dati_movimento_compat(p)
-            delta_imp = DELTA_IMPATTO_PARTITA.get(dati_m["impatto_partita"], 0.0)
-            delta_ges = DELTA_GESTIONE_PALLA.get(dati_m["gestione_palla"], 0.0)
-            gol_fatti = dati_m["gol_fatti"]
-            assist = dati_m["assist"]
-            errori_gravi = dati_m["errori_gravi"]
-
-            rating += (delta_imp * pesi["impatto"]) * fattore_tempo
-            rating += (delta_ges * pesi["gestione"]) * fattore_tempo
-            rating += gol_fatti * 1.0
-            rating += assist * (0.5 * pesi["assist"])
-            rating -= errori_gravi * (0.6 * pesi["errori"])
-            if dati_m["espulso"]:
-                rating -= 1.0
-
-        return round(max(1.0, min(10.0, rating)), 1)
+        bm = calcola_bonus_malus_2dec(p, is_portiere=is_portiere)
+        rating = round(6.00 + bm["totale"], 2)
+        return round(max(1.00, min(10.00, rating)), 2)
     except Exception:
-        return 6.0
+        return 6.00
+
 
 def calcola_trend_giocatore(storico_voti):
     if len(storico_voti) < 2:
         return "Stabile (↔️)"
-    diff = round(storico_voti[-1] - (sum(storico_voti[:-1]) / len(storico_voti[:-1])), 1)
+    diff = round(storico_voti[-1] - (sum(storico_voti[:-1]) / len(storico_voti[:-1])), 2)
     if diff > 0:
-        return f"In Crescita 📈 (+{diff})"
+        return f"In Crescita 📈 (+{fmt_dec2(diff)})"
     elif diff < 0:
-        return f"In Decrescita 📉 ({diff})"
+        return f"In Decrescita 📉 ({fmt_dec2(diff)})"
     return "Stabile (↔️)"
+
 
 def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_giocatori):
     """Calcola il profilo completo stagionale e partita per partita di un singolo giocatore."""
@@ -1550,6 +1392,7 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
     tot_gol_sub = 0
     tot_amm = 0
     tot_esp = 0
+    tot_bm = 0.00
     lista_imp = []
     lista_ges = []
     lista_sic = []
@@ -1579,6 +1422,8 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
 
             voto_m = calcola_voto(d_p, is_portiere) if min_g > 0 else None
             if min_g > 0 and voto_m is not None:
+                bm_g = calcola_bonus_malus_2dec(d_p, is_portiere=is_portiere)
+                tot_bm = round(tot_bm + bm_g["totale"], 2)
                 storico_voti.append(voto_m)
                 tot_minuti += min_g
                 if 1 <= num_maglia <= 11:
@@ -1613,7 +1458,7 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
                 ruoli_usati[rc] = ruoli_usati.get(rc, 0) + 1
 
     media_voto = round(sum(storico_voti) / len(storico_voti), 2) if storico_voti else None
-    best_voto = max(storico_voti) if storico_voti else None
+    best_voto = round(max(storico_voti), 2) if storico_voti else None
     ruolo_freq = max(ruoli_usati.items(), key=lambda x: x[1])[0] if ruoli_usati else ruolo_default_da_rosa(
         db_giocatori.get(nome_giocatore, {}).get("ruolo", "")
     )
@@ -1629,6 +1474,7 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
         "minuti": tot_minuti,
         "media_voto": media_voto,
         "best_voto": best_voto,
+        "totale_bm": round(tot_bm, 2),
         "trend": calcola_trend_giocatore(storico_voti),
         "gol": tot_gol,
         "assist": tot_assist,
@@ -1643,24 +1489,21 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
         "serie_match": serie_match,
     }
 
+
 def calcola_top3_mvp_partita(p_val, db_partite, db_giocatori):
     """
-    Calcola i migliori 3 giocatori di una singola partita ordinati per:
-      1) Voto decrescente (-voto)
-      2) A parità di voto: minori errori gravi in quella partita (+errori)
-      3) A parità di voto e minori errori gravi: pari merito
-    Include eventuali giocatori a pari merito con la 3ª posizione.
-    Restituisce una lista di dict con chiave 'posizione' (1, 2 o 3) e 'pari_merito' (bool).
-    """
-    minuti_stag_map = {}
-    for _, p_item in db_partite.items():
-        for _, g_nome in p_item.get("formazione", {}).items():
-            if not g_nome:
-                continue
-            d_item = p_item.get("dati_prestazione", {}).get(g_nome, {})
-            if d_item:
-                minuti_stag_map[g_nome] = minuti_stag_map.get(g_nome, 0) + int(d_item.get("minuti", 0))
+    Calcola i migliori 3 giocatori di una singola partita garantendo SEMPRE
+    1 solo giocatore al 1° posto, 1 solo al 2° posto e 1 solo al 3° posto
+    (nessuna sovrapposizione / ex aequo).
 
+    Criteri di ordinamento:
+      1. Voto a 2 decimali più alto (-voto)
+      2. Totale Bonus/Malus a 2 decimali più alto (-bm_totale)
+      3. Contributo netto (gol + assist/parate - errori) più alto (-punteggio_contributo)
+      4. Più gol, poi più assist/parate, poi meno errori gravi
+      5. Maggior minutaggio in partita (-min_partita)
+      6. Spareggio deterministico finale: numero di maglia più basso, poi nome alfabetico
+    """
     candidati = []
     for n, nome in p_val.get("formazione", {}).items():
         if not nome:
@@ -1677,78 +1520,84 @@ def calcola_top3_mvp_partita(p_val, db_partite, db_giocatori):
         if voto is None:
             continue
 
+        bm = calcola_bonus_malus_2dec(d_p, is_portiere=is_portiere)
+        bm_tot = round(float(bm["totale"]), 2)
+
         if is_portiere or "sicurezza_portiere" in d_p or "parate_decisive" in d_p:
             dp = estrai_dati_portiere_compat(d_p)
             gol = 0
-            assist = dp["parate_decisive"]
-            errori = dp["errori_gravi"] + dp["gol_subiti"]
+            assist = int(dp["parate_decisive"])
+            errori = int(dp["errori_gravi"] + dp["gol_subiti"])
             ruolo_lbl = "POR"
         else:
             dm = estrai_dati_movimento_compat(d_p)
-            gol = dm["gol_fatti"]
-            assist = dm["assist"]
-            errori = dm["errori_gravi"]
+            gol = int(dm["gol_fatti"])
+            assist = int(dm["assist"])
+            errori = int(dm["errori_gravi"])
             ruolo_lbl = d_p.get("ruolo_campo") or ruolo_default_da_rosa(db_giocatori.get(nome, {}).get("ruolo", ""))
 
         punteggio_contributo = round((gol + assist) - errori, 2)
-        min_stag = int(minuti_stag_map.get(nome, min_partita))
+        num_maglia_int = int(n) if str(n).isdigit() else 999
 
         candidati.append({
             "nome": nome,
             "maglia": str(n),
+            "_num_maglia": num_maglia_int,
             "ruolo": ruolo_lbl,
-            "voto": float(voto),
+            "voto": round(float(voto), 2),
+            "bm_totale": bm_tot,
             "punteggio_contributo": punteggio_contributo,
-            "gol": int(gol),
-            "assist": int(assist),
-            "errori": int(errori),
-            "min_partita": int(min_partita),
-            "min_stagione": min_stag,
+            "gol": gol,
+            "assist": assist,
+            "errori": errori,
+            "min_partita": min_partita,
         })
 
     if not candidati:
         return []
 
-    def _chiave_rank_gara(c):
-        return (-c["voto"], c["errori"])
+    candidati.sort(
+        key=lambda c: (
+            -c["voto"],
+            -c["bm_totale"],
+            -c["punteggio_contributo"],
+            -c["gol"],
+            -c["assist"],
+            c["errori"],
+            -c["min_partita"],
+            c["_num_maglia"],
+            c["nome"].lower(),
+        )
+    )
 
-    candidati.sort(key=lambda c: (-c["voto"], c["errori"], c["nome"]))
-
-    chiavi_uniche = sorted({_chiave_rank_gara(c) for c in candidati})
-    chiavi_top3 = chiavi_uniche[:3]
-    mappa_posizione = {chiave: idx + 1 for idx, chiave in enumerate(chiavi_top3)}
-
-    top3 = [c for c in candidati if _chiave_rank_gara(c) in mappa_posizione]
-    conteggio_chiave = {}
-    for c in top3:
-        ch = _chiave_rank_gara(c)
-        conteggio_chiave[ch] = conteggio_chiave.get(ch, 0) + 1
-
-    for c in top3:
-        ch = _chiave_rank_gara(c)
-        c["posizione"] = mappa_posizione[ch]
-        c["pari_merito"] = conteggio_chiave[ch] > 1
+    top3 = []
+    for idx, c in enumerate(candidati[:3], start=1):
+        item = dict(c)
+        item["posizione"] = idx
+        item["pari_merito"] = False
+        top3.append(item)
 
     return top3
 
 
 def calcola_mvp_partita(p_val, db_partite, db_giocatori):
-    """Restituisce l'MVP nr. 1 (o i pari merito al 1° posto) di una singola partita."""
+    """Restituisce l'MVP nr. 1 univoco di una singola partita."""
     top3 = calcola_top3_mvp_partita(p_val, db_partite, db_giocatori)
     if not top3:
         return []
-    return [c for c in top3 if c.get("posizione") == 1]
+    return [top3[0]]
 
 
 def calcola_mvp_stagione(db_partite, db_giocatori):
     """
-    Calcola l'MVP (o i pari merito totali) della stagione considerando SOLO i giocatori
-    che compaiono almeno una volta come MVP nr. 1 in una singola partita:
-    1) Media voto stagionale più alta
-    2) Punteggio/contributo netto stagionale più alto ((gol + assist) - errori_gravi)
-    3) Più gol stagionali, poi più assist stagionali, poi meno errori gravi stagionali
-    4) Minor minutaggio stagionale totale
-    5) In caso di parità totale: restituisce tutti i giocatori a pari merito.
+    Calcola l'MVP della stagione considerando SOLO i giocatori che compaiono
+    almeno una volta come MVP nr. 1 in una singola partita:
+      1. Media voto stagionale a 2 decimali più alta
+      2. Totale bonus/malus stagionale a 2 decimali più alto
+      3. Punteggio/contributo netto stagionale più alto ((gol + assist) - errori_gravi)
+      4. Più gol stagionali, poi più assist stagionali, poi meno errori gravi stagionali
+      5. Minor minutaggio stagionale totale
+      6. Spareggio deterministico finale sul nome se tutti i parametri coincidono
     """
     giocatori_mvp_nr1 = set()
     for _, p_val in db_partite.items():
@@ -1777,18 +1626,22 @@ def calcola_mvp_stagione(db_partite, db_giocatori):
             if voto is None:
                 continue
 
+            bm = calcola_bonus_malus_2dec(d_p, is_portiere=is_portiere)
+
             if nome not in agg:
                 agg[nome] = {
                     "nome": nome,
                     "ruolo": ruolo_default_da_rosa(db_giocatori.get(nome, {}).get("ruolo", "")),
                     "voti": [],
+                    "bm_totale": 0.00,
                     "gol": 0,
                     "assist": 0,
                     "errori": 0,
                     "min_stagione": 0,
                 }
 
-            agg[nome]["voti"].append(float(voto))
+            agg[nome]["voti"].append(round(float(voto), 2))
+            agg[nome]["bm_totale"] = round(agg[nome]["bm_totale"] + float(bm["totale"]), 2)
             agg[nome]["min_stagione"] += min_p
 
             if is_portiere or "sicurezza_portiere" in d_p or "parate_decisive" in d_p:
@@ -1816,6 +1669,7 @@ def calcola_mvp_stagione(db_partite, db_giocatori):
             "nome": rec["nome"],
             "ruolo": rec["ruolo"],
             "media_voto": media_voto,
+            "bm_totale": round(rec["bm_totale"], 2),
             "punteggio_contributo": punteggio_tot,
             "gol": rec["gol"],
             "assist": rec["assist"],
@@ -1826,6 +1680,7 @@ def calcola_mvp_stagione(db_partite, db_giocatori):
     def _chiave_stag(c):
         return (
             -c["media_voto"],
+            -c["bm_totale"],
             -c["punteggio_contributo"],
             -c["gol"],
             -c["assist"],
@@ -1835,7 +1690,11 @@ def calcola_mvp_stagione(db_partite, db_giocatori):
 
     migliore = min(candidati_stag, key=_chiave_stag)
     chiave_migliore = _chiave_stag(migliore)
-    return [c for c in candidati_stag if _chiave_stag(c) == chiave_migliore]
+    pari = [c for c in candidati_stag if _chiave_stag(c) == chiave_migliore]
+    if len(pari) > 1:
+        pari.sort(key=lambda c: c["nome"].lower())
+        return [pari[0]]
+    return pari
 
 
 # =====================================================================
@@ -1855,6 +1714,7 @@ def _crea_immagine_pdf_adattata(img_path, max_w=34, max_h=34):
         return RLImage(img_path, width=max_w, height=max_h)
     except Exception:
         return None
+
 
 def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
     if not REPORTLAB_AVAILABLE:
@@ -1895,14 +1755,16 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
     ))
     elements.append(Spacer(1, 10))
 
-    t_data = [["N°", "Foto", "Giocatore", "Ruolo / Area", "Min.", "Valutazione Rapida", "Voto"]]
+    t_data = [["N°", "Foto", "Giocatore", "Ruolo / Area", "Min.", "Valutazione & B/M", "Voto"]]
     for num, nome in match_data["formazione"].items():
         if not nome:
             continue
         p_dati = match_data.get("dati_prestazione", {}).get(nome, {})
         is_portiere = (str(num) in ["1", "12"])
         voto_calcolato = calcola_voto(p_dati, is_portiere) if p_dati else None
-        voto = str(voto_calcolato) if voto_calcolato is not None else "N.D."
+        bm_dict = calcola_bonus_malus_2dec(p_dati, is_portiere=is_portiere) if p_dati else {"totale": 0.00}
+        voto_str = fmt_dec2(voto_calcolato) if voto_calcolato is not None else "N.D."
+        bm_str = f"{bm_dict['totale']:+.2f}"
         fp = estrai_fairplay_compat(p_dati)
         fp_txt = []
         if fp["ammonito"]:
@@ -1915,10 +1777,8 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
             ruolo_label = "POR (Porta)"
             dp = estrai_dati_portiere_compat(p_dati)
             stats = (
-                f"Sicurezza: {dp['sicurezza_portiere']} | "
-                f"Parate dec.: {dp['parate_decisive']} | "
-                f"Gol sub.: {dp['gol_subiti']} | "
-                f"Errori: {dp['errori_gravi']}{fp_suffix}"
+                f"Sicurezza: {dp['sicurezza_portiere']} | Parate dec.: {dp['parate_decisive']} | "
+                f"Gol sub.: {dp['gol_subiti']} | Errori: {dp['errori_gravi']} | B/M: {bm_str}{fp_suffix}"
             )
         else:
             ruolo_c = p_dati.get("ruolo_campo") or ruolo_default_da_rosa(
@@ -1927,11 +1787,8 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
             ruolo_label = f"{ruolo_c} ({get_etichetta_area(ruolo_c)})"
             dm = estrai_dati_movimento_compat(p_dati)
             stats = (
-                f"Impatto: {dm['impatto_partita']} | "
-                f"Palla: {dm['gestione_palla']} | "
-                f"Gol: {dm['gol_fatti']} | "
-                f"Assist: {dm['assist']} | "
-                f"Errori: {dm['errori_gravi']}{fp_suffix}"
+                f"Impatto: {dm['impatto_partita']} | Palla: {dm['gestione_palla']} | "
+                f"Gol: {dm['gol_fatti']} | Assist: {dm['assist']} | Errori: {dm['errori_gravi']} | B/M: {bm_str}{fp_suffix}"
             )
 
         foto_path = ottieni_foto_valida(nome, db_giocatori)
@@ -1944,10 +1801,10 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
             Paragraph(ruolo_label, cell_style),
             f"{p_dati.get('minuti', 80)}'",
             Paragraph(stats, cell_style),
-            str(voto)
+            voto_str
         ])
 
-    t = Table(t_data, colWidths=[28, 36, 85, 82, 40, 214, 40], repeatRows=1)
+    t = Table(t_data, colWidths=[28, 36, 85, 82, 40, 214, 44], repeatRows=1)
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor(accent_hex)),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
@@ -1964,6 +1821,7 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
     elements.append(t)
     doc.build(elements)
     return filename
+
 
 # =====================================================================
 # RENDER SVG LAVAGNA TATTICA
@@ -2002,18 +1860,18 @@ def genera_svg_lavagna_tattica(modulo, nodi_campo, accent_hex, bg_card_hex):
         is_por = (ruolo_tag == "POR" or maglia == "1")
 
         fill_maglia = "#f59e0b" if is_por else "#3b82f6"
-        stroke_maglia = "#ffffff"
         badge_voto = ""
         if voto_val is not None:
+            voto_lbl = fmt_dec2(voto_val)
             badge_voto = f"""
-            <rect x="{cx + 13:.1f}" y="{cy - 24:.1f}" width="30" height="16" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
-            <text x="{cx + 28:.1f}" y="{cy - 13:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="700">{voto_val}</text>
+            <rect x="{cx + 11:.1f}" y="{cy - 24:.1f}" width="38" height="16" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
+            <text x="{cx + 30:.1f}" y="{cy - 13:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9.5" font-weight="700">{voto_lbl}</text>
             """
 
         cerchi_svg.append(f"""
         <g>
             <circle cx="{cx:.1f}" cy="{cy:.1f}" r="22" fill="rgba(0,0,0,0.42)"/>
-            <circle cx="{cx:.1f}" cy="{cy:.1f}" r="20" fill="{fill_maglia}" stroke="{stroke_maglia}" stroke-width="2.2"/>
+            <circle cx="{cx:.1f}" cy="{cy:.1f}" r="20" fill="{fill_maglia}" stroke="#ffffff" stroke-width="2.2"/>
             <text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800">{maglia}</text>
             {badge_voto}
             <rect x="{cx - 50:.1f}" y="{cy + 24:.1f}" width="100" height="29" rx="7" fill="rgba(9, 10, 15, 0.88)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
@@ -2041,32 +1899,27 @@ def genera_svg_lavagna_tattica(modulo, nodi_campo, accent_hex, bg_card_hex):
                 </linearGradient>
             </defs>
             <rect x="0" y="0" width="600" height="860" rx="10" fill="url(#pitchGrad)"/>
-            <!-- Fasce erba -->
             <rect x="28" y="32" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
             <rect x="28" y="208" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
             <rect x="28" y="384" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
             <rect x="28" y="560" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
             <rect x="28" y="736" width="544" height="92" fill="rgba(255,255,255,0.03)"/>
 
-            <!-- Linee perimetrali e centrocampo -->
             <rect x="28" y="32" width="544" height="796" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5"/>
             <line x1="28" y1="430" x2="572" y2="430" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <circle cx="300" cy="430" r="68" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <circle cx="300" cy="430" r="4" fill="rgba(255,255,255,0.9)"/>
 
-            <!-- Area di rigore alta (avversaria) -->
             <rect x="148" y="32" width="304" height="122" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <rect x="224" y="32" width="152" height="46" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <circle cx="300" cy="114" r="3.5" fill="rgba(255,255,255,0.9)"/>
             <path d="M 244 154 A 64 64 0 0 0 356 154" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
 
-            <!-- Area di rigore bassa (propria) -->
             <rect x="148" y="706" width="304" height="122" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <rect x="224" y="782" width="152" height="46" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
             <circle cx="300" cy="746" r="3.5" fill="rgba(255,255,255,0.9)"/>
             <path d="M 244 706 A 64 64 0 0 1 356 706" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
 
-            <!-- Etichetta modulo in alto -->
             <rect x="40" y="42" width="108" height="24" rx="6" fill="rgba(9,10,15,0.75)"/>
             <text x="94" y="58" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="800">MODULO {modulo_use}</text>
 
@@ -2074,6 +1927,8 @@ def genera_svg_lavagna_tattica(modulo, nodi_campo, accent_hex, bg_card_hex):
         </svg>
     </div>
     """
+
+
 # =====================================================================
 # SIDEBAR, LOGIN ADMIN, PERSISTENZA SELEZIONE PARTITA & NAVIGAZIONE
 # =====================================================================
@@ -2098,6 +1953,7 @@ if partite_ordinate_chiavi:
 else:
     st.session_state["partita_attiva"] = None
 
+
 def get_partita_attiva_corrente():
     if not partite_ordinate_chiavi:
         return None
@@ -2106,6 +1962,7 @@ def get_partita_attiva_corrente():
         return curr
     st.session_state["partita_attiva"] = partite_ordinate_chiavi[0]
     return partite_ordinate_chiavi[0]
+
 
 def selettore_partita_persistente(label, widget_key):
     """Renderizza un selectbox sincronizzato con partita_attiva e salvato su disco al cambio."""
@@ -2128,6 +1985,7 @@ def selettore_partita_persistente(label, widget_key):
         key=widget_key,
         on_change=_on_change_partita
     )
+
 
 with st.sidebar:
     utente_corrente_sb = st.session_state.get("utente_attivo") or st.session_state.get("ultimo_utente_home")
@@ -2297,7 +2155,6 @@ if menu == "📋 Setup Partite & Formazioni":
         else:
             tutta_rosa = list(db_giocatori.keys())
 
-            # Sincronizza i valori live da session_state così ogni tendina esclude in tempo reale i giocatori già selezionati in un altro box
             formazione_live = {}
             for idx_slot in range(1, 21):
                 chiave_w = f"tit_{idx_slot}_{partita_selezionata}" if idx_slot <= 11 else f"res_{idx_slot}_{partita_selezionata}"
@@ -2554,10 +2411,10 @@ elif menu == "🧲 Lavagna Tattica":
         components.html(svg_html, height=820, scrolling=False)
 
 # =====================================================================
-# 3. INSERIMENTO PARAMETRI & VOTI (MODELLO SNELLO & VISIVO + FAIR PLAY)
+# 3. INSERIMENTO PARAMETRI & VOTI (2 DECIMALI + FAIR PLAY)
 # =====================================================================
 elif menu == "⚡ Inserimento Parametri & Voti":
-    st.title("⚡ Valutazione Snella Post-Partita & Voti")
+    st.title("⚡ Valutazione Snella Post-Partita & Voti (2 Decimali)")
     lettura_only = is_sola_lettura()
 
     if not db_partite:
@@ -2582,9 +2439,9 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                 st.rerun()
 
     st.caption(
-        "Modello Snello & Visivo: scegli **Impatto partita** e **Gestione palla / duelli** (pesati su **Difesa**, **Centrocampo** o **Attacco**), "
+        "Modello Snello & Visivo a **2 decimali**: scegli **Impatto partita** e **Gestione palla / duelli** (pesati su **Difesa**, **Centrocampo** o **Attacco**), "
         "segna **Gol**, **Assist**, **Errori gravi** e le spunte **Amm** / **Esp** accanto al nome. "
-        "**Solo le espulsioni** applicano un **-1.0** sul voto; l'ammonizione accende il punto **giallo** e l'espulsione quello **rosso**."
+        "**Voto** e **Bonus/Malus** sono calcolati e mostrati con **2 decimali**; l'espulsione applica **-1.00**."
     )
 
     if lettura_only:
@@ -2596,12 +2453,13 @@ elif menu == "⚡ Inserimento Parametri & Voti":
             p_g = p_dati.get("dati_prestazione", {}).get(nome, {})
             min_g = int(p_g.get("minuti", 0)) if p_g else 0
             voto_g = calcola_voto(p_g, is_portiere) if (p_g and min_g > 0) else None
+            bm_g = calcola_bonus_malus_2dec(p_g, is_portiere=is_portiere) if (p_g and min_g > 0) else {"totale": 0.00}
             fp = estrai_fairplay_compat(p_g)
             fp_label = []
             if fp["ammonito"]:
                 fp_label.append("🟡 Amm.")
             if fp["espulso"]:
-                fp_label.append("🔴 Esp. (-1)")
+                fp_label.append("🔴 Esp. (-1.00)")
 
             if is_portiere:
                 dp = estrai_dati_portiere_compat(p_g)
@@ -2617,7 +2475,8 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     "Gol / Gol Sub.": f"{dp['gol_subiti']} subiti",
                     "Assist": "-",
                     "Errori Gravi": dp["errori_gravi"],
-                    "Voto": f"{voto_g} / 10" if voto_g is not None else "N.D."
+                    "B/M": f"{bm_g['totale']:+.2f}" if min_g > 0 else "0.00",
+                    "Voto": f"{fmt_dec2(voto_g)} / 10" if voto_g is not None else "N.D."
                 })
             else:
                 ruolo_c = p_g.get("ruolo_campo") or ruolo_default_da_rosa(db_giocatori.get(nome, {}).get("ruolo", ""))
@@ -2634,7 +2493,8 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     "Gol / Gol Sub.": dm["gol_fatti"],
                     "Assist": dm["assist"],
                     "Errori Gravi": dm["errori_gravi"],
-                    "Voto": f"{voto_g} / 10" if voto_g is not None else "N.D."
+                    "B/M": f"{bm_g['totale']:+.2f}" if min_g > 0 else "0.00",
+                    "Voto": f"{fmt_dec2(voto_g)} / 10" if voto_g is not None else "N.D."
                 })
         if righe_lettura:
             st.table(pd.DataFrame(righe_lettura))
@@ -2675,9 +2535,9 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     with c_esp_dot:
                         col_dot_e = "#ef4444" if esp_val else "rgba(148,163,184,0.22)"
                         glow_dot_e = "box-shadow:0 0 8px #ef4444;" if esp_val else ""
-                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1 voto)'></span>", unsafe_allow_html=True)
+                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1.00 voto)'></span>", unsafe_allow_html=True)
 
-                    c1, c2, c3, c4, c5, c_voto = st.columns([0.9, 1.4, 1.0, 1.0, 1.0, 1.0])
+                    c1, c2, c3, c4, c5, c_voto = st.columns([0.9, 1.4, 1.0, 1.0, 1.0, 1.15])
                     with c1:
                         minuti = st.number_input("Minuti", 0, 80, int(current_vals.get("minuti", 80)), key=f"min_{partita_sel}_{i}")
                     with c2:
@@ -2700,10 +2560,17 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "espulso": bool(esp_val),
                     }
                     voto_live = calcola_voto(temp_dict, is_portiere=True)
-                    voto_live_txt = str(voto_live) if voto_live is not None else "N.D."
+                    bm_live = calcola_bonus_malus_2dec(temp_dict, is_portiere=True)["totale"]
+                    voto_live_txt = fmt_dec2(voto_live) if voto_live is not None else "N.D."
 
                     with c_voto:
-                        st.markdown(f"<div class='scoutai-voto-box'><span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE</span><span style='font-size: 20px; font-weight: bold; color: {accent_hex};'>{voto_live_txt}</span></div>", unsafe_allow_html=True)
+                        st.markdown(
+                            f"<div class='scoutai-voto-box'>"
+                            f"<span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE (B/M {bm_live:+.2f})</span>"
+                            f"<span style='font-size: 19px; font-weight: bold; color: {accent_hex};'>{voto_live_txt}</span>"
+                            f"</div>",
+                            unsafe_allow_html=True
+                        )
 
                     p_dati["dati_prestazione"][nome_g] = temp_dict
                 else:
@@ -2731,12 +2598,12 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     with c_esp_dot:
                         col_dot_e = "#ef4444" if esp_val else "rgba(148,163,184,0.22)"
                         glow_dot_e = "box-shadow:0 0 8px #ef4444;" if esp_val else ""
-                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1 voto)'></span>", unsafe_allow_html=True)
+                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1.00 voto)'></span>", unsafe_allow_html=True)
                     with c_ruolo:
                         idx_ruolo = TUTTI_RUOLI_MOVIMENTO.index(val_ruolo)
                         ruolo_campo = st.selectbox("Ruolo", TUTTI_RUOLI_MOVIMENTO, index=idx_ruolo, key=f"ruolo_{partita_sel}_{i}", label_visibility="collapsed")
 
-                    c1, c2, c3, c4, c5, c6, c_voto = st.columns([0.85, 1.35, 1.35, 0.8, 0.85, 0.9, 1.0])
+                    c1, c2, c3, c4, c5, c6, c_voto = st.columns([0.85, 1.35, 1.35, 0.8, 0.85, 0.9, 1.15])
                     with c1:
                         minuti = st.number_input("Minuti", 0, 80, int(current_vals.get("minuti", 80)), key=f"min_{partita_sel}_{i}")
                     with c2:
@@ -2764,10 +2631,17 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "espulso": bool(esp_val),
                     }
                     voto_live = calcola_voto(temp_dict, is_portiere=False)
-                    voto_live_txt = str(voto_live) if voto_live is not None else "N.D."
+                    bm_live = calcola_bonus_malus_2dec(temp_dict, is_portiere=False)["totale"]
+                    voto_live_txt = fmt_dec2(voto_live) if voto_live is not None else "N.D."
 
                     with c_voto:
-                        st.markdown(f"<div class='scoutai-voto-box'><span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE</span><span style='font-size: 20px; font-weight: bold; color: {accent_hex};'>{voto_live_txt}</span></div>", unsafe_allow_html=True)
+                        st.markdown(
+                            f"<div class='scoutai-voto-box'>"
+                            f"<span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE (B/M {bm_live:+.2f})</span>"
+                            f"<span style='font-size: 19px; font-weight: bold; color: {accent_hex};'>{voto_live_txt}</span>"
+                            f"</div>",
+                            unsafe_allow_html=True
+                        )
 
                     p_dati["dati_prestazione"][nome_g] = temp_dict
 
@@ -2808,9 +2682,9 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     with c_esp_dot:
                         col_dot_e = "#ef4444" if esp_val else "rgba(148,163,184,0.22)"
                         glow_dot_e = "box-shadow:0 0 8px #ef4444;" if esp_val else ""
-                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1 voto)'></span>", unsafe_allow_html=True)
+                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1.00 voto)'></span>", unsafe_allow_html=True)
 
-                    c1, c2, c3, c4, c5, c_voto = st.columns([0.9, 1.4, 1.0, 1.0, 1.0, 1.0])
+                    c1, c2, c3, c4, c5, c_voto = st.columns([0.9, 1.4, 1.0, 1.0, 1.0, 1.15])
                     with c1:
                         minuti = st.number_input("Min sub", 0, 80, int(current_vals.get("minuti", 0)), key=f"min_res_{partita_sel}_{i}")
                     with c2:
@@ -2833,10 +2707,17 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "espulso": bool(esp_val),
                     }
                     voto_live_res = calcola_voto(temp_dict_res, is_portiere=True)
-                    voto_live_res_txt = str(voto_live_res) if voto_live_res is not None else "N.D."
+                    bm_live_res = calcola_bonus_malus_2dec(temp_dict_res, is_portiere=True)["totale"]
+                    voto_live_res_txt = fmt_dec2(voto_live_res) if voto_live_res is not None else "N.D."
 
                     with c_voto:
-                        st.markdown(f"<div class='scoutai-voto-box'><span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE</span><span style='font-size: 20px; font-weight: bold; color: {accent_hex};'>{voto_live_res_txt}</span></div>", unsafe_allow_html=True)
+                        st.markdown(
+                            f"<div class='scoutai-voto-box'>"
+                            f"<span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE (B/M {bm_live_res:+.2f})</span>"
+                            f"<span style='font-size: 19px; font-weight: bold; color: {accent_hex};'>{voto_live_res_txt}</span>"
+                            f"</div>",
+                            unsafe_allow_html=True
+                        )
 
                     p_dati["dati_prestazione"][nome_g] = temp_dict_res
                 else:
@@ -2864,12 +2745,12 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                     with c_esp_dot:
                         col_dot_e = "#ef4444" if esp_val else "rgba(148,163,184,0.22)"
                         glow_dot_e = "box-shadow:0 0 8px #ef4444;" if esp_val else ""
-                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1 voto)'></span>", unsafe_allow_html=True)
+                        st.markdown(f"<span class='scoutai-fp-dot' style='background:{col_dot_e};{glow_dot_e}' title='Stato Espulsione (-1.00 voto)'></span>", unsafe_allow_html=True)
                     with c_ruolo:
                         idx_ruolo = TUTTI_RUOLI_MOVIMENTO.index(val_ruolo)
                         ruolo_campo = st.selectbox("Ruolo", TUTTI_RUOLI_MOVIMENTO, index=idx_ruolo, key=f"ruolo_res_{partita_sel}_{i}", label_visibility="collapsed")
 
-                    c1, c2, c3, c4, c5, c6, c_voto = st.columns([0.85, 1.35, 1.35, 0.8, 0.85, 0.9, 1.0])
+                    c1, c2, c3, c4, c5, c6, c_voto = st.columns([0.85, 1.35, 1.35, 0.8, 0.85, 0.9, 1.15])
                     with c1:
                         minuti = st.number_input("Min sub", 0, 80, int(current_vals.get("minuti", 0)), key=f"min_res_{partita_sel}_{i}")
                     with c2:
@@ -2897,10 +2778,17 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "espulso": bool(esp_val),
                     }
                     voto_live_res = calcola_voto(temp_dict_res, is_portiere=False)
-                    voto_live_res_txt = str(voto_live_res) if voto_live_res is not None else "N.D."
+                    bm_live_res = calcola_bonus_malus_2dec(temp_dict_res, is_portiere=False)["totale"]
+                    voto_live_res_txt = fmt_dec2(voto_live_res) if voto_live_res is not None else "N.D."
 
                     with c_voto:
-                        st.markdown(f"<div class='scoutai-voto-box'><span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE</span><span style='font-size: 20px; font-weight: bold; color: {accent_hex};'>{voto_live_res_txt}</span></div>", unsafe_allow_html=True)
+                        st.markdown(
+                            f"<div class='scoutai-voto-box'>"
+                            f"<span style='font-size: 11px; display: block; color: #a0aec0;'>VOTO LIVE (B/M {bm_live_res:+.2f})</span>"
+                            f"<span style='font-size: 19px; font-weight: bold; color: {accent_hex};'>{voto_live_res_txt}</span>"
+                            f"</div>",
+                            unsafe_allow_html=True
+                        )
 
                     p_dati["dati_prestazione"][nome_g] = temp_dict_res
 
@@ -2909,7 +2797,7 @@ elif menu == "⚡ Inserimento Parametri & Voti":
             if st.form_submit_button("💾 Salva Valutazioni e Calcola Voti"):
                 st.session_state["partita_attiva"] = partita_sel
                 salva_dati_su_disco()
-                st.success("Valutazioni salvate automaticamente e voti aggiornati!")
+                st.success("Valutazioni salvate automaticamente e voti aggiornati a 2 decimali!")
                 st.rerun()
 
         st.divider()
@@ -2932,6 +2820,7 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                 is_portiere = (str(n) in ["1", "12"])
                 p_dati_g = p_dati["dati_prestazione"].get(nome, {})
                 voto = calcola_voto(p_dati_g, is_portiere)
+                bm_g = calcola_bonus_malus_2dec(p_dati_g, is_portiere=is_portiere)
                 fp = estrai_fairplay_compat(p_dati_g)
                 if is_portiere:
                     dp = estrai_dati_portiere_compat(p_dati_g)
@@ -2946,7 +2835,8 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "Errori Gravi": dp["errori_gravi"],
                         "Ammonito": "Si" if fp["ammonito"] else "No",
                         "Espulso": "Si" if fp["espulso"] else "No",
-                        "Voto": voto if voto is not None else "N.D."
+                        "Bonus/Malus": fmt_dec2(bm_g["totale"]),
+                        "Voto": fmt_dec2(voto) if voto is not None else "N.D."
                     })
                 else:
                     ruolo_c = p_dati_g.get("ruolo_campo") or ruolo_default_da_rosa(db_giocatori.get(nome, {}).get("ruolo", ""))
@@ -2964,7 +2854,8 @@ elif menu == "⚡ Inserimento Parametri & Voti":
                         "Errori Gravi": dm["errori_gravi"],
                         "Ammonito": "Si" if fp["ammonito"] else "No",
                         "Espulso": "Si" if fp["espulso"] else "No",
-                        "Voto": voto if voto is not None else "N.D."
+                        "Bonus/Malus": fmt_dec2(bm_g["totale"]),
+                        "Voto": fmt_dec2(voto) if voto is not None else "N.D."
                     })
 
             df_match = pd.DataFrame(righe_csv)
@@ -3292,10 +3183,10 @@ elif menu == "📈 Riepilogo Squadra":
                         assist_match += dm["assist"]
                         errori_match += dm["errori_gravi"]
 
-        voto_medio = round(sum(voti_match) / len(voti_match), 1) if voti_match else None
-        media_dif = round(sum(voti_rep_match["Difesa"]) / len(voti_rep_match["Difesa"]), 1) if voti_rep_match["Difesa"] else None
-        media_cen = round(sum(voti_rep_match["Centrocampo"]) / len(voti_rep_match["Centrocampo"]), 1) if voti_rep_match["Centrocampo"] else None
-        media_att = round(sum(voti_rep_match["Attacco"]) / len(voti_rep_match["Attacco"]), 1) if voti_rep_match["Attacco"] else None
+        voto_medio = round(sum(voti_match) / len(voti_match), 2) if voti_match else None
+        media_dif = round(sum(voti_rep_match["Difesa"]) / len(voti_rep_match["Difesa"]), 2) if voti_rep_match["Difesa"] else None
+        media_cen = round(sum(voti_rep_match["Centrocampo"]) / len(voti_rep_match["Centrocampo"]), 2) if voti_rep_match["Centrocampo"] else None
+        media_att = round(sum(voti_rep_match["Attacco"]) / len(voti_rep_match["Attacco"]), 2) if voti_rep_match["Attacco"] else None
 
         if voto_medio is not None:
             serie_globale_match.append(voto_medio)
@@ -3306,16 +3197,16 @@ elif menu == "📈 Riepilogo Squadra":
             "Risultato": p_val.get("risultato", "N.D."),
             "Luogo": p_val.get("casa_trasferta", "Casa"),
             "Gol / Ass / Err": f"{gol_match} / {assist_match} / {errori_match}",
-            "Difesa": f"{media_dif}" if media_dif is not None else "-",
-            "Centrocampo": f"{media_cen}" if media_cen is not None else "-",
-            "Attacco": f"{media_att}" if media_att is not None else "-",
-            "Media Squadra": f"{voto_medio} / 10" if voto_medio is not None else "N.D."
+            "Difesa": fmt_dec2(media_dif) if media_dif is not None else "-",
+            "Centrocampo": fmt_dec2(media_cen) if media_cen is not None else "-",
+            "Attacco": fmt_dec2(media_att) if media_att is not None else "-",
+            "Media Squadra": f"{fmt_dec2(voto_medio)} / 10" if voto_medio is not None else "N.D."
         })
 
-    m_sq_stag = round(sum(serie_globale_match) / len(serie_globale_match), 1) if serie_globale_match else None
-    m_stag_dif = round(sum(voti_reparti_stagione["Difesa"]) / len(voti_reparti_stagione["Difesa"]), 1) if voti_reparti_stagione["Difesa"] else None
-    m_stag_cen = round(sum(voti_reparti_stagione["Centrocampo"]) / len(voti_reparti_stagione["Centrocampo"]), 1) if voti_reparti_stagione["Centrocampo"] else None
-    m_stag_att = round(sum(voti_reparti_stagione["Attacco"]) / len(voti_reparti_stagione["Attacco"]), 1) if voti_reparti_stagione["Attacco"] else None
+    m_sq_stag = round(sum(serie_globale_match) / len(serie_globale_match), 2) if serie_globale_match else None
+    m_stag_dif = round(sum(voti_reparti_stagione["Difesa"]) / len(voti_reparti_stagione["Difesa"]), 2) if voti_reparti_stagione["Difesa"] else None
+    m_stag_cen = round(sum(voti_reparti_stagione["Centrocampo"]) / len(voti_reparti_stagione["Centrocampo"]), 2) if voti_reparti_stagione["Centrocampo"] else None
+    m_stag_att = round(sum(voti_reparti_stagione["Attacco"]) / len(voti_reparti_stagione["Attacco"]), 2) if voti_reparti_stagione["Attacco"] else None
 
     mvp_stag_att = calcola_mvp_stagione(db_partite, db_giocatori)
     mvp_stag_nome = " & ".join(m["nome"] for m in mvp_stag_att) if mvp_stag_att else "N.D."
@@ -3324,22 +3215,22 @@ elif menu == "📈 Riepilogo Squadra":
     with col_sq_stag:
         render_metric_box(
             "🏅 Voto Medio Squadra Stagionale",
-            f"{m_sq_stag} / 10" if m_sq_stag is not None else "N.D."
+            f"{fmt_dec2(m_sq_stag)} / 10" if m_sq_stag is not None else "N.D."
         )
     with col_rep1:
         render_metric_box(
             "🛡️ Media Reparto Difesa",
-            f"{m_stag_dif} / 10" if m_stag_dif is not None else "N.D."
+            f"{fmt_dec2(m_stag_dif)} / 10" if m_stag_dif is not None else "N.D."
         )
     with col_rep2:
         render_metric_box(
             "⚙️ Media Reparto Centrocampo",
-            f"{m_stag_cen} / 10" if m_stag_cen is not None else "N.D."
+            f"{fmt_dec2(m_stag_cen)} / 10" if m_stag_cen is not None else "N.D."
         )
     with col_rep3:
         render_metric_box(
             "⚡ Media Reparto Attacco",
-            f"{m_stag_att} / 10" if m_stag_att is not None else "N.D."
+            f"{fmt_dec2(m_stag_att)} / 10" if m_stag_att is not None else "N.D."
         )
 
     st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
@@ -3385,6 +3276,7 @@ elif menu == "📈 Riepilogo Squadra":
     tot_minuti = 0
     presenze_titolare = 0
     presenze_subentro = 0
+    tot_bm_gioc = 0.00
 
     lista_impatti = []
     lista_gestione = []
@@ -3412,6 +3304,7 @@ elif menu == "📈 Riepilogo Squadra":
                     is_portiere = (str(n) in ["1", "12"])
                     ha_minuti = min_giocati > 0
                     voto_match = calcola_voto(d_p, is_portiere) if ha_minuti else None
+                    bm_match = calcola_bonus_malus_2dec(d_p, is_portiere=is_portiere) if ha_minuti else {"totale": 0.00}
                     fp = estrai_fairplay_compat(d_p)
                     fp_txt = []
                     if fp["ammonito"]:
@@ -3421,6 +3314,7 @@ elif menu == "📈 Riepilogo Squadra":
                     fp_suffix = f" | {' · '.join(fp_txt)}" if fp_txt else ""
 
                     if ha_minuti and voto_match is not None:
+                        tot_bm_gioc = round(tot_bm_gioc + bm_match["totale"], 2)
                         storico_voti.append(voto_match)
                         tot_minuti += min_giocati
 
@@ -3441,7 +3335,7 @@ elif menu == "📈 Riepilogo Squadra":
                         ruolo_match = "POR (Porta)"
                         parametri_str = (
                             f"Sicurezza: {dp['sicurezza_portiere']} | Parate dec.: {dp['parate_decisive']} | "
-                            f"Gol sub.: {dp['gol_subiti']} | Errori: {dp['errori_gravi']}{fp_suffix}"
+                            f"Gol sub.: {dp['gol_subiti']} | Errori: {dp['errori_gravi']} | B/M: {bm_match['totale']:+.2f}{fp_suffix}"
                         )
                     else:
                         ha_dati_movimento = True
@@ -3459,7 +3353,7 @@ elif menu == "📈 Riepilogo Squadra":
                         ruolo_match = f"{ruolo_c} ({get_etichetta_area(ruolo_c)})"
                         parametri_str = (
                             f"Impatto: {dm['impatto_partita']} | Palla/Duelli: {dm['gestione_palla']} | "
-                            f"Gol: {dm['gol_fatti']} | Assist: {dm['assist']} | Errori: {dm['errori_gravi']}{fp_suffix}"
+                            f"Gol: {dm['gol_fatti']} | Assist: {dm['assist']} | Errori: {dm['errori_gravi']} | B/M: {bm_match['totale']:+.2f}{fp_suffix}"
                         )
 
                     tipo_presenza = "Titolare" if 1 <= num_maglia <= 11 else ("Subentro" if 12 <= num_maglia <= 20 else "Rosa")
@@ -3470,17 +3364,18 @@ elif menu == "📈 Riepilogo Squadra":
                         "Ruolo / Area": ruolo_match,
                         "Minuti": f"{min_giocati}'",
                         "Valutazione": parametri_str,
-                        "Voto": f"{voto_match} / 10" if voto_match is not None else "N.D. (0')"
+                        "Voto": f"{fmt_dec2(voto_match)} / 10" if voto_match is not None else "N.D. (0')"
                     })
 
     tot_presenze = presenze_titolare + presenze_subentro
-    media_stagione = round(sum(storico_voti) / len(storico_voti), 1) if storico_voti else None
+    media_stagione = round(sum(storico_voti) / len(storico_voti), 2) if storico_voti else None
     trend = calcola_trend_giocatore(storico_voti)
 
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
     c1.metric("Partite Votate", len(storico_voti))
-    c2.metric("Media Voto Stagionale", f"{media_stagione} / 10" if media_stagione is not None else "N.D.")
-    c3.metric("Trend di Rendimento", trend)
+    c2.metric("Media Voto Stagionale", f"{fmt_dec2(media_stagione)} / 10" if media_stagione is not None else "N.D.")
+    c3.metric("Totale Bonus/Malus", f"{tot_bm_gioc:+.2f}")
+    c4.metric("Trend di Rendimento", trend)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -3548,7 +3443,7 @@ elif menu == "📈 Riepilogo Squadra":
 # =====================================================================
 elif menu == "⚖️ Confronto Giocatori":
     st.title("⚖️ Confronto Diretto Tra Due Giocatori")
-    st.caption("Metti a confronto rendimento, voti, minutaggio, contributi offensivi/difensivi e disciplina tra due giocatori della rosa.")
+    st.caption("Metti a confronto rendimento, voti a 2 decimali, bonus/malus, minutaggio e disciplina tra due giocatori della rosa.")
 
     nomi_rosa_comp = list(db_giocatori.keys()) if db_giocatori else []
     if len(nomi_rosa_comp) < 2:
@@ -3599,23 +3494,23 @@ elif menu == "⚖️ Confronto Giocatori":
     k1, k2, k3, k4 = st.columns(4)
     k1.metric(
         f"Media Voto ({gioc_a})",
-        f"{stat_a['media_voto']} / 10" if stat_a["media_voto"] is not None else "N.D.",
+        f"{fmt_dec2(stat_a['media_voto'])} / 10" if stat_a["media_voto"] is not None else "N.D.",
         delta=f"{round(stat_a['media_voto'] - stat_b['media_voto'], 2):+.2f} vs {gioc_b}" if (stat_a["media_voto"] is not None and stat_b["media_voto"] is not None and gioc_a != gioc_b) else None
     )
     k2.metric(
         f"Media Voto ({gioc_b})",
-        f"{stat_b['media_voto']} / 10" if stat_b["media_voto"] is not None else "N.D.",
+        f"{fmt_dec2(stat_b['media_voto'])} / 10" if stat_b["media_voto"] is not None else "N.D.",
         delta=f"{round(stat_b['media_voto'] - stat_a['media_voto'], 2):+.2f} vs {gioc_a}" if (stat_a["media_voto"] is not None and stat_b["media_voto"] is not None and gioc_a != gioc_b) else None
     )
     k3.metric(
-        f"Minuti ({gioc_a})",
-        f"{stat_a['minuti']}'",
-        delta=f"{stat_a['minuti'] - stat_b['minuti']:+d}' vs {gioc_b}" if gioc_a != gioc_b else None
+        f"Bonus/Malus ({gioc_a})",
+        f"{stat_a['totale_bm']:+.2f}",
+        delta=f"{round(stat_a['totale_bm'] - stat_b['totale_bm'], 2):+.2f} vs {gioc_b}" if gioc_a != gioc_b else None
     )
     k4.metric(
-        f"Minuti ({gioc_b})",
-        f"{stat_b['minuti']}'",
-        delta=f"{stat_b['minuti'] - stat_a['minuti']:+d}' vs {gioc_a}" if gioc_a != gioc_b else None
+        f"Bonus/Malus ({gioc_b})",
+        f"{stat_b['totale_bm']:+.2f}",
+        delta=f"{round(stat_b['totale_bm'] - stat_a['totale_bm'], 2):+.2f} vs {gioc_a}" if gioc_a != gioc_b else None
     )
 
     st.divider()
@@ -3643,15 +3538,21 @@ elif menu == "⚖️ Confronto Giocatori":
         },
         {
             "Parametro": "Media Voto Stagionale",
-            gioc_a: f"{stat_a['media_voto']} / 10" if stat_a["media_voto"] is not None else "N.D.",
-            gioc_b: f"{stat_b['media_voto']} / 10" if stat_b["media_voto"] is not None else "N.D.",
+            gioc_a: f"{fmt_dec2(stat_a['media_voto'])} / 10" if stat_a["media_voto"] is not None else "N.D.",
+            gioc_b: f"{fmt_dec2(stat_b['media_voto'])} / 10" if stat_b["media_voto"] is not None else "N.D.",
             "Vantaggio": _vincitore_num(stat_a["media_voto"], stat_b["media_voto"], True),
         },
         {
             "Parametro": "Miglior Voto",
-            gioc_a: f"{stat_a['best_voto']} / 10" if stat_a["best_voto"] is not None else "N.D.",
-            gioc_b: f"{stat_b['best_voto']} / 10" if stat_b["best_voto"] is not None else "N.D.",
+            gioc_a: f"{fmt_dec2(stat_a['best_voto'])} / 10" if stat_a["best_voto"] is not None else "N.D.",
+            gioc_b: f"{fmt_dec2(stat_b['best_voto'])} / 10" if stat_b["best_voto"] is not None else "N.D.",
             "Vantaggio": _vincitore_num(stat_a["best_voto"], stat_b["best_voto"], True),
+        },
+        {
+            "Parametro": "Totale Bonus / Malus",
+            gioc_a: f"{stat_a['totale_bm']:+.2f}",
+            gioc_b: f"{stat_b['totale_bm']:+.2f}",
+            "Vantaggio": _vincitore_num(stat_a["totale_bm"], stat_b["totale_bm"], True),
         },
         {
             "Parametro": "Trend Rendimento",
@@ -4211,8 +4112,8 @@ elif menu == "📊 Grafici & Analisi Visiva":
 elif menu == "🏅 MVP":
     st.title("🏅 MVP di Partita & Stagione")
     st.caption(
-        "Genera l'**MVP della stagione** (calcolato esclusivamente tra i giocatori che compaiono almeno una volta come **MVP nr. 1** in una singola partita) "
-        "oppure consulta i migliori **3 giocatori** di ogni partita ordinati per **voto** (a parità di voto, **minori errori gravi** in quella gara, altrimenti **pari merito**)."
+        "Podio netto con **1 solo giocatore al 1° posto, 1 al 2° posto e 1 al 3° posto** (voti e bonus/malus a **2 decimali**, "
+        "con spareggi a cascata su bonus/malus, contributo netto, gol/assist, errori, minuti e numero di maglia/nome)."
     )
 
     if not db_partite:
@@ -4235,13 +4136,13 @@ elif menu == "🏅 MVP":
             dettagli_mvp_stag = "Inserisci almeno una prestazione con minuti > 0 per individuare almeno un MVP nr. 1 di partita."
             badge_stag_lbl = "MVP DELLA STAGIONE"
         else:
-            badge_stag_lbl = "MVP DELLA STAGIONE · PARI MERITO" if len(mvp_stag_list) > 1 else "MVP DELLA STAGIONE"
+            badge_stag_lbl = "MVP DELLA STAGIONE"
             nomi_mvp_stag = " & ".join(m["nome"] for m in mvp_stag_list)
             dettagli_mvp_stag = " · ".join(
-                f"{m['nome']}: Media <strong>{m['media_voto']:.2f}</strong> · "
+                f"{m['nome']}: Media <strong>{fmt_dec2(m['media_voto'])}</strong> · "
+                f"B/M <strong>{m['bm_totale']:+.2f}</strong> · "
                 f"Gol <strong>{m['gol']}</strong> · Assist <strong>{m['assist']}</strong> · "
-                f"Err <strong>{m['errori']}</strong> · Score <strong>{m['punteggio_contributo']:+g}</strong> · "
-                f"Min <strong>{m['min_stagione']}'</strong>"
+                f"Err <strong>{m['errori']}</strong> · Min <strong>{m['min_stagione']}'</strong>"
                 for m in mvp_stag_list
             )
 
@@ -4349,13 +4250,11 @@ elif menu == "🏅 MVP":
                     """, unsafe_allow_html=True)
                     continue
 
-                primi_pari = sum(1 for item in top3_mvp if item.get("posizione") == 1) > 1
-                badge_lbl = "TOP 3 · PARI MERITO 1°" if primi_pari else "TOP 3 MVP"
+                badge_lbl = "TOP 3 MVP"
                 righe_mvp_html = []
                 for m_item in top3_mvp:
                     pos_num = int(m_item.get("posizione", 1))
                     icona_pos = medaglie_pos.get(pos_num, "🏅")
-                    pari_tag = " (pari merito)" if m_item.get("pari_merito") else ""
                     bg_riga = "rgba(255,255,255,0.065)" if pos_num == 1 else "rgba(255,255,255,0.03)"
                     bordo_riga = accent_hex if pos_num == 1 else glow_border_rgba
                     righe_mvp_html.append(
@@ -4363,12 +4262,12 @@ elif menu == "🏅 MVP":
                         f'background:{bg_riga};border:1px solid {bordo_riga};">'
                         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
                         f'<span style="font-size:13px;font-weight:800;color:{tema["text_color"]} !important;line-height:1.25;">'
-                        f'{icona_pos} {pos_num}° {m_item["nome"]}<span style="font-size:11px;font-weight:600;color:#94a3b8;">{pari_tag}</span>'
+                        f'{icona_pos} {pos_num}° {m_item["nome"]}'
                         f'</span>'
-                        f'<span style="font-size:12px;font-weight:800;color:{accent_hex} !important;white-space:nowrap;line-height:1.25;">{m_item["voto"]:.1f}</span>'
+                        f'<span style="font-size:12px;font-weight:800;color:{accent_hex} !important;white-space:nowrap;line-height:1.25;">{fmt_dec2(m_item["voto"])}</span>'
                         f'</div>'
                         f'<div style="font-size:11px;color:#cbd5e1 !important;margin-top:3px;line-height:1.3;">'
-                        f'Err {m_item["errori"]} · Gol {m_item["gol"]} · Ass {m_item["assist"]} · Min {m_item["min_partita"]}\''
+                        f'B/M {m_item["bm_totale"]:+.2f} · Err {m_item["errori"]} · Gol {m_item["gol"]} · Ass {m_item["assist"]} · Min {m_item["min_partita"]}\''
                         f'</div>'
                         f'</div>'
                     )
@@ -4398,7 +4297,7 @@ elif menu == "🟨 Fair Play":
     st.title("🟨 Fair Play — Ammonizioni & Espulsioni")
     st.caption(
         "Riepilogo delle spunte **Ammonizione** ed **Espulsione** inserite nei parametri di gara. "
-        "L'ammonizione è segnalata in **giallo**, l'espulsione in **rosso** e incide sul voto con un **-1.0**."
+        "L'ammonizione è segnalata in **giallo**, l'espulsione in **rosso** e incide sul voto con un **-1.00**."
     )
 
     partite_ordinate_fp = sorted(
@@ -4409,7 +4308,7 @@ elif menu == "🟨 Fair Play":
     tot_amm_stag = 0
     tot_esp_stag = 0
     riepilogo_giocatori_fp = {
-        nome_g: {"Giocatore": nome_g, "Ruolo": dati_g.get("ruolo", "-"), "Ammonizioni": 0, "Espulsioni": 0, "Penalità Voto": 0.0, "Partite Sanzionate": []}
+        nome_g: {"Giocatore": nome_g, "Ruolo": dati_g.get("ruolo", "-"), "Ammonizioni": 0, "Espulsioni": 0, "Penalità Voto": 0.00, "Partite Sanzionate": []}
         for nome_g, dati_g in db_giocatori.items()
     }
     dettaglio_match_fp = []
@@ -4435,7 +4334,7 @@ elif menu == "🟨 Fair Play":
                     "Ruolo": db_giocatori.get(nome, {}).get("ruolo", "-"),
                     "Ammonizioni": 0,
                     "Espulsioni": 0,
-                    "Penalità Voto": 0.0,
+                    "Penalità Voto": 0.00,
                     "Partite Sanzionate": []
                 }
 
@@ -4449,8 +4348,8 @@ elif menu == "🟨 Fair Play":
                 esp_match += 1
                 tot_esp_stag += 1
                 riepilogo_giocatori_fp[nome]["Espulsioni"] += 1
-                riepilogo_giocatori_fp[nome]["Penalità Voto"] = round(riepilogo_giocatori_fp[nome]["Penalità Voto"] - 1.0, 1)
-                etichette_g.append("🔴 Espulso (-1)")
+                riepilogo_giocatori_fp[nome]["Penalità Voto"] = round(riepilogo_giocatori_fp[nome]["Penalità Voto"] - 1.00, 2)
+                etichette_g.append("🔴 Espulso (-1.00)")
 
             riepilogo_giocatori_fp[nome]["Partite Sanzionate"].append(f"{p_nome} ({', '.join(etichette_g)})")
             sanzionati_match.append(f"{nome} [{' / '.join(etichette_g)}]")
@@ -4467,7 +4366,7 @@ elif menu == "🟨 Fair Play":
     c_fp1, c_fp2, c_fp3 = st.columns(3)
     c_fp1.metric("🟡 Ammonizioni Totali", tot_amm_stag)
     c_fp2.metric("🔴 Espulsioni Totali", tot_esp_stag)
-    c_fp3.metric("📉 Impatto Totale Espulsioni", f"{-1.0 * tot_esp_stag:.1f} pt" if tot_esp_stag > 0 else "0.0 pt")
+    c_fp3.metric("📉 Impatto Totale Espulsioni", f"{-1.00 * tot_esp_stag:+.2f} pt" if tot_esp_stag > 0 else "0.00 pt")
 
     st.divider()
     st.subheader("👤 Riepilogo Giocatori")
@@ -4479,7 +4378,7 @@ elif menu == "🟨 Fair Play":
                 "Ruolo": rec["Ruolo"],
                 "🟡 Ammonizioni": rec["Ammonizioni"],
                 "🔴 Espulsioni": rec["Espulsioni"],
-                "Impatto Espulsioni": f"{rec['Penalità Voto']:.1f}" if rec["Penalità Voto"] < 0 else "0.0",
+                "Impatto Espulsioni": f"{rec['Penalità Voto']:+.2f}" if rec["Penalità Voto"] < 0 else "0.00",
                 "Dettaglio Gare": " ; ".join(rec["Partite Sanzionate"])
             })
 
@@ -4598,305 +4497,290 @@ elif menu == "👤 Gestione Rosa":
                             salva_dati_su_disco()
                             st.rerun()
                 with col_del:
-                    if st.button("🗑️", key=f"del_gioc_{k_g}", help=f"Rimuovi {k_g} dalla rosa"):
+                    if st.button("🗑️", key=f"del_gioc_{k_g}", help=f"Rimuovi {k_g}"):
+                        if foto_curr and os.path.exists(foto_curr):
+                            try:
+                                os.remove(foto_curr)
+                            except OSError:
+                                pass
                         del db_giocatori[k_g]
                         salva_dati_su_disco()
                         st.rerun()
             st.markdown("</div>", unsafe_allow_html=True)
 
 # =====================================================================
-# 11. EDITOR GRAFICA & LAYOUT
+# 11. EDITOR GRAFICA (SOLO ADMIN)
 # =====================================================================
 elif menu == "🎨 Editor Grafica":
-    st.title("🎨 Editor Grafica, Tema & Layout")
-    if is_sola_lettura():
-        st.warning("🔒 Sezione riservata all'Admin.")
+    if not st.session_state["is_admin"]:
+        st.warning("🔒 Questa sezione è riservata all'Admin. Effettua il login Admin dalla barra laterale.")
         st.stop()
 
-    avviso_corrente = st.session_state.get("ui_notice")
-    if avviso_corrente:
-        mostra_notifica_tema(avviso_corrente, icona="✅")
+    st.title("🎨 Editor Grafica & Personalizzazione UI")
+
+    col_preset, col_fullscreen = st.columns([2, 1])
+    with col_preset:
+        preset_scelto = st.selectbox("Temi Predefiniti", list(PRESET_TEMI.keys()))
+        if st.button("Applica Tema Predefinito"):
+            st.session_state["ui_theme"] = PRESET_TEMI[preset_scelto].copy()
+            st.session_state["ui_notice"] = f"Tema '{preset_scelto}' applicato!"
+            salva_dati_su_disco()
+            st.rerun()
+    with col_fullscreen:
+        st.write("")
+        fs_toggle = st.toggle("Modalità Schermo Intero", value=is_fullscreen)
+        if fs_toggle != is_fullscreen:
+            st.session_state["fullscreen_mode"] = fs_toggle
+            st.session_state["ui_notice"] = "Modalità schermo intero aggiornata!"
+            salva_dati_su_disco()
+            st.rerun()
+
+    st.divider()
+
+    with st.form("form_editor_grafica"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            bg_main = st.color_picker("Sfondo Principale", tema["bg_main"])
+            bg_card = st.color_picker("Sfondo Card / Box", tema["bg_card"])
+        with c2:
+            bg_sidebar = st.color_picker("Sfondo Sidebar", tema["bg_sidebar"])
+            accent = st.color_picker("Colore Accento / Glow", tema["accent"])
+        with c3:
+            text_color = st.color_picker("Colore Testo", tema["text_color"])
+            border_color = st.color_picker("Colore Bordi Base", tema["border_color"])
+
+        s1, s2, s3, s4 = st.columns(4)
+        with s1:
+            border_radius = st.slider("Arrotondamento Bordi (px)", 0, 28, int(tema["border_radius"]))
+        with s2:
+            font_size = st.slider("Dimensione Font (px)", 12, 22, int(tema["font_size"]))
+        with s3:
+            shadow_intensity = st.slider("Intensità Ombra (%)", 0, 80, int(tema["shadow_intensity"]))
+        with s4:
+            glow_intensity = st.slider("Intensità Glow (%)", 0, 80, int(tema.get("glow_intensity", 25)))
+
+        glow_width = st.slider("Ampiezza Bagliore / Glow (px)", 0, 36, int(tema.get("glow_width", 14)))
+
+        st.divider()
+        nuove_schede_attive, nuovo_applica_admin = render_controllo_schede_ui(key_prefix="grafica")
+
+        st.divider()
+        custom_css = st.text_area("CSS Personalizzato Aggiuntivo (Opzionale)", value=tema.get("custom_css", ""), height=100)
+
+        if st.form_submit_button("💾 Salva Aspetto & Schede"):
+            st.session_state["ui_theme"] = {
+                "bg_main": bg_main, "bg_card": bg_card, "bg_sidebar": bg_sidebar,
+                "accent": accent, "text_color": text_color, "border_color": border_color,
+                "border_radius": border_radius, "font_size": font_size,
+                "shadow_intensity": shadow_intensity, "glow_intensity": glow_intensity,
+                "glow_width": glow_width, "custom_css": custom_css
+            }
+            st.session_state["auth_config"]["schede_attive"] = nuove_schede_attive
+            st.session_state["auth_config"]["applica_nascoste_ad_admin"] = nuovo_applica_admin
+            st.session_state["ui_notice"] = "Impostazioni grafiche e visibilità schede salvate su disco!"
+            salva_dati_su_disco()
+            st.rerun()
+
+    if st.session_state.get("ui_notice"):
+        mostra_notifica_tema(st.session_state["ui_notice"], icona="🎨")
         st.session_state["ui_notice"] = None
 
-    preset_selezionato = st.selectbox("Scegli un Tema Predefinito", list(PRESET_TEMI.keys()))
-    if st.button("Applica Tema Selezionato"):
-        st.session_state["ui_theme"] = PRESET_TEMI[preset_selezionato].copy()
-        salva_dati_su_disco()
-        st.session_state["ui_notice"] = f"Tema '{preset_selezionato}' applicato e salvato correttamente!"
-        st.rerun()
-
-    st.divider()
-    c1, c2 = st.columns(2)
-    with c1:
-        bg_main = st.color_picker("Sfondo Principale", tema["bg_main"])
-        bg_card = st.color_picker("Sfondo Schede / Box", tema["bg_card"])
-        bg_sidebar = st.color_picker("Sfondo Menu Laterale", tema["bg_sidebar"])
-    with c2:
-        accent = st.color_picker("Colore Accento & Glow", tema["accent"])
-        text_color = st.color_picker("Colore Testo", tema["text_color"])
-        border_color = st.color_picker("Colore Bordi Secondari", tema["border_color"])
-
-    st.divider()
-    st.subheader("✨ Effetto Glow, Ombreggiatura & Tipografia")
-    g1, g2, g3, g4 = st.columns(4)
-    with g1:
-        glow_intensity = st.slider(
-            "Intensità Glow (%)",
-            min_value=0,
-            max_value=80,
-            value=int(tema.get("glow_intensity", 25)),
-            step=1,
-            help="Regola la luminosità dell'alone luminoso intorno ai riquadri."
-        )
-    with g2:
-        glow_width = st.slider(
-            "Larghezza Glow (px)",
-            min_value=0,
-            max_value=45,
-            value=int(tema.get("glow_width", 14)),
-            step=1,
-            help="Regola l'ampiezza (blur radius) dell'alone luminoso."
-        )
-    with g3:
-        shadow_intensity = st.slider(
-            "Ombreggiatura Esterna (%)",
-            min_value=0,
-            max_value=75,
-            value=int(tema.get("shadow_intensity", 25)),
-            step=1,
-            help="Regola la profondità dell'ombra esterna sotto i riquadri."
-        )
-    with g4:
-        font_size = st.slider(
-            "Dimensione Testo (px)",
-            min_value=13,
-            max_value=22,
-            value=int(tema.get("font_size", 16)),
-            step=1
-        )
-
-    border_radius = st.slider(
-        "Arrotondamento Angoli Box (px)",
-        min_value=0,
-        max_value=28,
-        value=int(tema.get("border_radius", 12)),
-        step=1
-    )
-
-    st.divider()
-    schede_attive_ed, applica_nascoste_admin_ed = render_controllo_schede_ui(key_prefix="editor")
-
-    if st.button("💾 Salva Personalizzazione e Configurazione Schede"):
-        st.session_state["ui_theme"].update({
-            "bg_main": bg_main,
-            "bg_card": bg_card,
-            "bg_sidebar": bg_sidebar,
-            "accent": accent,
-            "text_color": text_color,
-            "border_color": border_color,
-            "glow_intensity": glow_intensity,
-            "glow_width": glow_width,
-            "shadow_intensity": shadow_intensity,
-            "font_size": font_size,
-            "border_radius": border_radius,
-        })
-        st.session_state["auth_config"]["schede_attive"] = schede_attive_ed
-        st.session_state["auth_config"]["applica_nascoste_ad_admin"] = applica_nascoste_admin_ed
-        salva_dati_su_disco()
-        st.session_state["ui_notice"] = "Personalizzazione grafica e visibilità schede salvate!"
-        st.rerun()
+    if tema.get("custom_css"):
+        st.markdown(f"<style>{tema['custom_css']}</style>", unsafe_allow_html=True)
 
 # =====================================================================
-# 12. PANNELLO ADMIN (CONTROLLO ACCESSI, VIDEO EXTRA & BACKUP)
+# 12. PANNELLO ADMIN (SOLO ADMIN)
 # =====================================================================
 elif menu == "🛡️ Pannello Admin":
-    if not st.session_state.get("is_admin", False):
-        st.error("🔒 Accesso negato. Effettua il Login Admin nella barra laterale.")
+    if not st.session_state["is_admin"]:
+        st.warning("🔒 Questa sezione è riservata all'Admin. Effettua il login Admin dalla barra laterale.")
         st.stop()
 
-    st.title("🛡️ Pannello Admin — Accessi, Visibilità & Backup")
-    st.caption("Gestisci cosa possono vedere i ragazzi, quali schede mantenere attive nel menu, le categorie video extra, il PIN Admin e i backup JSON.")
+    st.title("🛡️ Pannello Amministrazione & Sicurezza")
+    cfg = st.session_state["auth_config"]
 
-    st.subheader("👁️ Permessi Modalità Ragazzi")
-    read_only_boys = st.toggle(
-        "Blocca modifiche per i ragazzi (Sola Lettura)",
-        value=bool(auth_cfg.get("read_only_boys", True)),
-        help="Se attivo, i ragazzi possono consultare solo le sezioni consentite senza modificare alcun dato."
-    )
+    st.subheader("👥 Controllo Accesso Ragazzi & Permessi")
+    with st.form("form_permessi_admin"):
+        read_only_boys = st.toggle(
+            "Modalità Sola Lettura per i Ragazzi (blocca modifiche a formazioni, voti, video e rosa)",
+            value=bool(cfg.get("read_only_boys", True))
+        )
+        sezioni_ragazzi = st.multiselect(
+            "Sezioni visibili ai Ragazzi",
+            options=TUTTE_LE_SCHEDE_APP,
+            default=[s for s in cfg.get("sezioni_ragazzi", []) if s in TUTTE_LE_SCHEDE_APP]
+        )
 
-    sezioni_ragazzi_attuali = [
-        s for s in auth_cfg.get("sezioni_ragazzi", [])
-        if s in TUTTE_LE_SCHEDE_APP
-    ]
-    nuove_sezioni_ragazzi = st.multiselect(
-        "Sezioni visibili ai ragazzi",
-        options=TUTTE_LE_SCHEDE_APP,
-        default=sezioni_ragazzi_attuali,
-        help="Scegli quali pagine compaiono nel menu laterale quando non sei loggato come Admin."
-    )
+        st.divider()
+        nuove_schede_attive, nuovo_applica_admin = render_controllo_schede_ui(key_prefix="admin_panel")
+
+        st.divider()
+        nuovo_pin = st.text_input("Nuovo PIN Admin (lascia vuoto per non cambiarlo)", type="password")
+        conferma_pin = st.text_input("Conferma Nuovo PIN Admin", type="password")
+
+        if st.form_submit_button("💾 Salva Configurazione Admin"):
+            if nuovo_pin or conferma_pin:
+                if len(nuovo_pin) < 4:
+                    st.error("Il nuovo PIN deve avere almeno 4 caratteri.")
+                    st.stop()
+                if nuovo_pin != conferma_pin:
+                    st.error("I due PIN non coincidono.")
+                    st.stop()
+                cfg["admin_pin_hash"] = _hash_pin(nuovo_pin.strip())
+                st.success("PIN Admin aggiornato!")
+
+            cfg["read_only_boys"] = read_only_boys
+            cfg["sezioni_ragazzi"] = sezioni_ragazzi
+            cfg["schede_attive"] = nuove_schede_attive
+            cfg["applica_nascoste_ad_admin"] = nuovo_applica_admin
+            salva_dati_su_disco()
+            st.success("Impostazioni di sicurezza e visibilità schede salvate!")
+            st.rerun()
 
     st.divider()
-    schede_attive_adm, applica_nascoste_admin_adm = render_controllo_schede_ui(key_prefix="admin_panel")
+    st.subheader("🎬 Gestione Categorie Video Extra")
+    cats_attuali = st.session_state.get("categorie_video") or ["Allenamenti", "Clip Tattiche", "Motivazione"]
+    vids_attuali = st.session_state.get("altri_video") or []
 
-    if st.button("💾 Salva Impostazioni Visibilità & Permessi", use_container_width=True, key="btn_salva_permessi_admin"):
-        auth_cfg["read_only_boys"] = bool(read_only_boys)
-        auth_cfg["sezioni_ragazzi"] = nuove_sezioni_ragazzi if nuove_sezioni_ragazzi else ["📈 Riepilogo Squadra"]
-        auth_cfg["schede_attive"] = schede_attive_adm
-        auth_cfg["applica_nascoste_ad_admin"] = applica_nascoste_admin_adm
-        salva_dati_su_disco()
-        st.success("Impostazioni di visibilità e permessi aggiornate!")
-        st.rerun()
+    with st.form("form_nuova_categoria_video"):
+        c_cat_in, c_cat_btn = st.columns([3, 1])
+        with c_cat_in:
+            nuova_cat_nome = st.text_input("Nuova Categoria Video", placeholder="Es. Palle Inattive, Match Highlights...")
+        with c_cat_btn:
+            st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+            aggiungi_cat_sub = st.form_submit_button("➕ Aggiungi Categoria", use_container_width=True)
 
-    st.divider()
-    st.subheader("📁 Gestione Categorie 'Altri Video'")
-    st.caption("Crea nuove categorie o elimina categorie esistenti per organizzare i video YouTube nella sezione '🎬 Altri Video'.")
-
-    cats_correnti = st.session_state.get("categorie_video", ["Allenamenti", "Clip Tattiche", "Motivazione"])
-    c_new_cat, c_btn_cat = st.columns([2.5, 1.0])
-    with c_new_cat:
-        nuova_cat_nome = st.text_input("Nuova Categoria Video", placeholder="Es. Punizioni & Rigori", key="inp_nuova_cat_video")
-    with c_btn_cat:
-        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
-        if st.button("➕ Crea Categoria", use_container_width=True, key="btn_crea_cat_video"):
-            cat_clean = (nuova_cat_nome or "").strip()
-            if not cat_clean:
-                st.warning("Inserisci il nome della categoria.")
-            elif cat_clean in cats_correnti:
-                st.info("Categoria già esistente.")
+        if aggiungi_cat_sub:
+            cat_pulita = (nuova_cat_nome or "").strip()
+            if not cat_pulita:
+                st.error("Inserisci un nome per la categoria.")
+            elif cat_pulita in cats_attuali:
+                st.warning("Questa categoria esiste già.")
             else:
-                cats_correnti.append(cat_clean)
-                st.session_state["categorie_video"] = cats_correnti
+                cats_attuali.append(cat_pulita)
+                st.session_state["categorie_video"] = cats_attuali
                 salva_dati_su_disco()
-                st.success(f"Categoria '{cat_clean}' creata!")
+                st.success(f"Categoria '{cat_pulita}' creata!")
                 st.rerun()
 
-    if cats_correnti:
+    if cats_attuali:
         st.markdown("**Categorie esistenti:**")
-        for idx_c, cat_item in enumerate(list(cats_correnti)):
-            n_vid_cat = sum(1 for v in st.session_state.get("altri_video", []) if v.get("categoria") == cat_item)
-            col_c_lbl, col_c_del = st.columns([3.2, 0.8])
+        for idx_c, c_nome in enumerate(list(cats_attuali)):
+            col_c_lbl, col_c_cnt, col_c_del = st.columns([2.2, 1.2, 0.8])
+            cnt_v = sum(1 for v in vids_attuali if (v.get("categoria") or "Generale") == c_nome)
             with col_c_lbl:
-                st.markdown(f"• **{cat_item}** ({n_vid_cat} video)")
+                st.markdown(f"<div style='padding-top:6px;'>📁 <strong>{c_nome}</strong></div>", unsafe_allow_html=True)
+            with col_c_cnt:
+                st.caption(f"{cnt_v} video")
             with col_c_del:
-                if len(cats_correnti) > 1:
-                    if st.button("🗑️ Elimina", key=f"del_cat_video_{idx_c}", use_container_width=True):
-                        nuove_cats = [c for c in cats_correnti if c != cat_item]
-                        st.session_state["categorie_video"] = nuove_cats
-                        fallback_cat = nuove_cats[0]
-                        for v in st.session_state.get("altri_video", []):
-                            if v.get("categoria") == cat_item:
-                                v["categoria"] = fallback_cat
+                if len(cats_attuali) > 1:
+                    if st.button("🗑️", key=f"del_cat_vid_{idx_c}", help=f"Elimina categoria {c_nome}"):
+                        cats_rimaste = [x for x in cats_attuali if x != c_nome]
+                        cat_fallback = cats_rimaste[0]
+                        for v in vids_attuali:
+                            if v.get("categoria") == c_nome:
+                                v["categoria"] = cat_fallback
+                        st.session_state["categorie_video"] = cats_rimaste
+                        st.session_state["altri_video"] = vids_attuali
                         salva_dati_su_disco()
-                        st.success(f"Categoria '{cat_item}' eliminata (eventuali video spostati in '{fallback_cat}').")
+                        st.success(f"Categoria '{c_nome}' eliminata (video spostati in '{cat_fallback}').")
                         st.rerun()
                 else:
-                    st.caption("Predefinita")
+                    st.caption("Min. 1")
 
     st.divider()
-    st.subheader("📊 Statistiche Accessi Home")
+    st.subheader("📲 Statistiche Accessi Home")
     stats_acc = st.session_state.get("statistiche_accessi", {})
     if stats_acc:
-        righe_acc = [
+        righe_stats = [
             {
-                "Utente": u_nome,
-                "Accessi": int(info_u.get("count", 0)),
-                "Ultimo Accesso": info_u.get("ultimo_accesso", "N.D.")
+                "Utente": u,
+                "Accessi Totali": int(d.get("count", 0)),
+                "Ultimo Accesso": d.get("ultimo_accesso", "Mai")
             }
-            for u_nome, info_u in stats_acc.items()
+            for u, d in stats_acc.items()
         ]
-        df_acc = pd.DataFrame(righe_acc).sort_values(by=["Accessi", "Utente"], ascending=[False, True])
-        st.table(df_acc)
-        if st.button("🧹 Azzera contatore accessi", key="btn_reset_accessi"):
-            st.session_state["statistiche_accessi"] = {}
-            salva_dati_su_disco()
-            st.success("Contatore accessi azzerato.")
-            st.rerun()
+        df_stats = pd.DataFrame(righe_stats).sort_values(
+            by=["Accessi Totali", "Utente"],
+            ascending=[False, True]
+        )
+        st.table(df_stats)
     else:
-        st.info("Nessun accesso registrato finora dalla schermata Home.")
-
-    st.divider()
-    st.subheader("🔑 Cambio PIN Admin")
-    with st.form("form_cambio_pin_admin"):
-        pin_attuale = st.text_input("PIN Attuale (default iniziale: 1234)", type="password")
-        pin_nuovo = st.text_input("Nuovo PIN (minimo 4 caratteri)", type="password")
-        pin_conferma = st.text_input("Conferma Nuovo PIN", type="password")
-        if st.form_submit_button("Aggiorna PIN Admin"):
-            if _hash_pin(pin_attuale.strip()) != auth_cfg["admin_pin_hash"]:
-                st.error("Il PIN attuale non è corretto.")
-            elif len(pin_nuovo.strip()) < 4:
-                st.error("Il nuovo PIN deve avere almeno 4 caratteri.")
-            elif pin_nuovo.strip() != pin_conferma.strip():
-                st.error("I due nuovi PIN non coincidono.")
-            else:
-                auth_cfg["admin_pin_hash"] = _hash_pin(pin_nuovo.strip())
-                salva_dati_su_disco()
-                st.success("PIN Admin aggiornato e salvato!")
+        st.info("Nessun accesso registrato ancora dalla schermata Home.")
 
     st.divider()
     st.subheader("💾 Backup & Ripristino Database (JSON)")
-    st.caption(
-        "Puoi scaricare in qualsiasi momento una copia completa del database (rosa, partite, voti, formazioni, categorie video e impostazioni) "
-        "oppure caricare un file JSON precedentemente salvato per ripristinare i dati."
-    )
-
-    col_exp, col_imp = st.columns(2)
-    with col_exp:
-        st.markdown("#### ⬇️ Esporta Backup JSON")
-        payload_export = costruisci_payload_database()
-        json_export_bytes = json.dumps(payload_export, ensure_ascii=False, indent=2).encode("utf-8")
-        nome_backup_file = f"ScoutAI_USO_Nuvolento_Backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
+    col_exp_b, col_imp_b = st.columns(2)
+    with col_exp_b:
+        json_backup_str = json.dumps(costruisci_payload_database(), ensure_ascii=False, indent=2)
+        nome_file_backup = f"scoutai_backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
         st.download_button(
-            label="📥 Scarica Backup Completo (.json)",
-            data=json_export_bytes,
-            file_name=nome_backup_file,
+            "⬇️ Esporta Backup Completo (JSON)",
+            data=json_backup_str.encode("utf-8"),
+            file_name=nome_file_backup,
             mime="application/json",
             use_container_width=True,
-            key="btn_download_backup_json"
+            key="btn_esporta_backup_json"
         )
-        st.caption(f"Contiene **{len(db_giocatori)} giocatori** e **{len(db_partite)} partite**.")
-
-    with col_imp:
-        st.markdown("#### ⬆️ Ripristina da Backup JSON")
-        uploaded_backup = st.file_uploader(
-            "Seleziona un file .json di backup ScoutAI",
+    with col_imp_b:
+        file_backup_caricato = st.file_uploader(
+            "⬆️ Ripristina da File Backup (.json)",
             type=["json"],
             key="uploader_backup_json"
         )
-        if uploaded_backup is not None:
-            if st.button("🔄 Importa e Sovrascrivi Dati Attuali", use_container_width=True, key="btn_importa_backup_json"):
+        if file_backup_caricato is not None:
+            if st.button("♻️ Ripristina Database da JSON", use_container_width=True, key="btn_ripristina_backup_json"):
                 try:
-                    uploaded_backup.seek(0)
-                    raw_text = uploaded_backup.read().decode("utf-8")
-                    parsed_payload = json.loads(raw_text)
-                    ok, msg = applica_payload_database(parsed_payload)
-                    if ok:
-                        st.success(msg)
+                    contenuto_json = json.loads(file_backup_caricato.getvalue().decode("utf-8"))
+                    ok_imp, msg_imp = applica_payload_database(contenuto_json)
+                    if ok_imp:
+                        st.success(msg_imp)
                         st.rerun()
                     else:
-                        st.error(msg)
+                        st.error(msg_imp)
                 except Exception as e:
-                    st.error(f"Errore durante la lettura del file JSON: {e}")
+                    st.error(f"Errore durante la lettura del JSON: {e}")
 
     st.divider()
-    st.subheader("☁️ Stato Sincronizzazione Permanente (GitHub)")
-    gh_status_cfg = _get_github_sync_cfg()
-    if gh_status_cfg:
+    st.subheader("🔄 Sincronizzazione GitHub")
+    gh_cfg_attivo = _get_github_sync_cfg()
+    if gh_cfg_attivo:
         st.success(
-            f"Sincronizzazione GitHub **ATTIVA** su `{gh_status_cfg['owner']}/{gh_status_cfg['repo']}` "
-            f"(branch `{gh_status_cfg['branch']}`, file `{gh_status_cfg['path']}`)."
+            f"Sincronizzazione GitHub attiva su `{gh_cfg_attivo['owner']}/{gh_cfg_attivo['repo']}` "
+            f"(file: `{gh_cfg_attivo['path']}`, ramo: `{gh_cfg_attivo['branch']}`)."
         )
-        if st.button("🔄 Forza Sincronizzazione Ora su GitHub", use_container_width=True, key="btn_force_gh_sync"):
-            try:
-                _scrivi_json_github(
-                    gh_status_cfg,
-                    costruisci_payload_database(),
-                    commit_message=f"Sync manuale Admin ({datetime.now().strftime('%Y-%m-%d %H:%M')})",
-                )
-                st.success("Database sincronizzato con successo su GitHub!")
-            except Exception as e:
-                st.error(f"Errore durante la sincronizzazione su GitHub: {e}")
+        col_gh_push, col_gh_pull = st.columns(2)
+        with col_gh_push:
+            if st.button("⬆️ Forza Salvataggio su GitHub", use_container_width=True, key="btn_gh_push"):
+                try:
+                    _scrivi_json_github(
+                        gh_cfg_attivo,
+                        costruisci_payload_database(),
+                        commit_message=f"Push manuale ScoutAI ({datetime.now().strftime('%Y-%m-%d %H:%M')})",
+                    )
+                    st.success("Stato salvato su GitHub con successo!")
+                except Exception as e:
+                    st.error(f"Errore durante il salvataggio su GitHub: {e}")
+        with col_gh_pull:
+            if st.button("⬇️ Ricarica Stato da GitHub", use_container_width=True, key="btn_gh_pull"):
+                try:
+                    payload_gh, _ = _leggi_json_github(gh_cfg_attivo)
+                    if isinstance(payload_gh, dict):
+                        ok_gh, msg_gh = applica_payload_database(payload_gh)
+                        if ok_gh:
+                            st.success(f"Stato ricaricato da GitHub ({msg_gh}).")
+                            st.rerun()
+                        else:
+                            st.error(msg_gh)
+                    else:
+                        st.warning("Nessun file JSON trovato su GitHub al percorso configurato.")
+                except Exception as e:
+                    st.error(f"Errore durante il caricamento da GitHub: {e}")
     else:
         st.info(
-            "Sincronizzazione GitHub **non configurata** (salvataggio solo su disco locale/temporaneo). "
-            "Per renderla permanente anche su Streamlit Cloud, aggiungi la sezione `[github_sync]` nei Secrets dell'app."
+            "Sincronizzazione GitHub non attiva. Per abilitarla su Streamlit Cloud aggiungi in **Secrets** la sezione `[github_sync]` "
+            "con `token`, `owner`, `repo`, `path` e `branch`."
         )
+
+st.divider()
+st.caption("ScoutAI Match Analysis • USO Nuvolento 2011 • Voti & Bonus/Malus a 2 decimali")
