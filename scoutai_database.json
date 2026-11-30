@@ -1949,8 +1949,8 @@
   },
   "statistiche_accessi": {
     "Mirko": {
-      "count": 20,
-      "ultimo_accesso": "30/11/2026 07:20"
+      "count": 21,
+      "ultimo_accesso": "30/11/2026 09:52"
     },
     "Mr. Alessandro": {
       "count": 3,
@@ -2003,6 +2003,38 @@
       "url": "https://youtu.be/dydywvLmhyg?si=jeKiZEjoHahM7tso",
       "yt_id": "dydywvLmhyg",
       "nota": "Perchè il leone è il re della savana?"
+    },
+    {
+      "id": "vid_1796032582385_5",
+      "titolo": "Consigli per il controllo palla",
+      "categoria": "Allenamenti",
+      "url": "https://youtu.be/eXzfyvXC1qc?si=JaHjVn9pTl77E2OX",
+      "yt_id": "eXzfyvXC1qc",
+      "nota": "Miglioriamo il nostro controllo palla. E'un fondamentale che in partita ci penalizza in fase di costruzione."
+    },
+    {
+      "id": "vid_1796032711245_6",
+      "titolo": "Rimanere lucidi sotto pressione.",
+      "categoria": "Allenamenti",
+      "url": "https://youtu.be/5HAf8qkjWU0?si=WSjvNPmxhLMx5Oa3",
+      "yt_id": "5HAf8qkjWU0",
+      "nota": "Miglioriamo la nostra lucidità sotto pressione."
+    },
+    {
+      "id": "vid_1796032961906_7",
+      "titolo": "Marcature e Coperture preventive.",
+      "categoria": "Allenamenti",
+      "url": "https://youtu.be/V-zCH2dDMII?si=X-4a5-ZTDkuYgj8x",
+      "yt_id": "V-zCH2dDMII",
+      "nota": "Miglioriamo le marcature, subiamo spesso gol per marcature errate."
+    },
+    {
+      "id": "vid_1796033045722_8",
+      "titolo": "Giro palla del Prevalle in Coppa Brescia.",
+      "categoria": "Clip Tattiche",
+      "url": "https://youtu.be/NzSRegN_KcM?si=rNscmuRKrnerNGPd",
+      "yt_id": "NzSRegN_KcM",
+      "nota": "Visioniamo il palleggio del Prevalle contro di noi."
     }
   ]
 }
