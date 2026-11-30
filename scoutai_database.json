@@ -1675,9 +1675,237 @@
       },
       "note_tattiche": "",
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
+    },
+    "Imperia Rezzato (28/11/2026)": {
+      "avversario": "Imperia Rezzato",
+      "data": "28/11/2026",
+      "modulo": "4-3-3",
+      "risultato": "1-6",
+      "casa_trasferta": "Casa",
+      "youtube_link": "",
+      "formazione": {
+        "1": "Samuele Cullè",
+        "2": "Mario Montanari",
+        "3": "Matteo Bignotti",
+        "4": "Gabriele Buttarelli",
+        "5": "Lorenzo Carè",
+        "6": "Giovanni Porricelli",
+        "7": "Andrea Comai",
+        "8": "Antonio Cavuoto",
+        "9": "Pietro Sguaizer",
+        "10": "Michele Felice",
+        "11": "Francesco Vita",
+        "12": "Edoardo Cominelli",
+        "13": "Mirko Bardelloni",
+        "14": "Andrea Bashmili",
+        "15": "Alessandro Grande",
+        "16": "Cristian Manzoni",
+        "17": "Nicolò Scuri",
+        "18": "Daniele Tonni",
+        "19": "",
+        "20": ""
+      },
+      "dati_prestazione": {
+        "Samuele Cullè": {
+          "minuti": 65,
+          "sicurezza_portiere": "Altalenante",
+          "parate_decisive": 2,
+          "gol_subiti": 4,
+          "errori_gravi": 2,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Mario Montanari": {
+          "ruolo_campo": "DC",
+          "minuti": 65,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Altalenante",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 1,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Matteo Bignotti": {
+          "ruolo_campo": "TS",
+          "minuti": 65,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Gabriele Buttarelli": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Positivo",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Lorenzo Carè": {
+          "ruolo_campo": "DC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Giovanni Porricelli": {
+          "ruolo_campo": "TD",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Altalenante",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Andrea Comai": {
+          "ruolo_campo": "AD",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Antonio Cavuoto": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 1,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Pietro Sguaizer": {
+          "ruolo_campo": "AT",
+          "minuti": 65,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 1,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Michele Felice": {
+          "ruolo_campo": "TQ",
+          "minuti": 40,
+          "impatto_partita": "Sottotono",
+          "gestione_palla": "Altalenante",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Francesco Vita": {
+          "ruolo_campo": "AS",
+          "minuti": 50,
+          "impatto_partita": "Sottotono",
+          "gestione_palla": "Altalenante",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Edoardo Cominelli": {
+          "minuti": 15,
+          "sicurezza_portiere": "Altalenante",
+          "parate_decisive": 0,
+          "gol_subiti": 2,
+          "errori_gravi": 2,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Mirko Bardelloni": {
+          "ruolo_campo": "AT",
+          "minuti": 15,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Andrea Bashmili": {
+          "ruolo_campo": "AS",
+          "minuti": 40,
+          "impatto_partita": "Sottotono",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Alessandro Grande": {
+          "ruolo_campo": "CC",
+          "minuti": 15,
+          "impatto_partita": "Positivo",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Cristian Manzoni": {
+          "ruolo_campo": "TS",
+          "minuti": 20,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Altalenante",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 1,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Nicolò Scuri": {
+          "ruolo_campo": "CC",
+          "minuti": 15,
+          "impatto_partita": "Positivo",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Daniele Tonni": {
+          "ruolo_campo": "AD",
+          "minuti": 30,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        }
+      },
+      "note_tattiche": "",
+      "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
     }
   },
-  "partita_attiva": "Bedizzole (22/11/2026)",
+  "partita_attiva": "Imperia Rezzato (28/11/2026)",
   "ui_theme": {
     "bg_main": "#070d19",
     "bg_card": "#0f172a",
@@ -1721,8 +1949,8 @@
   },
   "statistiche_accessi": {
     "Mirko": {
-      "count": 19,
-      "ultimo_accesso": "26/11/2026 15:12"
+      "count": 20,
+      "ultimo_accesso": "30/11/2026 07:20"
     },
     "Mr. Alessandro": {
       "count": 3,
