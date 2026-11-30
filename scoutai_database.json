@@ -716,7 +716,7 @@
           "gestione_palla": "Pulita",
           "gol_fatti": 2,
           "assist": 0,
-          "errori_gravi": 1,
+          "errori_gravi": 2,
           "ammonito": false,
           "espulso": false
         },
@@ -1905,7 +1905,7 @@
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
     }
   },
-  "partita_attiva": "Imperia Rezzato (28/11/2026)",
+  "partita_attiva": "S.Carlo Rezzato (08/11/2026)",
   "ui_theme": {
     "bg_main": "#070d19",
     "bg_card": "#0f172a",
@@ -1926,7 +1926,6 @@
     "read_only_boys": true,
     "sezioni_ragazzi": [
       "🎥 Video Analisi",
-      "⚡ Inserimento Parametri & Voti",
       "📈 Riepilogo Squadra",
       "📊 Grafici & Analisi Visiva",
       "⚖️ Confronto Giocatori",
