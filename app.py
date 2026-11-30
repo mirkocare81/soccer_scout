@@ -1643,15 +1643,14 @@ def calcola_statistiche_stagionali_giocatore(nome_giocatore, db_partite, db_gioc
         "serie_match": serie_match,
     }
 
-def calcola_mvp_partita(p_val, db_partite, db_giocatori):
+def calcola_top3_mvp_partita(p_val, db_partite, db_giocatori):
     """
-    Determina il/i giocatore/i MVP di una partita in base a:
-    1) Voto più alto (calcola_voto)
-    2) A parità di voto: punteggio/contributo netto ((gol + assist) - errori_gravi)
-    3) Ancora in parità: più gol, poi più assist, poi meno errori gravi
-    4) Ancora in parità: minor minutaggio nella partita
-    5) Ancora in parità: minor minutaggio stagionale
-    6) In caso di parità totale su tutti i criteri: restituisce tutti i giocatori a pari merito.
+    Calcola i migliori 3 giocatori di una singola partita ordinati per:
+      1) Voto decrescente (-voto)
+      2) A parità di voto: minori errori gravi in quella partita (+errori)
+      3) A parità di voto e minori errori gravi: pari merito
+    Include eventuali giocatori a pari merito con la 3ª posizione.
+    Restituisce una lista di dict con chiave 'posizione' (1, 2 o 3) e 'pari_merito' (bool).
     """
     minuti_stag_map = {}
     for _, p_item in db_partite.items():
@@ -1710,35 +1709,61 @@ def calcola_mvp_partita(p_val, db_partite, db_giocatori):
     if not candidati:
         return []
 
-    def _chiave_tiebreak(c):
-        return (
-            -c["voto"],
-            -c["punteggio_contributo"],
-            -c["gol"],
-            -c["assist"],
-            c["errori"],
-            c["min_partita"],
-            c["min_stagione"],
-        )
+    def _chiave_rank_gara(c):
+        return (-c["voto"], c["errori"])
 
-    migliore = min(candidati, key=_chiave_tiebreak)
-    chiave_migliore = _chiave_tiebreak(migliore)
-    return [c for c in candidati if _chiave_tiebreak(c) == chiave_migliore]
+    candidati.sort(key=lambda c: (-c["voto"], c["errori"], c["nome"]))
+
+    chiavi_uniche = sorted({_chiave_rank_gara(c) for c in candidati})
+    chiavi_top3 = chiavi_uniche[:3]
+    mappa_posizione = {chiave: idx + 1 for idx, chiave in enumerate(chiavi_top3)}
+
+    top3 = [c for c in candidati if _chiave_rank_gara(c) in mappa_posizione]
+    conteggio_chiave = {}
+    for c in top3:
+        ch = _chiave_rank_gara(c)
+        conteggio_chiave[ch] = conteggio_chiave.get(ch, 0) + 1
+
+    for c in top3:
+        ch = _chiave_rank_gara(c)
+        c["posizione"] = mappa_posizione[ch]
+        c["pari_merito"] = conteggio_chiave[ch] > 1
+
+    return top3
+
+
+def calcola_mvp_partita(p_val, db_partite, db_giocatori):
+    """Restituisce l'MVP nr. 1 (o i pari merito al 1° posto) di una singola partita."""
+    top3 = calcola_top3_mvp_partita(p_val, db_partite, db_giocatori)
+    if not top3:
+        return []
+    return [c for c in top3 if c.get("posizione") == 1]
 
 
 def calcola_mvp_stagione(db_partite, db_giocatori):
     """
-    Calcola l'MVP (o i pari merito totali) della stagione considerando:
+    Calcola l'MVP (o i pari merito totali) della stagione considerando SOLO i giocatori
+    che compaiono almeno una volta come MVP nr. 1 in una singola partita:
     1) Media voto stagionale più alta
     2) Punteggio/contributo netto stagionale più alto ((gol + assist) - errori_gravi)
     3) Più gol stagionali, poi più assist stagionali, poi meno errori gravi stagionali
     4) Minor minutaggio stagionale totale
     5) In caso di parità totale: restituisce tutti i giocatori a pari merito.
     """
+    giocatori_mvp_nr1 = set()
+    for _, p_val in db_partite.items():
+        mvp_gara = calcola_mvp_partita(p_val, db_partite, db_giocatori)
+        for m in mvp_gara:
+            if m.get("nome"):
+                giocatori_mvp_nr1.add(m["nome"])
+
+    if not giocatori_mvp_nr1:
+        return []
+
     agg = {}
     for _, p_val in db_partite.items():
         for n, nome in p_val.get("formazione", {}).items():
-            if not nome:
+            if not nome or nome not in giocatori_mvp_nr1:
                 continue
             d_p = p_val.get("dati_prestazione", {}).get(nome, {})
             if not d_p:
@@ -2240,11 +2265,13 @@ if menu == "📋 Setup Partite & Formazioni":
             p_info["youtube_link"] = ""
         if "dati_prestazione" not in p_info:
             p_info["dati_prestazione"] = {}
+        if "formazione" not in p_info or not isinstance(p_info["formazione"], dict):
+            p_info["formazione"] = {str(i): "" for i in range(1, 21)}
 
         st.divider()
         st.subheader(f"⚙️ Configurazione Partita & Formazione: {partita_selezionata}")
 
-        formazione_corrente = p_info.get("formazione", {})
+        formazione_corrente = p_info["formazione"]
 
         if lettura_only:
             st.markdown(
@@ -2268,62 +2295,115 @@ if menu == "📋 Setup Partite & Formazioni":
             else:
                 st.info("Formazione non ancora impostata per questa partita.")
         else:
-            with st.form(f"config_partita_{partita_selezionata}"):
-                c_avv, c_res, c_ct, c_mod = st.columns(4)
-                with c_avv:
-                    nuovo_avv = st.text_input("Squadra Avversaria", value=p_info.get("avversario", ""))
-                with c_res:
-                    nuovo_risultato = st.text_input("Risultato (es. 3-1)", value=p_info.get("risultato", "N.D."))
-                with c_ct:
-                    ct_opts = ["Casa", "Trasferta"]
-                    idx_ct = ct_opts.index(p_info.get("casa_trasferta", "Casa")) if p_info.get("casa_trasferta", "Casa") in ct_opts else 0
-                    nuovo_ct = st.selectbox("Casa / Trasferta", ct_opts, index=idx_ct)
-                with c_mod:
-                    moduli_disponibili = ["4-3-3", "4-4-2", "3-5-2", "4-2-3-1"]
-                    idx_mod = moduli_disponibili.index(p_info["modulo"]) if p_info["modulo"] in moduli_disponibili else 0
-                    nuovo_modulo = st.selectbox("Modulo di Gioco", moduli_disponibili, index=idx_mod)
+            tutta_rosa = list(db_giocatori.keys())
 
-                st.info("ℹ️ I numeri **1** e **12** sono assegnati ai Portieri. I giocatori già inseriti in formazione vengono automaticamente esclusi dalle tendine per evitare duplicati.")
+            # Sincronizza i valori live da session_state così ogni tendina esclude in tempo reale i giocatori già selezionati in un altro box
+            formazione_live = {}
+            for idx_slot in range(1, 21):
+                chiave_w = f"tit_{idx_slot}_{partita_selezionata}" if idx_slot <= 11 else f"res_{idx_slot}_{partita_selezionata}"
+                if chiave_w in st.session_state:
+                    val_w = st.session_state[chiave_w]
+                else:
+                    val_w = formazione_corrente.get(str(idx_slot), formazione_corrente.get(idx_slot, ""))
+                    st.session_state[chiave_w] = val_w if val_w in tutta_rosa else ""
+                formazione_live[str(idx_slot)] = st.session_state[chiave_w]
 
-                tutta_rosa = list(db_giocatori.keys())
+            st.markdown('<div class="scoutai-box">', unsafe_allow_html=True)
+            c_avv, c_res, c_ct, c_mod = st.columns(4)
+            with c_avv:
+                nuovo_avv = st.text_input(
+                    "Squadra Avversaria",
+                    value=p_info.get("avversario", ""),
+                    key=f"cfg_avv_{partita_selezionata}"
+                )
+            with c_res:
+                nuovo_risultato = st.text_input(
+                    "Risultato (es. 3-1)",
+                    value=p_info.get("risultato", "N.D."),
+                    key=f"cfg_ris_{partita_selezionata}"
+                )
+            with c_ct:
+                ct_opts = ["Casa", "Trasferta"]
+                idx_ct = ct_opts.index(p_info.get("casa_trasferta", "Casa")) if p_info.get("casa_trasferta", "Casa") in ct_opts else 0
+                nuovo_ct = st.selectbox(
+                    "Casa / Trasferta",
+                    ct_opts,
+                    index=idx_ct,
+                    key=f"cfg_ct_{partita_selezionata}"
+                )
+            with c_mod:
+                moduli_disponibili = ["4-3-3", "4-4-2", "3-5-2", "4-2-3-1"]
+                idx_mod = moduli_disponibili.index(p_info["modulo"]) if p_info["modulo"] in moduli_disponibili else 0
+                nuovo_modulo = st.selectbox(
+                    "Modulo di Gioco",
+                    moduli_disponibili,
+                    index=idx_mod,
+                    key=f"cfg_mod_{partita_selezionata}"
+                )
 
-                st.markdown("### 🔴 Titolari (Maglie 1 - 11)")
-                cols_tit = st.columns(4)
-                for i in range(1, 12):
-                    with cols_tit[(i-1) % 4]:
-                        curr_val = formazione_corrente.get(str(i), formazione_corrente.get(i, ""))
-                        selezionati_altrove = [
-                            val for k, val in formazione_corrente.items()
-                            if str(k) != str(i) and val != ""
-                        ]
-                        opzioni_slot = [""] + [g for g in tutta_rosa if g not in selezionati_altrove or g == curr_val]
-                        idx_val = opzioni_slot.index(curr_val) if curr_val in opzioni_slot else 0
-                        label_ruolo = "PORTIERE" if i == 1 else "Titolare"
-                        p_info["formazione"][str(i)] = st.selectbox(f"N° {i} ({label_ruolo})", opzioni_slot, index=idx_val, key=f"tit_{i}_{partita_selezionata}")
+            st.info("ℹ️ I numeri **1** e **12** sono assegnati ai Portieri. Non appena inserisci un giocatore in un box, scompare automaticamente dalle tendine degli altri box.")
 
-                st.markdown("### 🔵 Riserve / Panchina (Maglie 12 - 20)")
-                cols_res = st.columns(3)
-                for i in range(12, 21):
-                    with cols_res[(i-12) % 3]:
-                        curr_val = formazione_corrente.get(str(i), formazione_corrente.get(i, ""))
-                        selezionati_altrove = [
-                            val for k, val in formazione_corrente.items()
-                            if str(k) != str(i) and val != ""
-                        ]
-                        opzioni_slot = [""] + [g for g in tutta_rosa if g not in selezionati_altrove or g == curr_val]
-                        idx_val = opzioni_slot.index(curr_val) if curr_val in opzioni_slot else 0
-                        label_ruolo = "PORTIERE RIS." if i == 12 else "Riserva"
-                        p_info["formazione"][str(i)] = st.selectbox(f"N° {i} ({label_ruolo})", opzioni_slot, index=idx_val, key=f"res_{i}_{partita_selezionata}")
+            def _aggiorna_slot_formazione(slot_str):
+                chiave_w = f"tit_{slot_str}_{partita_selezionata}" if int(slot_str) <= 11 else f"res_{slot_str}_{partita_selezionata}"
+                p_info["formazione"][slot_str] = st.session_state.get(chiave_w, "")
 
-                if st.form_submit_button("Conferma e Salva Dati Partita"):
-                    p_info["avversario"] = (nuovo_avv or "").strip()
-                    p_info["risultato"] = (nuovo_risultato or "N.D.").strip()
-                    p_info["casa_trasferta"] = nuovo_ct
-                    p_info["modulo"] = nuovo_modulo
-                    st.session_state["partita_attiva"] = partita_selezionata
-                    salva_dati_su_disco()
-                    st.success("Dati partita e formazione salvati con successo!")
-                    st.rerun()
+            st.markdown("### 🔴 Titolari (Maglie 1 - 11)")
+            cols_tit = st.columns(4)
+            for i in range(1, 12):
+                with cols_tit[(i-1) % 4]:
+                    slot_s = str(i)
+                    curr_val = formazione_live.get(slot_s, "")
+                    selezionati_altrove = {
+                        val for k, val in formazione_live.items()
+                        if str(k) != slot_s and val
+                    }
+                    opzioni_slot = [""] + [g for g in tutta_rosa if g not in selezionati_altrove or g == curr_val]
+                    if curr_val not in opzioni_slot:
+                        st.session_state[f"tit_{i}_{partita_selezionata}"] = ""
+                    label_ruolo = "PORTIERE" if i == 1 else "Titolare"
+                    scelto_tit = st.selectbox(
+                        f"N° {i} ({label_ruolo})",
+                        opzioni_slot,
+                        key=f"tit_{i}_{partita_selezionata}",
+                        on_change=_aggiorna_slot_formazione,
+                        args=(slot_s,)
+                    )
+                    p_info["formazione"][slot_s] = scelto_tit
+
+            st.markdown("### 🔵 Riserve / Panchina (Maglie 12 - 20)")
+            cols_res = st.columns(3)
+            for i in range(12, 21):
+                with cols_res[(i-12) % 3]:
+                    slot_s = str(i)
+                    curr_val = formazione_live.get(slot_s, "")
+                    selezionati_altrove = {
+                        val for k, val in formazione_live.items()
+                        if str(k) != slot_s and val
+                    }
+                    opzioni_slot = [""] + [g for g in tutta_rosa if g not in selezionati_altrove or g == curr_val]
+                    if curr_val not in opzioni_slot:
+                        st.session_state[f"res_{i}_{partita_selezionata}"] = ""
+                    label_ruolo = "PORTIERE RIS." if i == 12 else "Riserva"
+                    scelto_res = st.selectbox(
+                        f"N° {i} ({label_ruolo})",
+                        opzioni_slot,
+                        key=f"res_{i}_{partita_selezionata}",
+                        on_change=_aggiorna_slot_formazione,
+                        args=(slot_s,)
+                    )
+                    p_info["formazione"][slot_s] = scelto_res
+
+            st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+            if st.button("Conferma e Salva Dati Partita", use_container_width=True, key=f"btn_salva_setup_{partita_selezionata}"):
+                p_info["avversario"] = (nuovo_avv or "").strip()
+                p_info["risultato"] = (nuovo_risultato or "N.D.").strip()
+                p_info["casa_trasferta"] = nuovo_ct
+                p_info["modulo"] = nuovo_modulo
+                st.session_state["partita_attiva"] = partita_selezionata
+                salva_dati_su_disco()
+                st.success("Dati partita e formazione salvati con successo!")
+                st.rerun()
+            st.markdown('</div>', unsafe_allow_html=True)
 
 # =====================================================================
 # 2. LAVAGNA TATTICA
@@ -4131,9 +4211,8 @@ elif menu == "📊 Grafici & Analisi Visiva":
 elif menu == "🏅 MVP":
     st.title("🏅 MVP di Partita & Stagione")
     st.caption(
-        "Genera l'**MVP della stagione** dal pulsante in alto o consulta i box compatti per ogni partita "
-        "in base a **voto** e **punteggio contributi**, con spareggio su gol, assist, meno errori gravi e minor minutaggio (partita poi stagione), "
-        "oppure tutti i giocatori a pari merito in caso di parità totale."
+        "Genera l'**MVP della stagione** (calcolato esclusivamente tra i giocatori che compaiono almeno una volta come **MVP nr. 1** in una singola partita) "
+        "oppure consulta i migliori **3 giocatori** di ogni partita ordinati per **voto** (a parità di voto, **minori errori gravi** in quella gara, altrimenti **pari merito**)."
     )
 
     if not db_partite:
@@ -4153,7 +4232,7 @@ elif menu == "🏅 MVP":
         mvp_stag_list = calcola_mvp_stagione(db_partite, db_giocatori)
         if not mvp_stag_list:
             nomi_mvp_stag = "Nessun dato disponibile"
-            dettagli_mvp_stag = "Inserisci almeno una prestazione con minuti > 0 per calcolare l'MVP stagionale."
+            dettagli_mvp_stag = "Inserisci almeno una prestazione con minuti > 0 per individuare almeno un MVP nr. 1 di partita."
             badge_stag_lbl = "MVP DELLA STAGIONE"
         else:
             badge_stag_lbl = "MVP DELLA STAGIONE · PARI MERITO" if len(mvp_stag_list) > 1 else "MVP DELLA STAGIONE"
@@ -4240,18 +4319,20 @@ elif menu == "🏅 MVP":
         key=lambda item: parse_data_partita(item[1].get("data", "01/01/2026"))
     )
 
+    medaglie_pos = {1: "🥇", 2: "🥈", 3: "🥉"}
+
     for idx_m in range(0, len(partite_ordinate_mvp), 3):
         cols_mvp = st.columns(3)
         for j in range(3):
             if idx_m + j >= len(partite_ordinate_mvp):
                 continue
             p_nome, p_val = partite_ordinate_mvp[idx_m + j]
-            lista_mvp = calcola_mvp_partita(p_val, db_partite, db_giocatori)
+            top3_mvp = calcola_top3_mvp_partita(p_val, db_partite, db_giocatori)
             data_m = p_val.get("data", "N.D.")
             ris_m = p_val.get("risultato", "N.D.")
 
             with cols_mvp[j]:
-                if not lista_mvp:
+                if not top3_mvp:
                     st.markdown(f"""
                     <div style="
                         background-color: {tema['bg_card']};
@@ -4263,24 +4344,31 @@ elif menu == "🏅 MVP":
                     ">
                         <div style="font-weight:700; font-size:13px; color:{tema['text_color']};">⚽ {p_nome}</div>
                         <div style="font-size:11px; color:#94a3b8; margin-top:2px;">{data_m} · Ris. {ris_m}</div>
-                        <div style="font-size:12px; color:#94a3b8; margin-top:6px;">MVP: <strong>N.D.</strong></div>
+                        <div style="font-size:12px; color:#94a3b8; margin-top:6px;">TOP 3 MVP: <strong>N.D.</strong></div>
                     </div>
                     """, unsafe_allow_html=True)
                     continue
 
-                ex_aequo = len(lista_mvp) > 1
-                badge_lbl = "PARI MERITO" if ex_aequo else "MVP"
+                primi_pari = sum(1 for item in top3_mvp if item.get("posizione") == 1) > 1
+                badge_lbl = "TOP 3 · PARI MERITO 1°" if primi_pari else "TOP 3 MVP"
                 righe_mvp_html = []
-                for m_item in lista_mvp:
+                for m_item in top3_mvp:
+                    pos_num = int(m_item.get("posizione", 1))
+                    icona_pos = medaglie_pos.get(pos_num, "🏅")
+                    pari_tag = " (pari merito)" if m_item.get("pari_merito") else ""
+                    bg_riga = "rgba(255,255,255,0.065)" if pos_num == 1 else "rgba(255,255,255,0.03)"
+                    bordo_riga = accent_hex if pos_num == 1 else glow_border_rgba
                     righe_mvp_html.append(
                         f'<div style="margin-top:6px;padding:7px 9px;border-radius:{max(6, radius_px-6)}px;'
-                        f'background:rgba(255,255,255,0.04);border:1px solid {glow_border_rgba};">'
+                        f'background:{bg_riga};border:1px solid {bordo_riga};">'
                         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-                        f'<span style="font-size:13px;font-weight:800;color:{tema["text_color"]} !important;line-height:1.25;">🏅 {m_item["nome"]}</span>'
+                        f'<span style="font-size:13px;font-weight:800;color:{tema["text_color"]} !important;line-height:1.25;">'
+                        f'{icona_pos} {pos_num}° {m_item["nome"]}<span style="font-size:11px;font-weight:600;color:#94a3b8;">{pari_tag}</span>'
+                        f'</span>'
                         f'<span style="font-size:12px;font-weight:800;color:{accent_hex} !important;white-space:nowrap;line-height:1.25;">{m_item["voto"]:.1f}</span>'
                         f'</div>'
                         f'<div style="font-size:11px;color:#cbd5e1 !important;margin-top:3px;line-height:1.3;">'
-                        f'Gol {m_item["gol"]} · Ass {m_item["assist"]} · Err {m_item["errori"]} · Min {m_item["min_partita"]}\' (Stag {m_item["min_stagione"]}\')'
+                        f'Err {m_item["errori"]} · Gol {m_item["gol"]} · Ass {m_item["assist"]} · Min {m_item["min_partita"]}\''
                         f'</div>'
                         f'</div>'
                     )
@@ -4402,433 +4490,413 @@ elif menu == "🟨 Fair Play":
         )
         st.table(df_g_fp)
     else:
-        st.info("Nessuna ammonizione o espulsione spuntata finora nei parametri delle partite.")
+        st.info("Nessuna ammonizione o espulsione registrata finora.")
 
     st.divider()
     st.subheader("🗓️ Dettaglio per Partita")
     if dettaglio_match_fp:
         st.table(pd.DataFrame(dettaglio_match_fp))
     else:
-        st.info("Nessuna partita con cartellini registrati.")
+        st.info("Nessun provvedimento disciplinare registrato nelle partite.")
 
 # =====================================================================
 # 10. GESTIONE ROSA
 # =====================================================================
 elif menu == "👤 Gestione Rosa":
-    st.title("👤 Gestione Rosa Squadra")
+    st.title("👤 Gestione Rosa Giocatori")
     lettura_only = is_sola_lettura()
+    ruoli_rosa_opzioni = [
+        "Portiere (POR)",
+        "Difensore Centrale (DC)",
+        "Terzino (TS/TD)",
+        "Centrocampista (CC)",
+        "Esterno (EST)",
+        "Attaccante (ATT)",
+        "Riserva / Jolly"
+    ]
 
     if not lettura_only:
-        st.subheader("📥 Template & Importazione CSV Rosa")
-        col_dl, col_rs = st.columns(2)
-        with col_dl:
-            df_template = pd.DataFrame({
-                "Nome": ["Mario Rossi", "Luigi Bianchi"],
-                "Ruolo": ["Difensore Centrale (DC)", "Portiere (POR)"]
-            })
-            csv_template = df_template.to_csv(index=False).encode('utf-8')
-            st.download_button(
-                "📥 Scarica Template CSV Rosa",
-                data=csv_template,
-                file_name="template_rosa_scoutai.csv",
-                mime="text/csv",
-                use_container_width=True
-            )
-        with col_rs:
-            if st.button("🗑️ Resetta Tutta la Rosa", use_container_width=True, type="secondary"):
-                st.session_state["database_giocatori"] = {}
-                salva_dati_su_disco()
-                st.success("Rosa resettata completamente!")
-                st.rerun()
-
-        uploaded_csv = st.file_uploader("📤 Carica file CSV compilato con la nuova rosa", type=["csv"])
-        if uploaded_csv is not None:
-            df_upload = None
-            for enc in ['utf-8', 'latin-1', 'cp1252', 'iso-8859-1']:
-                try:
-                    uploaded_csv.seek(0)
-                    df_upload = pd.read_csv(uploaded_csv, encoding=enc)
-                    break
-                except Exception:
-                    continue
-
-            if df_upload is not None:
-                if "Nome" in df_upload.columns and "Ruolo" in df_upload.columns:
-                    st.success(f"File CSV letto con successo! Trovati {len(df_upload)} record.")
-                    if st.button("✅ Conferma e Sostituisci Rosa con il File Caricato", type="primary"):
-                        nuova_rosa = {}
-                        for _, row in df_upload.iterrows():
-                            nome = str(row["Nome"]).strip()
-                            ruolo = str(row["Ruolo"]).strip()
-                            if nome and nome.lower() != 'nan':
-                                vecchia_foto = ottieni_foto_valida(nome, db_giocatori)
-                                nuova_rosa[nome] = {"ruolo": ruolo, "partite": {}, "foto_path": vecchia_foto}
-                        st.session_state["database_giocatori"] = nuova_rosa
-                        salva_dati_su_disco()
-                        st.success(f"Rosa aggiornata con successo! Caricati {len(nuova_rosa)} giocatori.")
-                        st.rerun()
-                else:
-                    st.error("Il file CSV deve contenere esattamente le colonne 'Nome' e 'Ruolo'.")
-            else:
-                st.error("Errore nella lettura del file CSV: impossibile decodificare il file.")
-
-        st.divider()
-
-        with st.form("aggiungi_giocatore_form"):
-            st.subheader("Aggiungi Singolo Giocatore Manualmente")
-            n_nome = st.text_input("Nome e Cognome")
-            n_ruolo = st.selectbox("Ruolo", ["Portiere (POR)", "Difensore Centrale (DC)", "Terzino (TS/TD)", "Centrocampista (CC)", "Esterno (EST)", "Attaccante (ATT)"])
-            if st.form_submit_button("Aggiungi alla Rosa") and n_nome:
-                if n_nome not in db_giocatori:
-                    db_giocatori[n_nome] = {"ruolo": n_ruolo, "partite": {}, "foto_path": None}
-                    salva_dati_su_disco()
-                    st.success(f"{n_nome} aggiunto alla rosa!")
-                    st.rerun()
-
-        st.divider()
-        st.subheader("📷 Foto Profilo Giocatori")
-        if db_giocatori:
-            nomi_foto = list(db_giocatori.keys())
-            gioc_foto_sel = st.selectbox("Seleziona giocatore per gestire la foto", nomi_foto, key="sel_gioc_foto")
-            foto_attuale = ottieni_foto_valida(gioc_foto_sel, db_giocatori)
-
-            c_prev_f, c_up_f = st.columns([0.22, 0.78])
-            with c_prev_f:
-                if foto_attuale:
-                    st.image(foto_attuale, width=90)
-                else:
-                    st.markdown(
-                        "<div style='width:90px;height:90px;border-radius:12px;display:flex;align-items:center;"
-                        "justify-content:center;background:#1e2230;font-size:36px;'>🧑🏻</div>",
-                        unsafe_allow_html=True
-                    )
-            with c_up_f:
-                up_foto = st.file_uploader(
-                    f"Carica foto per {gioc_foto_sel} (PNG, JPG, JPEG, WEBP)",
+        with st.form("nuovo_giocatore"):
+            c_nome, c_ruolo, c_foto = st.columns([1.4, 1.3, 1.3])
+            with c_nome:
+                nome = st.text_input("Nome e Cognome Giocatore")
+            with c_ruolo:
+                ruolo = st.selectbox("Ruolo Principale", ruoli_rosa_opzioni)
+            with c_foto:
+                foto_nuova = st.file_uploader(
+                    "Foto Giocatore (opzionale)",
                     type=["png", "jpg", "jpeg", "webp"],
-                    key=f"up_foto_{gioc_foto_sel}"
+                    key="foto_nuovo_giocatore"
                 )
-                b_salva_f, b_rimuovi_f = st.columns(2)
-                with b_salva_f:
-                    if st.button("💾 Salva Foto Giocatore", key=f"btn_salva_foto_{gioc_foto_sel}"):
-                        if up_foto is not None:
-                            path_salvato = salva_foto_giocatore(gioc_foto_sel, up_foto)
-                            db_giocatori[gioc_foto_sel]["foto_path"] = path_salvato
-                            salva_dati_su_disco()
-                            st.success(f"Foto salvata per {gioc_foto_sel}!")
-                            st.rerun()
-                        else:
-                            st.warning("Seleziona prima un file immagine.")
-                with b_rimuovi_f:
-                    if st.button("🗑️ Rimuovi Foto", key=f"btn_rimuovi_foto_{gioc_foto_sel}"):
-                        vecchio = db_giocatori[gioc_foto_sel].get("foto_path")
-                        if vecchio and os.path.exists(vecchio):
-                            try:
-                                os.remove(vecchio)
-                            except Exception:
-                                pass
-                        db_giocatori[gioc_foto_sel]["foto_path"] = None
-                        salva_dati_su_disco()
-                        st.info(f"Foto rimossa per {gioc_foto_sel}.")
-                        st.rerun()
-
-        st.divider()
-
-    st.subheader("Rosa Attuale")
-    for g, d in db_giocatori.items():
-        foto_g = ottieni_foto_valida(g, db_giocatori)
-        cols = st.columns([0.12, 3, 2, 1]) if not lettura_only else st.columns([0.12, 3, 2])
-        with cols[0]:
-            if foto_g:
-                st.image(foto_g, width=44)
-            else:
-                st.markdown("🧑🏻")
-        cols[1].write(f"**{g}**")
-        cols[2].write(d["ruolo"])
-        if not lettura_only:
-            if cols[3].button("🗑️", key=f"del_g_{g}"):
-                del db_giocatori[g]
-                salva_dati_su_disco()
-                st.rerun()
-
-# =====================================================================
-# 11. EDITOR GRAFICA & PERSONALIZZAZIONE UI
-# =====================================================================
-elif menu == "🎨 Editor Grafica":
-    st.title("🎨 Editor Grafica & Personalizzazione UI")
-    lettura_only = is_sola_lettura()
-
-    st.subheader("🗂️ Visibilità Schede")
-    if lettura_only:
-        st.info("Schede attive attualmente: " + ", ".join(auth_cfg.get("schede_attive", TUTTE_LE_SCHEDE_APP)))
-    else:
-        nuove_schede_graf, appl_admin_graf = render_controllo_schede_ui(key_prefix="grafica")
-        if st.button("💾 Applica Visibilità Schede", key="btn_applica_schede_grafica"):
-            st.session_state["auth_config"]["schede_attive"] = nuove_schede_graf
-            st.session_state["auth_config"]["applica_nascoste_ad_admin"] = appl_admin_graf
-            salva_dati_su_disco()
-            st.session_state["ui_notice"] = ("Visibilità schede aggiornata con successo!", "✅")
-            st.rerun()
+            if st.form_submit_button("Aggiungi Giocatore alla Rosa") and nome:
+                nome_pulito = nome.strip()
+                if nome_pulito in db_giocatori:
+                    st.warning("Giocatore già presente in rosa.")
+                else:
+                    foto_salvata = salva_foto_giocatore(nome_pulito, foto_nuova) if foto_nuova else None
+                    db_giocatori[nome_pulito] = {
+                        "ruolo": ruolo,
+                        "partite": {},
+                        "foto_path": foto_salvata
+                    }
+                    salva_dati_su_disco()
+                    st.success(f"Giocatore {nome_pulito} aggiunto!")
+                    st.rerun()
 
     st.divider()
+    st.subheader("📋 Elenco Rosa Attuale")
 
-    if lettura_only:
-        st.info("👀 In modalità sola lettura puoi visualizzare il tema attivo e attivare/disattivare la modalità schermo intero.")
-        if st.button("🖥️ Attiva/Disattiva Schermo Intero", use_container_width=True):
-            st.session_state["fullscreen_mode"] = not st.session_state["fullscreen_mode"]
-            salva_dati_su_disco()
-            st.rerun()
+    if not db_giocatori:
+        st.info("Nessun giocatore presente in rosa.")
     else:
-        st.subheader("1. Preset Rapidi")
-        cols_p = st.columns(len(PRESET_TEMI))
-        for idx, (nome_preset, dati_preset) in enumerate(PRESET_TEMI.items()):
-            with cols_p[idx]:
-                if st.button(f"🎨 {nome_preset}", use_container_width=True, key=f"preset_{idx}"):
-                    st.session_state["ui_theme"] = dati_preset.copy()
-                    salva_dati_su_disco()
-                    st.session_state["ui_notice"] = (f"Preset '{nome_preset}' applicato con successo!", "🎨")
-                    st.rerun()
-
-        st.divider()
-
-        st.subheader("2. Colori & Effetti (Sfondo, Card, Glow, Ombra e Testo)")
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            bg_main = st.color_picker("Sfondo Principale", value=tema["bg_main"])
-            bg_card = st.color_picker("Sfondo Card & Box", value=tema["bg_card"])
-        with c2:
-            bg_sidebar = st.color_picker("Sfondo Sidebar", value=tema["bg_sidebar"])
-            accent = st.color_picker("Colore Accento & Glow", value=tema["accent"])
-        with c3:
-            text_color = st.color_picker("Colore Testo", value=tema["text_color"])
-            border_color = st.color_picker("Colore Bordo Base", value=tema["border_color"])
-
-        st.divider()
-
-        st.subheader("3. Tipografia, Bordi, Glow & Ombreggiatura")
-        c4, c5, c6 = st.columns(3)
-        with c4:
-            font_size = st.slider("Dimensione Testo Base (px)", min_value=13, max_value=22, value=int(tema.get("font_size", 16)))
-            border_radius = st.slider("Arrotondamento Bordi (px)", min_value=0, max_value=24, value=int(tema.get("border_radius", 12)))
-        with c5:
-            glow_intensity = st.slider("Intensità Glow (%)", min_value=0, max_value=80, value=int(tema.get("glow_intensity", 25)))
-            glow_width = st.slider("Ampiezza Bagliore Glow (px)", min_value=0, max_value=36, value=int(tema.get("glow_width", 14)))
-        with c6:
-            shadow_intensity = st.slider("Profondità Ombra Esterna (%)", min_value=0, max_value=80, value=int(tema.get("shadow_intensity", 25)))
-            fullscreen_toggle = st.toggle("Modalità Schermo Intero", value=is_fullscreen)
-
-        st.divider()
-
-        st.subheader("4. CSS Personalizzato (Avanzato)")
-        custom_css = st.text_area(
-            "Regole CSS extra (opzionale)",
-            value=tema.get("custom_css", ""),
-            height=110,
-            placeholder="Es: .stMetric { border-left: 4px solid #10b981; }"
-        )
-
-        col_save, col_reset = st.columns(2)
-        with col_save:
-            if st.button("💾 Applica e Salva Grafica", use_container_width=True, type="primary"):
-                st.session_state["ui_theme"] = {
-                    "bg_main": bg_main,
-                    "bg_card": bg_card,
-                    "bg_sidebar": bg_sidebar,
-                    "accent": accent,
-                    "text_color": text_color,
-                    "border_color": border_color,
-                    "font_size": font_size,
-                    "border_radius": border_radius,
-                    "glow_intensity": glow_intensity,
-                    "glow_width": glow_width,
-                    "shadow_intensity": shadow_intensity,
-                    "custom_css": custom_css
-                }
-                st.session_state["fullscreen_mode"] = fullscreen_toggle
-                salva_dati_su_disco()
-                st.session_state["ui_notice"] = ("Tema grafico, glow, ombre e impostazioni salvati con successo!", "💾")
-                st.rerun()
-
-        with col_reset:
-            if st.button("↩️ Ripristina Valori Predefiniti", use_container_width=True):
-                st.session_state["ui_theme"] = PRESET_TEMI["Emerald Dark (Default)"].copy()
-                st.session_state["fullscreen_mode"] = False
-                salva_dati_su_disco()
-                st.session_state["ui_notice"] = ("Grafica ripristinata ai valori predefiniti!", "↩️")
-                st.rerun()
-
-        st.divider()
-        st.subheader("5. Anteprima Live")
-        anteprima_glow = f"0 10px 24px rgba(0,0,0,{shadow_intensity/100:.2f}), 0 0 {glow_width}px {hex_to_rgba(accent, glow_intensity/100)}"
-        st.markdown(f"""
-        <div style="
-            background-color: {bg_card};
-            border: 1px solid {hex_to_rgba(accent, min(0.85, max(0.25, (glow_intensity/100)*1.4)))};
-            border-radius: {border_radius}px;
-            padding: 20px;
-            box-shadow: {anteprima_glow};
-            font-size: {font_size}px;
-        ">
-            <h4 style="margin-top:0; color:{accent};">USO Nuvolento - Anteprima Card</h4>
-            <p style="margin-bottom:0; color:{text_color};">
-                Questo box mostra in tempo reale colori, arrotondamento, intensità/ampiezza del <strong>glow</strong> e profondità dell'<strong>ombra esterna</strong>.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    avviso = st.session_state.get("ui_notice")
-    if avviso:
-        msg_avviso, ico_avviso = avviso
-        st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
-        mostra_notifica_tema(msg_avviso, ico_avviso)
-        st.session_state["ui_notice"] = None
+        for k_g, v_g in list(db_giocatori.items()):
+            foto_curr = ottieni_foto_valida(k_g, db_giocatori)
+            st.markdown("<div class='scoutai-box' style='padding: 12px 16px; margin-bottom: 10px;'>", unsafe_allow_html=True)
+            if lettura_only:
+                col_img, col_info = st.columns([0.12, 0.88])
+                with col_img:
+                    if foto_curr:
+                        st.image(foto_curr, width=64)
+                    else:
+                        st.markdown("<div style='font-size:32px; text-align:center;'>🧑🏻</div>", unsafe_allow_html=True)
+                with col_info:
+                    st.markdown(f"**{k_g}**")
+                    st.caption(f"Ruolo: {v_g.get('ruolo', 'N.D.')}")
+            else:
+                col_img, col_info, col_ruolo_edit, col_upload_edit, col_del = st.columns([0.11, 0.25, 0.25, 0.29, 0.10])
+                with col_img:
+                    if foto_curr:
+                        st.image(foto_curr, width=62)
+                    else:
+                        st.markdown("<div style='font-size:32px; text-align:center; padding-top:6px;'>🧑🏻</div>", unsafe_allow_html=True)
+                with col_info:
+                    st.markdown(f"<div style='padding-top:10px;'><strong>{k_g}</strong></div>", unsafe_allow_html=True)
+                with col_ruolo_edit:
+                    ruolo_attuale = v_g.get("ruolo", ruoli_rosa_opzioni[0])
+                    idx_r = ruoli_rosa_opzioni.index(ruolo_attuale) if ruolo_attuale in ruoli_rosa_opzioni else 0
+                    nuovo_r = st.selectbox(
+                        "Ruolo",
+                        ruoli_rosa_opzioni,
+                        index=idx_r,
+                        key=f"edit_ruolo_{k_g}",
+                        label_visibility="collapsed"
+                    )
+                    if nuovo_r != ruolo_attuale:
+                        db_giocatori[k_g]["ruolo"] = nuovo_r
+                        salva_dati_su_disco()
+                with col_upload_edit:
+                    nuova_foto_g = st.file_uploader(
+                        "Aggiorna foto",
+                        type=["png", "jpg", "jpeg", "webp"],
+                        key=f"edit_foto_{k_g}",
+                        label_visibility="collapsed"
+                    )
+                    if nuova_foto_g is not None:
+                        percorso_f = salva_foto_giocatore(k_g, nuova_foto_g)
+                        if percorso_f and db_giocatori[k_g].get("foto_path") != percorso_f:
+                            db_giocatori[k_g]["foto_path"] = percorso_f
+                            salva_dati_su_disco()
+                            st.rerun()
+                with col_del:
+                    if st.button("🗑️", key=f"del_gioc_{k_g}", help=f"Rimuovi {k_g} dalla rosa"):
+                        del db_giocatori[k_g]
+                        salva_dati_su_disco()
+                        st.rerun()
+            st.markdown("</div>", unsafe_allow_html=True)
 
 # =====================================================================
-# 12. PANNELLO ADMIN (SICUREZZA, CATEGORIE VIDEO & BACKUP JSON)
+# 11. EDITOR GRAFICA & LAYOUT
+# =====================================================================
+elif menu == "🎨 Editor Grafica":
+    st.title("🎨 Editor Grafica, Tema & Layout")
+    if is_sola_lettura():
+        st.warning("🔒 Sezione riservata all'Admin.")
+        st.stop()
+
+    avviso_corrente = st.session_state.get("ui_notice")
+    if avviso_corrente:
+        mostra_notifica_tema(avviso_corrente, icona="✅")
+        st.session_state["ui_notice"] = None
+
+    preset_selezionato = st.selectbox("Scegli un Tema Predefinito", list(PRESET_TEMI.keys()))
+    if st.button("Applica Tema Selezionato"):
+        st.session_state["ui_theme"] = PRESET_TEMI[preset_selezionato].copy()
+        salva_dati_su_disco()
+        st.session_state["ui_notice"] = f"Tema '{preset_selezionato}' applicato e salvato correttamente!"
+        st.rerun()
+
+    st.divider()
+    c1, c2 = st.columns(2)
+    with c1:
+        bg_main = st.color_picker("Sfondo Principale", tema["bg_main"])
+        bg_card = st.color_picker("Sfondo Schede / Box", tema["bg_card"])
+        bg_sidebar = st.color_picker("Sfondo Menu Laterale", tema["bg_sidebar"])
+    with c2:
+        accent = st.color_picker("Colore Accento & Glow", tema["accent"])
+        text_color = st.color_picker("Colore Testo", tema["text_color"])
+        border_color = st.color_picker("Colore Bordi Secondari", tema["border_color"])
+
+    st.divider()
+    st.subheader("✨ Effetto Glow, Ombreggiatura & Tipografia")
+    g1, g2, g3, g4 = st.columns(4)
+    with g1:
+        glow_intensity = st.slider(
+            "Intensità Glow (%)",
+            min_value=0,
+            max_value=80,
+            value=int(tema.get("glow_intensity", 25)),
+            step=1,
+            help="Regola la luminosità dell'alone luminoso intorno ai riquadri."
+        )
+    with g2:
+        glow_width = st.slider(
+            "Larghezza Glow (px)",
+            min_value=0,
+            max_value=45,
+            value=int(tema.get("glow_width", 14)),
+            step=1,
+            help="Regola l'ampiezza (blur radius) dell'alone luminoso."
+        )
+    with g3:
+        shadow_intensity = st.slider(
+            "Ombreggiatura Esterna (%)",
+            min_value=0,
+            max_value=75,
+            value=int(tema.get("shadow_intensity", 25)),
+            step=1,
+            help="Regola la profondità dell'ombra esterna sotto i riquadri."
+        )
+    with g4:
+        font_size = st.slider(
+            "Dimensione Testo (px)",
+            min_value=13,
+            max_value=22,
+            value=int(tema.get("font_size", 16)),
+            step=1
+        )
+
+    border_radius = st.slider(
+        "Arrotondamento Angoli Box (px)",
+        min_value=0,
+        max_value=28,
+        value=int(tema.get("border_radius", 12)),
+        step=1
+    )
+
+    st.divider()
+    schede_attive_ed, applica_nascoste_admin_ed = render_controllo_schede_ui(key_prefix="editor")
+
+    if st.button("💾 Salva Personalizzazione e Configurazione Schede"):
+        st.session_state["ui_theme"].update({
+            "bg_main": bg_main,
+            "bg_card": bg_card,
+            "bg_sidebar": bg_sidebar,
+            "accent": accent,
+            "text_color": text_color,
+            "border_color": border_color,
+            "glow_intensity": glow_intensity,
+            "glow_width": glow_width,
+            "shadow_intensity": shadow_intensity,
+            "font_size": font_size,
+            "border_radius": border_radius,
+        })
+        st.session_state["auth_config"]["schede_attive"] = schede_attive_ed
+        st.session_state["auth_config"]["applica_nascoste_ad_admin"] = applica_nascoste_admin_ed
+        salva_dati_su_disco()
+        st.session_state["ui_notice"] = "Personalizzazione grafica e visibilità schede salvate!"
+        st.rerun()
+
+# =====================================================================
+# 12. PANNELLO ADMIN (CONTROLLO ACCESSI, VIDEO EXTRA & BACKUP)
 # =====================================================================
 elif menu == "🛡️ Pannello Admin":
     if not st.session_state.get("is_admin", False):
-        st.error("⛔ Accesso riservato all'Admin. Effettua il login dalla barra laterale.")
+        st.error("🔒 Accesso negato. Effettua il Login Admin nella barra laterale.")
         st.stop()
 
-    st.title("🛡️ Pannello Amministratore")
+    st.title("🛡️ Pannello Admin — Accessi, Visibilità & Backup")
+    st.caption("Gestisci cosa possono vedere i ragazzi, quali schede mantenere attive nel menu, le categorie video extra, il PIN Admin e i backup JSON.")
 
-    st.subheader("🗂️ Visibilità Schede dell'Applicazione")
-    nuove_schede_adm, appl_admin_adm = render_controllo_schede_ui(key_prefix="admin")
-    if st.button("💾 Salva Impostazioni Schede", key="btn_salva_schede_admin"):
-        st.session_state["auth_config"]["schede_attive"] = nuove_schede_adm
-        st.session_state["auth_config"]["applica_nascoste_ad_admin"] = appl_admin_adm
-        salva_dati_su_disco()
-        st.success("Impostazioni di visibilità schede salvate!")
-        st.rerun()
-
-    st.divider()
-
-    st.subheader("🔒 Permessi Ragazzi & PIN Admin")
-    curr_read_only = bool(st.session_state["auth_config"].get("read_only_boys", True))
-    nuovo_read_only = st.toggle(
-        "Imposta modalità Sola Lettura per i ragazzi (blocca modifiche a formazioni, voti, video e grafiche)",
-        value=curr_read_only
+    st.subheader("👁️ Permessi Modalità Ragazzi")
+    read_only_boys = st.toggle(
+        "Blocca modifiche per i ragazzi (Sola Lettura)",
+        value=bool(auth_cfg.get("read_only_boys", True)),
+        help="Se attivo, i ragazzi possono consultare solo le sezioni consentite senza modificare alcun dato."
     )
 
-    sezioni_possibili_ragazzi = [
-        s for s in st.session_state["auth_config"].get("schede_attive", TUTTE_LE_SCHEDE_APP)
+    sezioni_ragazzi_attuali = [
+        s for s in auth_cfg.get("sezioni_ragazzi", [])
         if s in TUTTE_LE_SCHEDE_APP
-    ] or TUTTE_LE_SCHEDE_APP.copy()
-    sezioni_attuali_ragazzi = [
-        s for s in st.session_state["auth_config"].get("sezioni_ragazzi", sezioni_possibili_ragazzi)
-        if s in sezioni_possibili_ragazzi
     ]
     nuove_sezioni_ragazzi = st.multiselect(
         "Sezioni visibili ai ragazzi",
-        options=sezioni_possibili_ragazzi,
-        default=sezioni_attuali_ragazzi
+        options=TUTTE_LE_SCHEDE_APP,
+        default=sezioni_ragazzi_attuali,
+        help="Scegli quali pagine compaiono nel menu laterale quando non sei loggato come Admin."
     )
 
-    col_p1, col_p2 = st.columns(2)
-    with col_p1:
-        nuovo_pin = st.text_input("Nuovo PIN Admin (lascia vuoto per non cambiarlo)", type="password")
-    with col_p2:
-        conferma_pin = st.text_input("Conferma Nuovo PIN Admin", type="password")
+    st.divider()
+    schede_attive_adm, applica_nascoste_admin_adm = render_controllo_schede_ui(key_prefix="admin_panel")
 
-    if st.button("💾 Salva Impostazioni Sicurezza", type="primary"):
-        if nuovo_pin or conferma_pin:
-            if len(nuovo_pin) < 4:
-                st.error("Il PIN deve avere almeno 4 caratteri.")
-                st.stop()
-            if nuovo_pin != conferma_pin:
-                st.error("I due PIN inseriti non coincidono.")
-                st.stop()
-            st.session_state["auth_config"]["admin_pin_hash"] = _hash_pin(nuovo_pin)
-
-        st.session_state["auth_config"]["read_only_boys"] = nuovo_read_only
-        st.session_state["auth_config"]["sezioni_ragazzi"] = nuove_sezioni_ragazzi or sezioni_possibili_ragazzi
+    if st.button("💾 Salva Impostazioni Visibilità & Permessi", use_container_width=True, key="btn_salva_permessi_admin"):
+        auth_cfg["read_only_boys"] = bool(read_only_boys)
+        auth_cfg["sezioni_ragazzi"] = nuove_sezioni_ragazzi if nuove_sezioni_ragazzi else ["📈 Riepilogo Squadra"]
+        auth_cfg["schede_attive"] = schede_attive_adm
+        auth_cfg["applica_nascoste_ad_admin"] = applica_nascoste_admin_adm
         salva_dati_su_disco()
-        st.success("Impostazioni di sicurezza aggiornate e salvate!")
+        st.success("Impostazioni di visibilità e permessi aggiornate!")
         st.rerun()
 
     st.divider()
-    st.subheader("🎬 Gestione Categorie Sezione 'Altri Video'")
-    cats_admin = st.session_state.get("categorie_video") or ["Allenamenti", "Clip Tattiche", "Motivazione"]
-    vids_admin = st.session_state.get("altri_video") or []
+    st.subheader("📁 Gestione Categorie 'Altri Video'")
+    st.caption("Crea nuove categorie o elimina categorie esistenti per organizzare i video YouTube nella sezione '🎬 Altri Video'.")
 
-    with st.form("form_nuova_categoria_video"):
-        nuova_cat_nome = st.text_input("Nome nuova categoria", placeholder="Es. Palle inattive")
-        if st.form_submit_button("➕ Aggiungi Categoria"):
-            pulita = (nuova_cat_nome or "").strip()
-            if not pulita:
-                st.error("Inserisci un nome categoria valido.")
-            elif pulita in cats_admin:
-                st.warning("Questa categoria esiste già.")
+    cats_correnti = st.session_state.get("categorie_video", ["Allenamenti", "Clip Tattiche", "Motivazione"])
+    c_new_cat, c_btn_cat = st.columns([2.5, 1.0])
+    with c_new_cat:
+        nuova_cat_nome = st.text_input("Nuova Categoria Video", placeholder="Es. Punizioni & Rigori", key="inp_nuova_cat_video")
+    with c_btn_cat:
+        st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+        if st.button("➕ Crea Categoria", use_container_width=True, key="btn_crea_cat_video"):
+            cat_clean = (nuova_cat_nome or "").strip()
+            if not cat_clean:
+                st.warning("Inserisci il nome della categoria.")
+            elif cat_clean in cats_correnti:
+                st.info("Categoria già esistente.")
             else:
-                cats_admin.append(pulita)
-                st.session_state["categorie_video"] = cats_admin
+                cats_correnti.append(cat_clean)
+                st.session_state["categorie_video"] = cats_correnti
                 salva_dati_su_disco()
-                st.success(f"Categoria '{pulita}' aggiunta!")
+                st.success(f"Categoria '{cat_clean}' creata!")
                 st.rerun()
 
-    if len(cats_admin) > 1:
-        cat_da_rimuovere = st.selectbox("Rimuovi categoria esistente", options=cats_admin, key="sel_rem_cat_vid")
-        if st.button("🗑️ Rimuovi Categoria Selezionata", key="btn_rem_cat_vid"):
-            fallback_cat = next((c for c in cats_admin if c != cat_da_rimuovere), "Generale")
-            for v_item in vids_admin:
-                if v_item.get("categoria") == cat_da_rimuovere:
-                    v_item["categoria"] = fallback_cat
-            st.session_state["categorie_video"] = [c for c in cats_admin if c != cat_da_rimuovere]
-            st.session_state["altri_video"] = vids_admin
-            salva_dati_su_disco()
-            st.success(f"Categoria '{cat_da_rimuovere}' rimossa (eventuali video spostati in '{fallback_cat}').")
-            st.rerun()
-    else:
-        st.caption("Deve rimanere almeno una categoria attiva.")
+    if cats_correnti:
+        st.markdown("**Categorie esistenti:**")
+        for idx_c, cat_item in enumerate(list(cats_correnti)):
+            n_vid_cat = sum(1 for v in st.session_state.get("altri_video", []) if v.get("categoria") == cat_item)
+            col_c_lbl, col_c_del = st.columns([3.2, 0.8])
+            with col_c_lbl:
+                st.markdown(f"• **{cat_item}** ({n_vid_cat} video)")
+            with col_c_del:
+                if len(cats_correnti) > 1:
+                    if st.button("🗑️ Elimina", key=f"del_cat_video_{idx_c}", use_container_width=True):
+                        nuove_cats = [c for c in cats_correnti if c != cat_item]
+                        st.session_state["categorie_video"] = nuove_cats
+                        fallback_cat = nuove_cats[0]
+                        for v in st.session_state.get("altri_video", []):
+                            if v.get("categoria") == cat_item:
+                                v["categoria"] = fallback_cat
+                        salva_dati_su_disco()
+                        st.success(f"Categoria '{cat_item}' eliminata (eventuali video spostati in '{fallback_cat}').")
+                        st.rerun()
+                else:
+                    st.caption("Predefinita")
 
     st.divider()
-    st.subheader("💾 Backup & Ripristino Completo Database (JSON)")
-    st.caption(
-        "Esporta un file JSON con tutta la rosa, le partite, i voti, i temi grafici e i permessi, "
-        "oppure importa un backup precedente per ripristinare o condividere i dati."
-    )
-
-    gh_cfg_status = _get_github_sync_cfg()
-    if gh_cfg_status:
-        st.success(
-            f"☁️ **Sync automatico GitHub attivo:** `{gh_cfg_status['owner']}/{gh_cfg_status['repo']}` "
-            f"(file `{gh_cfg_status['path']}` su branch `{gh_cfg_status['branch']}`)"
-        )
+    st.subheader("📊 Statistiche Accessi Home")
+    stats_acc = st.session_state.get("statistiche_accessi", {})
+    if stats_acc:
+        righe_acc = [
+            {
+                "Utente": u_nome,
+                "Accessi": int(info_u.get("count", 0)),
+                "Ultimo Accesso": info_u.get("ultimo_accesso", "N.D.")
+            }
+            for u_nome, info_u in stats_acc.items()
+        ]
+        df_acc = pd.DataFrame(righe_acc).sort_values(by=["Accessi", "Utente"], ascending=[False, True])
+        st.table(df_acc)
+        if st.button("🧹 Azzera contatore accessi", key="btn_reset_accessi"):
+            st.session_state["statistiche_accessi"] = {}
+            salva_dati_su_disco()
+            st.success("Contatore accessi azzerato.")
+            st.rerun()
     else:
-        st.info(
-            "💡 **Nota persistenza su Streamlit Cloud:** senza `[github_sync]` in `st.secrets`, "
-            "il riavvio o sleep del container può azzerare i file locali. Usa **Esporta Backup JSON** "
-            "per salvare una copia di sicurezza o configura `[github_sync]` nei Secrets."
-        )
+        st.info("Nessun accesso registrato finora dalla schermata Home.")
 
-    payload_json_str = json.dumps(costruisci_payload_database(), ensure_ascii=False, indent=2)
-    nome_file_backup = f"scoutai_backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
+    st.divider()
+    st.subheader("🔑 Cambio PIN Admin")
+    with st.form("form_cambio_pin_admin"):
+        pin_attuale = st.text_input("PIN Attuale (default iniziale: 1234)", type="password")
+        pin_nuovo = st.text_input("Nuovo PIN (minimo 4 caratteri)", type="password")
+        pin_conferma = st.text_input("Conferma Nuovo PIN", type="password")
+        if st.form_submit_button("Aggiorna PIN Admin"):
+            if _hash_pin(pin_attuale.strip()) != auth_cfg["admin_pin_hash"]:
+                st.error("Il PIN attuale non è corretto.")
+            elif len(pin_nuovo.strip()) < 4:
+                st.error("Il nuovo PIN deve avere almeno 4 caratteri.")
+            elif pin_nuovo.strip() != pin_conferma.strip():
+                st.error("I due nuovi PIN non coincidono.")
+            else:
+                auth_cfg["admin_pin_hash"] = _hash_pin(pin_nuovo.strip())
+                salva_dati_su_disco()
+                st.success("PIN Admin aggiornato e salvato!")
+
+    st.divider()
+    st.subheader("💾 Backup & Ripristino Database (JSON)")
+    st.caption(
+        "Puoi scaricare in qualsiasi momento una copia completa del database (rosa, partite, voti, formazioni, categorie video e impostazioni) "
+        "oppure caricare un file JSON precedentemente salvato per ripristinare i dati."
+    )
 
     col_exp, col_imp = st.columns(2)
     with col_exp:
+        st.markdown("#### ⬇️ Esporta Backup JSON")
+        payload_export = costruisci_payload_database()
+        json_export_bytes = json.dumps(payload_export, ensure_ascii=False, indent=2).encode("utf-8")
+        nome_backup_file = f"ScoutAI_USO_Nuvolento_Backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
         st.download_button(
-            "⬇️ Esporta Backup JSON",
-            data=payload_json_str.encode("utf-8"),
-            file_name=nome_file_backup,
+            label="📥 Scarica Backup Completo (.json)",
+            data=json_export_bytes,
+            file_name=nome_backup_file,
             mime="application/json",
-            use_container_width=True
+            use_container_width=True,
+            key="btn_download_backup_json"
         )
+        st.caption(f"Contiene **{len(db_giocatori)} giocatori** e **{len(db_partite)} partite**.")
+
     with col_imp:
-        file_backup_up = st.file_uploader(
-            "⬆️ Carica file Backup JSON da ripristinare",
+        st.markdown("#### ⬆️ Ripristina da Backup JSON")
+        uploaded_backup = st.file_uploader(
+            "Seleziona un file .json di backup ScoutAI",
             type=["json"],
             key="uploader_backup_json"
         )
-        if file_backup_up is not None:
-            try:
-                contenuto_json = json.loads(file_backup_up.getvalue().decode("utf-8"))
-                if st.button("✅ Ripristina Dati da File JSON", type="primary", use_container_width=True):
-                    ok, msg = applica_payload_database(contenuto_json)
+        if uploaded_backup is not None:
+            if st.button("🔄 Importa e Sovrascrivi Dati Attuali", use_container_width=True, key="btn_importa_backup_json"):
+                try:
+                    uploaded_backup.seek(0)
+                    raw_text = uploaded_backup.read().decode("utf-8")
+                    parsed_payload = json.loads(raw_text)
+                    ok, msg = applica_payload_database(parsed_payload)
                     if ok:
                         st.success(msg)
                         st.rerun()
                     else:
                         st.error(msg)
+                except Exception as e:
+                    st.error(f"Errore durante la lettura del file JSON: {e}")
+
+    st.divider()
+    st.subheader("☁️ Stato Sincronizzazione Permanente (GitHub)")
+    gh_status_cfg = _get_github_sync_cfg()
+    if gh_status_cfg:
+        st.success(
+            f"Sincronizzazione GitHub **ATTIVA** su `{gh_status_cfg['owner']}/{gh_status_cfg['repo']}` "
+            f"(branch `{gh_status_cfg['branch']}`, file `{gh_status_cfg['path']}`)."
+        )
+        if st.button("🔄 Forza Sincronizzazione Ora su GitHub", use_container_width=True, key="btn_force_gh_sync"):
+            try:
+                _scrivi_json_github(
+                    gh_status_cfg,
+                    costruisci_payload_database(),
+                    commit_message=f"Sync manuale Admin ({datetime.now().strftime('%Y-%m-%d %H:%M')})",
+                )
+                st.success("Database sincronizzato con successo su GitHub!")
             except Exception as e:
-                st.error(f"File JSON non valido: {e}")
+                st.error(f"Errore durante la sincronizzazione su GitHub: {e}")
+    else:
+        st.info(
+            "Sincronizzazione GitHub **non configurata** (salvataggio solo su disco locale/temporaneo). "
+            "Per renderla permanente anche su Streamlit Cloud, aggiungi la sezione `[github_sync]` nei Secrets dell'app."
+        )
