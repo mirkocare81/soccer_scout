@@ -4747,7 +4747,7 @@ elif menu == "🛡️ Pannello Admin":
     gh_owner = "mirkocare81"
     gh_repo = "soccer_scout"
     gh_branch = "main"
-    gh_path = DB_FILE
+    gh_path = "scoutai_database.json"
 
     st.caption(f"Repository target: [{gh_repo_url}]({gh_repo_url}) · File: `{gh_path}` · Ramo: `{gh_branch}`")
 
