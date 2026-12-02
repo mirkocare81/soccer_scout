@@ -1252,12 +1252,12 @@
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
       "note_tattiche": "",
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
         "tiri_area": 0,
-        "tiri_fuori": 0,
+        "tiri_fuori": 2,
         "rigori": 0,
-        "gol_fatti": null
+        "gol_fatti": 0
       }
     },
     "Prevalle (03/10/2026)": {
