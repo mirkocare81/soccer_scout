@@ -354,7 +354,15 @@
         }
       },
       "stile_tattico": "Difesa compatta & Contropiede rapido",
-      "note_tattiche": ""
+      "note_tattiche": "",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     },
     "Sirmione (13/11/2026)": {
       "avversario": "Sirmione",
@@ -591,6 +599,14 @@
           "ammonito": false,
           "espulso": false
         }
+      },
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
       }
     },
     "S.Carlo Rezzato (08/11/2026)": {
@@ -795,6 +811,14 @@
           "ammonito": false,
           "espulso": false
         }
+      },
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
       }
     },
     "Flero (24/10/2026)": {
@@ -1012,7 +1036,15 @@
         }
       },
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
-      "note_tattiche": ""
+      "note_tattiche": "",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     },
     "Feralpi Lonato (11/10/2026)": {
       "avversario": "Feralpi Lonato",
@@ -1218,7 +1250,15 @@
         }
       },
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
-      "note_tattiche": ""
+      "note_tattiche": "",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     },
     "Prevalle (03/10/2026)": {
       "avversario": "Prevalle",
@@ -1446,7 +1486,15 @@
         }
       },
       "note_tattiche": "",
-      "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
+      "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     },
     "Gavardo (19/09/2026)": {
       "avversario": "Gavardo",
@@ -1674,7 +1722,15 @@
         }
       },
       "note_tattiche": "",
-      "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
+      "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     },
     "Imperia Rezzato (28/11/2026)": {
       "avversario": "Imperia Rezzato",
@@ -1902,10 +1958,23 @@
         }
       },
       "note_tattiche": "",
-      "stile_tattico": "4-3-3 Gegenpressing & Verticalità"
+      "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     }
   },
   "partita_attiva": "Imperia Rezzato (28/11/2026)",
+  "pesi_xg": {
+    "area": 0.18,
+    "fuori": 0.05,
+    "rigori": 0.76
+  },
   "ui_theme": {
     "bg_main": "#070d19",
     "bg_card": "#0f172a",
@@ -1950,8 +2019,8 @@
   },
   "statistiche_accessi": {
     "Mirko": {
-      "count": 26,
-      "ultimo_accesso": "02/12/2026 14:43"
+      "count": 27,
+      "ultimo_accesso": "02/12/2026 15:36"
     },
     "Mr. Alessandro": {
       "count": 3,
