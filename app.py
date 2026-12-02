@@ -1435,12 +1435,13 @@ def render_compilazione_rapida_xg(partita_sel, p_info, key_prefix="quick_xg", co
         if met_r["nd"] or not met_r["compilato"]:
             st.info("Dati xG per questa partita: **N.D.** / non ancora compilati.")
         else:
-            st.markdown(
-                f"**xG Partita:** `{fmt_dec2(met_r['xg_partita'])}` · "
-                f"**Gol Fatti:** `{met_r['gol_fatti'] if met_r['gol_fatti'] is not None else 'N.D.'}` · "
-                f"**Gol - xG:** `{f\"{met_r['diff_gol_xg']:+.2f}\" if met_r['diff_gol_xg'] is not None else 'N.D.'}` · "
-                f"**Tiri Tot.:** `{met_r['tiri_totali']}` (Area: {met_r['tiri_area']}, Fuori: {met_r['tiri_fuori']}, Rigori: {met_r['rigori']})"
-            )
+        diff_r_txt = f"{met_r['diff_gol_xg']:+.2f}" if met_r['diff_gol_xg'] is not None else "N.D."
+                st.markdown(
+                    f"**xG Partita:** `{fmt_dec2(met_r['xg_partita'])}` · "
+                    f"**Gol Fatti:** `{met_r['gol_fatti'] if met_r['gol_fatti'] is not None else 'N.D.'}` · "
+                    f"**Gol - xG:** `{diff_r_txt}` · "
+                    f"**Tiri Tot.:** `{met_r['tiri_totali']}` (Area: {met_r['tiri_area']}, Fuori: {met_r['tiri_fuori']}, Rigori: {met_r['rigori']})"
+                )
         return
 
     c_ta, c_tf, c_rg, c_gf = st.columns(4)
