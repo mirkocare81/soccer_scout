@@ -1038,12 +1038,12 @@
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
       "note_tattiche": "",
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
-        "tiri_area": 0,
-        "tiri_fuori": 0,
-        "rigori": 0,
-        "gol_fatti": null
+        "tiri_area": 2,
+        "tiri_fuori": 1,
+        "rigori": 1,
+        "gol_fatti": 2
       }
     },
     "Feralpi Lonato (11/10/2026)": {
