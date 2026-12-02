@@ -4742,45 +4742,87 @@ elif menu == "🛡️ Pannello Admin":
                     st.error(f"Errore durante la lettura del JSON: {e}")
 
     st.divider()
-    st.subheader("🔄 Sincronizzazione GitHub")
+    st.subheader("🔄 Sincronizzazione Manuale GitHub (`scoutai_database.json`)")
+    gh_repo_url = "https://github.com/mirkocare81/soccer_scout/tree/main"
+    gh_owner = "mirkocare81"
+    gh_repo = "soccer_scout"
+    gh_branch = "main"
+    gh_path = DB_FILE
+
+    st.caption(f"Repository target: [{gh_repo_url}]({gh_repo_url}) · File: `{gh_path}` · Ramo: `{gh_branch}`")
+
     gh_cfg_attivo = _get_github_sync_cfg()
-    if gh_cfg_attivo:
-        st.success(
-            f"Sincronizzazione GitHub attiva su `{gh_cfg_attivo['owner']}/{gh_cfg_attivo['repo']}` "
-            f"(file: `{gh_cfg_attivo['path']}`, ramo: `{gh_cfg_attivo['branch']}`)."
-        )
-        col_gh_push, col_gh_pull = st.columns(2)
-        with col_gh_push:
-            if st.button("⬆️ Forza Salvataggio su GitHub", use_container_width=True, key="btn_gh_push"):
-                try:
-                    _scrivi_json_github(
-                        gh_cfg_attivo,
-                        costruisci_payload_database(),
-                        commit_message=f"Push manuale ScoutAI ({datetime.now().strftime('%Y-%m-%d %H:%M')})",
-                    )
-                    st.success("Stato salvato su GitHub con successo!")
-                except Exception as e:
-                    st.error(f"Errore durante il salvataggio su GitHub: {e}")
-        with col_gh_pull:
-            if st.button("⬇️ Ricarica Stato da GitHub", use_container_width=True, key="btn_gh_pull"):
-                try:
-                    payload_gh, _ = _leggi_json_github(gh_cfg_attivo)
-                    if isinstance(payload_gh, dict):
-                        ok_gh, msg_gh = applica_payload_database(payload_gh)
-                        if ok_gh:
-                            st.success(f"Stato ricaricato da GitHub ({msg_gh}).")
-                            st.rerun()
-                        else:
-                            st.error(msg_gh)
-                    else:
-                        st.warning("Nessun file JSON trovato su GitHub al percorso configurato.")
-                except Exception as e:
-                    st.error(f"Errore durante il caricamento da GitHub: {e}")
+    token_gh = ""
+    if gh_cfg_attivo and gh_cfg_attivo.get("token"):
+        token_gh = gh_cfg_attivo["token"]
     else:
-        st.info(
-            "Sincronizzazione GitHub non attiva. Per abilitarla su Streamlit Cloud aggiungi in **Secrets** la sezione `[github_sync]` "
-            "con `token`, `owner`, `repo`, `path` e `branch`."
+        try:
+            if "github_sync" in st.secrets:
+                token_gh = str(st.secrets["github_sync"].get("token", "")).strip()
+            if not token_gh and "GITHUB_TOKEN" in st.secrets:
+                token_gh = str(st.secrets["GITHUB_TOKEN"]).strip()
+        except Exception:
+            token_gh = ""
+    if not token_gh:
+        token_gh = os.environ.get("GITHUB_TOKEN", "").strip()
+
+    cfg_sync_manuale = {
+        "token": token_gh,
+        "owner": gh_owner,
+        "repo": gh_repo,
+        "path": gh_path,
+        "branch": gh_branch,
+    }
+
+    if not token_gh:
+        st.warning(
+            "⚠️ Token GitHub non trovato. Imposta `token` in `[github_sync]` oppure `GITHUB_TOKEN` nei Secrets/variabili d'ambiente per poter scrivere su `mirkocare81/soccer_scout`."
         )
 
-st.divider()
-st.caption("ScoutAI Match Analysis • USO Nuvolento 2011 • Voti & Bonus/Malus a 2 decimali")
+    if "admin_gh_sync_feedback" not in st.session_state:
+        st.session_state["admin_gh_sync_feedback"] = None
+
+    if st.button(
+        "🔄 Sincronizza scoutai_database.json su GitHub",
+        use_container_width=True,
+        key="btn_sync_manuale_scoutai_db_github"
+    ):
+        payload_corrente = costruisci_payload_database()
+        try:
+            with open(DB_FILE, "w", encoding="utf-8") as f_loc:
+                json.dump(payload_corrente, f_loc, ensure_ascii=False, indent=4)
+        except Exception as e_loc:
+            st.session_state["admin_gh_sync_feedback"] = (
+                "error",
+                f"❌ Errore nel salvataggio locale di `{DB_FILE}`: {e_loc}"
+            )
+        else:
+            if not token_gh:
+                st.session_state["admin_gh_sync_feedback"] = (
+                    "error",
+                    f"❌ Sincronizzazione fallita: token GitHub mancante. Impossibile aggiornare `{gh_path}` su `{gh_owner}/{gh_repo}` ({gh_branch})."
+                )
+            else:
+                try:
+                    _scrivi_json_github(
+                        cfg_sync_manuale,
+                        payload_corrente,
+                        commit_message=f"Sync manuale {gh_path} ({datetime.now().strftime('%Y-%m-%d %H:%M')})",
+                    )
+                    st.session_state["admin_gh_sync_feedback"] = (
+                        "success",
+                        f"✅ Sincronizzazione riuscita! `{gh_path}` caricato su `{gh_owner}/{gh_repo}` (ramo `{gh_branch}`) alle {datetime.now().strftime('%H:%M:%S')}."
+                    )
+                except Exception as e_gh:
+                    st.session_state["admin_gh_sync_feedback"] = (
+                        "error",
+                        f"❌ Errore durante la sincronizzazione di `{gh_path}` su `{gh_owner}/{gh_repo}` ({gh_branch}): {e_gh}"
+                    )
+
+    feedback_gh = st.session_state.get("admin_gh_sync_feedback")
+    if feedback_gh:
+        tipo_fb, msg_fb = feedback_gh
+        if tipo_fb == "success":
+            st.success(msg_fb)
+        else:
+            st.error(msg_fb)
