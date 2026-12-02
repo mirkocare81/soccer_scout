@@ -601,12 +601,12 @@
         }
       },
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
-        "tiri_area": 0,
+        "tiri_area": 4,
         "tiri_fuori": 0,
         "rigori": 0,
-        "gol_fatti": null
+        "gol_fatti": 0
       }
     },
     "S.Carlo Rezzato (08/11/2026)": {
