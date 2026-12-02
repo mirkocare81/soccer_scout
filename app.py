@@ -89,70 +89,6 @@ SCALA_SICUREZZA_PORTIERE = {
     "Insicuro": -2.00,
 }
 
-# Coordinate percentuali sul campo (x: 0=sinistra, 100=destra; y: 0=attacco alto, 100=porta propria basso)
-COORDINATE_MODULI = {
-    "4-3-3": [
-        {"slot": "1",  "ruolo": "POR", "x": 50, "y": 90},
-        {"slot": "2",  "ruolo": "TD",  "x": 84, "y": 73},
-        {"slot": "3",  "ruolo": "TS",  "x": 16, "y": 73},
-        {"slot": "4",  "ruolo": "DC",  "x": 63, "y": 76},
-        {"slot": "5",  "ruolo": "DC",  "x": 37, "y": 76},
-        {"slot": "6",  "ruolo": "CDC", "x": 50, "y": 57},
-        {"slot": "8",  "ruolo": "CC",  "x": 70, "y": 47},
-        {"slot": "10", "ruolo": "CC",  "x": 30, "y": 47},
-        {"slot": "7",  "ruolo": "AD",  "x": 82, "y": 24},
-        {"slot": "9",  "ruolo": "AT",  "x": 50, "y": 17},
-        {"slot": "11", "ruolo": "AS",  "x": 18, "y": 24},
-    ],
-    "4-4-2": [
-        {"slot": "1",  "ruolo": "POR", "x": 50, "y": 90},
-        {"slot": "2",  "ruolo": "TD",  "x": 84, "y": 73},
-        {"slot": "3",  "ruolo": "TS",  "x": 16, "y": 73},
-        {"slot": "4",  "ruolo": "DC",  "x": 63, "y": 76},
-        {"slot": "5",  "ruolo": "DC",  "x": 37, "y": 76},
-        {"slot": "7",  "ruolo": "AD",  "x": 84, "y": 46},
-        {"slot": "4_c","ruolo": "CC",  "x": 62, "y": 50, "maglia_fallback": "6"},
-        {"slot": "8",  "ruolo": "CC",  "x": 38, "y": 50},
-        {"slot": "11", "ruolo": "AS",  "x": 16, "y": 46},
-        {"slot": "9",  "ruolo": "AT",  "x": 62, "y": 21},
-        {"slot": "10", "ruolo": "AT",  "x": 38, "y": 21},
-    ],
-    "3-5-2": [
-        {"slot": "1",  "ruolo": "POR", "x": 50, "y": 90},
-        {"slot": "2",  "ruolo": "DC",  "x": 74, "y": 75},
-        {"slot": "5",  "ruolo": "DC",  "x": 50, "y": 77},
-        {"slot": "3",  "ruolo": "DC",  "x": 26, "y": 75},
-        {"slot": "7",  "ruolo": "TD",  "x": 87, "y": 50},
-        {"slot": "6",  "ruolo": "CDC", "x": 50, "y": 58},
-        {"slot": "4",  "ruolo": "CC",  "x": 68, "y": 46},
-        {"slot": "8",  "ruolo": "CC",  "x": 32, "y": 46},
-        {"slot": "11", "ruolo": "TS",  "x": 13, "y": 50},
-        {"slot": "9",  "ruolo": "AT",  "x": 62, "y": 21},
-        {"slot": "10", "ruolo": "AT",  "x": 38, "y": 21},
-    ],
-    "4-2-3-1": [
-        {"slot": "1",  "ruolo": "POR", "x": 50, "y": 90},
-        {"slot": "2",  "ruolo": "TD",  "x": 84, "y": 73},
-        {"slot": "3",  "ruolo": "TS",  "x": 16, "y": 73},
-        {"slot": "4",  "ruolo": "DC",  "x": 63, "y": 76},
-        {"slot": "5",  "ruolo": "DC",  "x": 37, "y": 76},
-        {"slot": "6",  "ruolo": "CDC", "x": 63, "y": 57},
-        {"slot": "8",  "ruolo": "CDC", "x": 37, "y": 57},
-        {"slot": "7",  "ruolo": "AD",  "x": 82, "y": 36},
-        {"slot": "10", "ruolo": "TQ",  "x": 50, "y": 38},
-        {"slot": "11", "ruolo": "AS",  "x": 18, "y": 36},
-        {"slot": "9",  "ruolo": "AT",  "x": 50, "y": 17},
-    ],
-}
-
-STILI_TATTICI_OPZIONI = [
-    "4-3-3 Gegenpressing & Verticalità",
-    "Costruzione dal basso & Ampiezza",
-    "Blocco medio-alto & Riaggressione",
-    "Difesa compatta & Contropiede rapido",
-    "Possesso paziente & Rotazioni",
-]
-
 # Pesi per area di gioco (Difesa, Centrocampo, Attacco)
 PESI_AREA_GIOCO = {
     "DIFENSORE": {
@@ -180,7 +116,6 @@ PESI_AREA_GIOCO = {
 
 TUTTE_LE_SCHEDE_APP = [
     "📋 Setup Partite & Formazioni",
-    "🧲 Lavagna Tattica",
     "⚡ Inserimento Parametri & Voti",
     "🎥 Video Analisi",
     "🎬 Altri Video",
@@ -659,7 +594,6 @@ def applica_payload_database(payload):
         cfg_imp.setdefault("admin_pin_hash", _hash_pin("1234"))
         cfg_imp.setdefault("read_only_boys", True)
         cfg_imp.setdefault("sezioni_ragazzi", [
-            "🧲 Lavagna Tattica",
             "🎥 Video Analisi",
             "🎬 Altri Video",
             "📈 Riepilogo Squadra",
@@ -816,7 +750,6 @@ def inizializza_sicurezza_ruoli(dati_salvati):
             "admin_pin_hash": cfg_salvata.get("admin_pin_hash") or _hash_pin("1234"),
             "read_only_boys": bool(cfg_salvata.get("read_only_boys", True)),
             "sezioni_ragazzi": cfg_salvata.get("sezioni_ragazzi") or [
-                "🧲 Lavagna Tattica",
                 "🎥 Video Analisi",
                 "🎬 Altri Video",
                 "📈 Riepilogo Squadra",
@@ -1015,8 +948,6 @@ else:
                 "risultato": "N.D.", "casa_trasferta": "Casa", "youtube_link": "",
                 "formazione": {str(i): (list(st.session_state["database_giocatori"].keys())[i-1] if i <= len(st.session_state["database_giocatori"]) else "") for i in range(1, 21)},
                 "dati_prestazione": {},
-                "note_tattiche": "",
-                "stile_tattico": STILI_TATTICI_OPZIONI[0],
             }
         }
     if "partita_attiva" not in st.session_state:
@@ -1824,112 +1755,6 @@ def genera_pdf_partita(match_name, match_data, db_giocatori, accent_hex):
 
 
 # =====================================================================
-# RENDER SVG LAVAGNA TATTICA
-# =====================================================================
-def _formatta_nome_lavagna(nome_raw: str) -> str:
-    nome = (nome_raw or "-").strip()
-    if not nome or nome == "-":
-        return "-"
-    if len(nome) <= 16:
-        return nome
-    parti = nome.split()
-    if len(parti) >= 2:
-        corto = f"{parti[0][0]}. {' '.join(parti[1:])}"
-        return corto if len(corto) <= 16 else corto[:15] + "…"
-    return nome[:15] + "…"
-
-
-def genera_svg_lavagna_tattica(modulo, nodi_campo, accent_hex, bg_card_hex):
-    """Genera un campo da calcio verticale in SVG con i giocatori posizionati per ruolo."""
-    modulo_use = modulo if modulo in COORDINATE_MODULI else "4-3-3"
-    layout = COORDINATE_MODULI[modulo_use]
-
-    cerchi_svg = []
-    for idx, pos in enumerate(layout):
-        nodo = (
-            nodi_campo[idx]
-            if idx < len(nodi_campo)
-            else {"maglia": str(idx + 1), "nome": "-", "ruolo": pos["ruolo"], "voto": None}
-        )
-        cx = 40 + (pos["x"] / 100.0) * 520
-        cy = 48 + (pos["y"] / 100.0) * 764
-        maglia = str(nodo.get("maglia", idx + 1))
-        nome_short = _formatta_nome_lavagna(str(nodo.get("nome") or "-"))
-        ruolo_tag = str(nodo.get("ruolo") or pos["ruolo"])
-        voto_val = nodo.get("voto")
-        is_por = (ruolo_tag == "POR" or maglia == "1")
-
-        fill_maglia = "#f59e0b" if is_por else "#3b82f6"
-        badge_voto = ""
-        if voto_val is not None:
-            voto_lbl = fmt_dec2(voto_val)
-            badge_voto = f"""
-            <rect x="{cx + 11:.1f}" y="{cy - 24:.1f}" width="38" height="16" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1.2"/>
-            <text x="{cx + 30:.1f}" y="{cy - 13:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9.5" font-weight="700">{voto_lbl}</text>
-            """
-
-        cerchi_svg.append(f"""
-        <g>
-            <circle cx="{cx:.1f}" cy="{cy:.1f}" r="22" fill="rgba(0,0,0,0.42)"/>
-            <circle cx="{cx:.1f}" cy="{cy:.1f}" r="20" fill="{fill_maglia}" stroke="#ffffff" stroke-width="2.2"/>
-            <text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800">{maglia}</text>
-            {badge_voto}
-            <rect x="{cx - 50:.1f}" y="{cy + 24:.1f}" width="100" height="29" rx="7" fill="rgba(9, 10, 15, 0.88)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-            <text x="{cx:.1f}" y="{cy + 37:.1f}" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">{nome_short}</text>
-            <text x="{cx:.1f}" y="{cy + 49:.1f}" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="9.5" font-weight="700">{ruolo_tag}</text>
-        </g>
-        """)
-
-    return f"""
-    <div style="
-        background-color: {bg_card_hex};
-        border: 1px solid {accent_hex};
-        border-radius: 14px;
-        padding: 12px;
-        box-shadow: 0 10px 26px rgba(0,0,0,0.45);
-        max-width: 640px;
-        margin: 0 auto;
-    ">
-        <svg viewBox="0 0 600 860" width="100%" style="display:block; border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <linearGradient id="pitchGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0f5132"/>
-                    <stop offset="50%" stop-color="#146c43"/>
-                    <stop offset="100%" stop-color="#0f5132"/>
-                </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="600" height="860" rx="10" fill="url(#pitchGrad)"/>
-            <rect x="28" y="32" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
-            <rect x="28" y="208" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
-            <rect x="28" y="384" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
-            <rect x="28" y="560" width="544" height="88" fill="rgba(255,255,255,0.03)"/>
-            <rect x="28" y="736" width="544" height="92" fill="rgba(255,255,255,0.03)"/>
-
-            <rect x="28" y="32" width="544" height="796" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5"/>
-            <line x1="28" y1="430" x2="572" y2="430" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <circle cx="300" cy="430" r="68" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <circle cx="300" cy="430" r="4" fill="rgba(255,255,255,0.9)"/>
-
-            <rect x="148" y="32" width="304" height="122" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <rect x="224" y="32" width="152" height="46" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <circle cx="300" cy="114" r="3.5" fill="rgba(255,255,255,0.9)"/>
-            <path d="M 244 154 A 64 64 0 0 0 356 154" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-
-            <rect x="148" y="706" width="304" height="122" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <rect x="224" y="782" width="152" height="46" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-            <circle cx="300" cy="746" r="3.5" fill="rgba(255,255,255,0.9)"/>
-            <path d="M 244 706 A 64 64 0 0 1 356 706" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.2"/>
-
-            <rect x="40" y="42" width="108" height="24" rx="6" fill="rgba(9,10,15,0.75)"/>
-            <text x="94" y="58" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="800">MODULO {modulo_use}</text>
-
-            {''.join(cerchi_svg)}
-        </svg>
-    </div>
-    """
-
-
-# =====================================================================
 # SIDEBAR, LOGIN ADMIN, PERSISTENZA SELEZIONE PARTITA & NAVIGAZIONE
 # =====================================================================
 db_giocatori = st.session_state["database_giocatori"]
@@ -2039,7 +1864,6 @@ with st.sidebar:
             ammesse_ragazzi = [
                 s for s in schede_attive_cfg
                 if s in [
-                    "🧲 Lavagna Tattica",
                     "🎥 Video Analisi",
                     "🎬 Altri Video",
                     "📈 Riepilogo Squadra",
@@ -2086,8 +1910,6 @@ if menu == "📋 Setup Partite & Formazioni":
                                 "risultato": n_ris, "casa_trasferta": n_ct, "youtube_link": "",
                                 "formazione": {str(i): "" for i in range(1, 21)},
                                 "dati_prestazione": {},
-                                "note_tattiche": "",
-                                "stile_tattico": STILI_TATTICI_OPZIONI[0],
                             }
                             st.session_state["partita_attiva"] = nome_p
                             salva_dati_su_disco()
@@ -2263,155 +2085,7 @@ if menu == "📋 Setup Partite & Formazioni":
             st.markdown('</div>', unsafe_allow_html=True)
 
 # =====================================================================
-# 2. LAVAGNA TATTICA
-# =====================================================================
-elif menu == "🧲 Lavagna Tattica":
-    st.title("🧲 Lavagna Tattica & Disposizione in Campo")
-    lettura_only = is_sola_lettura()
-
-    if not db_partite:
-        st.warning("⚠️ Crea prima una partita nella sezione 'Setup Partite & Formazioni'.")
-        st.stop()
-
-    partita_sel = selettore_partita_persistente("Seleziona Partita", "sel_partita_lavagna")
-    p_info = db_partite[partita_sel]
-    formazione_p = p_info.get("formazione", {})
-    dati_prest_p = p_info.get("dati_prestazione", {})
-
-    moduli_disp = list(COORDINATE_MODULI.keys())
-    modulo_attuale = p_info.get("modulo", "4-3-3")
-    if modulo_attuale not in moduli_disp:
-        modulo_attuale = "4-3-3"
-
-    col_campo, col_controlli = st.columns([1.35, 1.0])
-
-    with col_controlli:
-        st.markdown("### 📐 Impostazioni Schieramento")
-        if lettura_only:
-            modulo_scelto = modulo_attuale
-            stile_scelto = p_info.get("stile_tattico", STILI_TATTICI_OPZIONI[0])
-            st.markdown(f"**Modulo:** {modulo_scelto} · **Principio:** {stile_scelto}")
-        else:
-            modulo_scelto = st.selectbox(
-                "Modulo in campo",
-                moduli_disp,
-                index=moduli_disp.index(modulo_attuale),
-                key=f"lavagna_mod_{partita_sel}"
-            )
-            stile_curr = p_info.get("stile_tattico", STILI_TATTICI_OPZIONI[0])
-            idx_stile = STILI_TATTICI_OPZIONI.index(stile_curr) if stile_curr in STILI_TATTICI_OPZIONI else 0
-            stile_scelto = st.selectbox(
-                "Principio / Filosofia Tattica",
-                STILI_TATTICI_OPZIONI,
-                index=idx_stile,
-                key=f"lavagna_stile_{partita_sel}"
-            )
-
-        layout_mod = COORDINATE_MODULI[modulo_scelto]
-        nodi_campo = []
-        maglie_usate = set()
-
-        for idx_pos, pos_cfg in enumerate(layout_mod):
-            slot_pref = str(pos_cfg["slot"])
-            if "_" in slot_pref:
-                slot_pref = str(pos_cfg.get("maglia_fallback", idx_pos + 1))
-
-            if slot_pref not in maglie_usate and slot_pref in {str(m) for m in range(1, 12)}:
-                maglia_num = slot_pref
-            else:
-                maglia_num = next(
-                    (str(m) for m in range(1, 12) if str(m) not in maglie_usate),
-                    str(idx_pos + 1)
-                )
-            maglie_usate.add(maglia_num)
-
-            nome_g = formazione_p.get(maglia_num, formazione_p.get(int(maglia_num), "")) or "-"
-            d_g = dati_prest_p.get(nome_g, {}) if nome_g != "-" else {}
-            is_por = (maglia_num == "1")
-            ruolo_eff = "POR" if is_por else (d_g.get("ruolo_campo") or pos_cfg["ruolo"])
-            voto_g = calcola_voto(d_g, is_portiere=is_por) if (d_g and int(d_g.get("minuti", 0)) > 0) else None
-
-            nodi_campo.append({
-                "maglia": maglia_num,
-                "nome": nome_g,
-                "ruolo": ruolo_eff,
-                "voto": voto_g,
-                "x": pos_cfg["x"],
-            })
-
-        if not lettura_only:
-            st.markdown("#### 🔄 Scambio Rapido Posizioni (Titolari 1-11)")
-            opzioni_scambio = [
-                f"N° {n['maglia']} — {n['nome']} ({n['ruolo']})"
-                for n in nodi_campo
-            ]
-            c_sc1, c_sc2 = st.columns(2)
-            with c_sc1:
-                sel_a = st.selectbox("Giocatore 1", opzioni_scambio, index=0, key=f"swap_a_{partita_sel}")
-            with c_sc2:
-                sel_b = st.selectbox("Giocatore 2", opzioni_scambio, index=min(1, len(opzioni_scambio) - 1), key=f"swap_b_{partita_sel}")
-
-            if st.button("🔁 Inverti i due giocatori sul campo", use_container_width=True, key=f"btn_swap_{partita_sel}"):
-                m_a = sel_a.split("—")[0].replace("N°", "").strip()
-                m_b = sel_b.split("—")[0].replace("N°", "").strip()
-                if m_a != m_b:
-                    g_a = formazione_p.get(m_a, "")
-                    g_b = formazione_p.get(m_b, "")
-                    formazione_p[m_a] = g_b
-                    formazione_p[m_b] = g_a
-                    salva_dati_su_disco()
-                    st.success(f"Invertiti N° {m_a} e N° {m_b}!")
-                    st.rerun()
-                else:
-                    st.warning("Seleziona due maglie diverse per invertirle.")
-
-        st.divider()
-        st.markdown("#### 🔗 Catene Laterali & Panchina")
-        fascia_sx = [f"N°{n['maglia']} {n['nome']} ({n['ruolo']})" for n in nodi_campo if n["x"] <= 32 and n["nome"] != "-"]
-        fascia_dx = [f"N°{n['maglia']} {n['nome']} ({n['ruolo']})" for n in nodi_campo if n["x"] >= 68 and n["nome"] != "-"]
-        asse_cen = [f"N°{n['maglia']} {n['nome']} ({n['ruolo']})" for n in nodi_campo if 32 < n["x"] < 68 and n["nome"] != "-"]
-
-        st.markdown(f"**⬅️ Catena Sinistra:** {', '.join(fascia_sx) if fascia_sx else 'Nessun giocatore assegnato'}")
-        st.markdown(f"**🎯 Asse Centrale:** {', '.join(asse_cen) if asse_cen else 'Nessun giocatore assegnato'}")
-        st.markdown(f"**➡️ Catena Destra:** {', '.join(fascia_dx) if fascia_dx else 'Nessun giocatore assegnato'}")
-
-        panchina_list = []
-        for m_res in range(12, 21):
-            g_res = formazione_p.get(str(m_res), formazione_p.get(m_res, ""))
-            if g_res:
-                panchina_list.append(f"N°{m_res} {g_res}")
-        st.markdown(f"**🔵 Panchina ({len(panchina_list)}):** {', '.join(panchina_list) if panchina_list else 'Vuota'}")
-
-        st.divider()
-        st.markdown("#### 📝 Note Tattiche & Piano Gara")
-        note_attuali = p_info.get("note_tattiche", "")
-        if lettura_only:
-            if note_attuali:
-                st.info(note_attuali)
-            else:
-                st.caption("Nessuna nota tattica inserita per questa gara.")
-        else:
-            nuove_note = st.text_area(
-                "Appunti su pressing, uscite palla, calci piazzati o indicazioni per i ragazzi",
-                value=note_attuali,
-                height=135,
-                key=f"note_tattiche_{partita_sel}"
-            )
-            if st.button("💾 Salva Lavagna & Note Tattiche", use_container_width=True, key=f"btn_save_lavagna_{partita_sel}"):
-                p_info["modulo"] = modulo_scelto
-                p_info["stile_tattico"] = stile_scelto
-                p_info["note_tattiche"] = nuove_note.strip()
-                st.session_state["partita_attiva"] = partita_sel
-                salva_dati_su_disco()
-                st.success("Lavagna tattica e note salvate!")
-                st.rerun()
-
-    with col_campo:
-        svg_html = genera_svg_lavagna_tattica(modulo_scelto, nodi_campo, accent_hex, tema["bg_card"])
-        components.html(svg_html, height=820, scrolling=False)
-
-# =====================================================================
-# 3. INSERIMENTO PARAMETRI & VOTI (2 DECIMALI + FAIR PLAY)
+# 2. INSERIMENTO PARAMETRI & VOTI (2 DECIMALI + FAIR PLAY)
 # =====================================================================
 elif menu == "⚡ Inserimento Parametri & Voti":
     st.title("⚡ Valutazione Snella Post-Partita & Voti (2 Decimali)")
