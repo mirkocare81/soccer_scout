@@ -1724,12 +1724,12 @@
       "note_tattiche": "",
       "stile_tattico": "4-3-3 Gegenpressing & Verticalità",
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
-        "tiri_area": 0,
-        "tiri_fuori": 0,
+        "tiri_area": 1,
+        "tiri_fuori": 2,
         "rigori": 0,
-        "gol_fatti": null
+        "gol_fatti": 0
       }
     },
     "Imperia Rezzato (28/11/2026)": {
