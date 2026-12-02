@@ -5163,8 +5163,51 @@ elif menu == "🛡️ Pannello Admin":
         st.info("Nessun accesso registrato finora dalla schermata Home.")
 
     st.divider()
-    st.subheader("💾 Backup / Ripristino Completo Database (JSON)")
-    st.caption("Esporta un backup completo di giocatori, partite, xG, voti, video e impostazioni oppure ripristina da un file JSON.")
+    st.subheader("💾 Backup / Ripristino Completo Database (JSON) & Sync GitHub")
+    st.caption(
+        "Repository di destinazione: [mirkocare81/soccer_scout (main)](https://github.com/mirkocare81/soccer_scout/tree/main) · "
+        "File target: `scoutai_database.json`."
+    )
+
+    gh_admin_cfg = _get_github_sync_cfg()
+    target_gh_cfg = {
+        "token": gh_admin_cfg["token"] if gh_admin_cfg else "",
+        "owner": "mirkocare81",
+        "repo": "soccer_scout",
+        "path": "scoutai_database.json",
+        "branch": "main",
+    }
+
+    if target_gh_cfg["token"]:
+        st.success("🔗 Token GitHub rilevato in `st.secrets['github_sync']`: sincronizzazione diretta abilitata su `mirkocare81/soccer_scout/scoutai_database.json` (`main`).")
+    else:
+        st.warning("⚠️ Token GitHub non trovato in `st.secrets['github_sync']`: configura il token in Secrets per scrivere direttamente su GitHub.")
+
+    if st.button("🚀 Sincronizza scoutai_database.json su GitHub (main)", use_container_width=True, key="btn_sync_scoutai_db_github"):
+        payload_db = costruisci_payload_database()
+        try:
+            with open("scoutai_database.json", "w", encoding="utf-8") as f_loc:
+                json.dump(payload_db, f_loc, ensure_ascii=False, indent=4)
+        except Exception as e_loc:
+            st.warning(f"Salvataggio locale `scoutai_database.json` non riuscito: {e_loc}")
+
+        if not target_gh_cfg["token"]:
+            st.error("Impossibile sincronizzare su GitHub: manca il token in `st.secrets['github_sync']`.")
+        else:
+            try:
+                _scrivi_json_github(
+                    target_gh_cfg,
+                    payload_db,
+                    commit_message=f"Sync scoutai_database.json ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
+                )
+                st.success(
+                    "✅ File `scoutai_database.json` sincronizzato su "
+                    "[mirkocare81/soccer_scout/tree/main](https://github.com/mirkocare81/soccer_scout/tree/main)!"
+                )
+            except Exception as e_gh:
+                st.error(f"Errore durante la sincronizzazione su GitHub: {e_gh}")
+
+    st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
     col_b_exp, col_b_imp = st.columns([1, 1.4])
     with col_b_exp:
