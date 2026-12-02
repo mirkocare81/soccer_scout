@@ -356,12 +356,12 @@
       "stile_tattico": "Difesa compatta & Contropiede rapido",
       "note_tattiche": "",
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
-        "tiri_area": 0,
-        "tiri_fuori": 0,
+        "tiri_area": 2,
+        "tiri_fuori": 1,
         "rigori": 0,
-        "gol_fatti": null
+        "gol_fatti": 0
       }
     },
     "Sirmione (13/11/2026)": {
