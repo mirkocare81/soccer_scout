@@ -404,7 +404,7 @@
           "espulso": false
         },
         "Andrea Comai": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "TD",
           "minuti": 50,
           "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
@@ -415,7 +415,7 @@
           "espulso": false
         },
         "Matteo Bignotti": {
-          "ruolo_campo": "TD",
+          "ruolo_campo": "TS",
           "minuti": 80,
           "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
@@ -426,7 +426,7 @@
           "espulso": false
         },
         "Gabriele Buttarelli": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "CC",
           "minuti": 65,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -459,7 +459,7 @@
           "espulso": false
         },
         "Daniele Tonni": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "AD",
           "minuti": 60,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -492,7 +492,7 @@
           "espulso": false
         },
         "Michele Felice": {
-          "ruolo_campo": "CC",
+          "ruolo_campo": "TQ",
           "minuti": 65,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -503,7 +503,7 @@
           "espulso": false
         },
         "Omar Gueye": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "AS",
           "minuti": 80,
           "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
