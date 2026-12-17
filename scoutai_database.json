@@ -2086,7 +2086,7 @@
         },
         "Pietro Sguaizer": {
           "ruolo_campo": "AT",
-          "minuti": 80,
+          "minuti": 65,
           "impatto_partita": "Positivo",
           "gestione_palla": "Dominante",
           "gol_fatti": 0,
@@ -2150,8 +2150,8 @@
         },
         "Andrea Bashmili": {
           "ruolo_campo": "AT",
-          "minuti": 0,
-          "impatto_partita": "Ordinato",
+          "minuti": 40,
+          "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
           "assist": 0,
