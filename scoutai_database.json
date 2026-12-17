@@ -2118,17 +2118,17 @@
           "espulso": false
         },
         "Samuele Cullè": {
-          "minuti": 0,
-          "sicurezza_portiere": "Affidabile",
+          "minuti": 25,
+          "sicurezza_portiere": "Insicuro",
           "parate_decisive": 0,
           "gol_subiti": 0,
-          "errori_gravi": 0,
+          "errori_gravi": 2,
           "ammonito": false,
           "espulso": false
         },
         "Nicolò Scuri": {
           "ruolo_campo": "CC",
-          "minuti": 0,
+          "minuti": 15,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
