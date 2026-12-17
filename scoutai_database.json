@@ -731,7 +731,7 @@
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 2,
-          "assist": 0,
+          "assist": 1,
           "errori_gravi": 2,
           "ammonito": false,
           "espulso": false
@@ -742,7 +742,7 @@
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
-          "assist": 0,
+          "assist": 2,
           "errori_gravi": 0,
           "ammonito": false,
           "espulso": false
