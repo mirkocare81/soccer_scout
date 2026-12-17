@@ -1997,7 +1997,180 @@
         "19": "",
         "20": ""
       },
-      "dati_prestazione": {},
+      "dati_prestazione": {
+        "Marco Cau": {
+          "minuti": 80,
+          "sicurezza_portiere": "Affidabile",
+          "parate_decisive": 0,
+          "gol_subiti": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Andrea Comai": {
+          "ruolo_campo": "AT",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Matteo Bignotti": {
+          "ruolo_campo": "TD",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Gabriele Buttarelli": {
+          "ruolo_campo": "AT",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Lorenzo Carè": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Alessandro Grande": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Daniele Tonni": {
+          "ruolo_campo": "AT",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Antonio Cavuoto": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Pietro Sguaizer": {
+          "ruolo_campo": "AT",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Michele Felice": {
+          "ruolo_campo": "CC",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Omar Gueye": {
+          "ruolo_campo": "AT",
+          "minuti": 80,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Samuele Cullè": {
+          "minuti": 0,
+          "sicurezza_portiere": "Affidabile",
+          "parate_decisive": 0,
+          "gol_subiti": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Nicolò Scuri": {
+          "ruolo_campo": "CC",
+          "minuti": 0,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Mirko Bardelloni": {
+          "ruolo_campo": "AT",
+          "minuti": 0,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Andrea Bashmili": {
+          "ruolo_campo": "AT",
+          "minuti": 0,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        },
+        "Edoardo Cominelli": {
+          "ruolo_campo": "CC",
+          "minuti": 0,
+          "impatto_partita": "Ordinato",
+          "gestione_palla": "Pulita",
+          "gol_fatti": 0,
+          "assist": 0,
+          "errori_gravi": 0,
+          "ammonito": false,
+          "espulso": false
+        }
+      },
       "xg_dati": {
         "compilato": true,
         "nd": false,
