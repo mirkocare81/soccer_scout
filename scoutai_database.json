@@ -1999,27 +1999,27 @@
       },
       "dati_prestazione": {
         "Marco Cau": {
-          "minuti": 80,
-          "sicurezza_portiere": "Affidabile",
-          "parate_decisive": 0,
-          "gol_subiti": 0,
+          "minuti": 55,
+          "sicurezza_portiere": "Altalenante",
+          "parate_decisive": 3,
+          "gol_subiti": 4,
           "errori_gravi": 0,
           "ammonito": false,
           "espulso": false
         },
         "Andrea Comai": {
-          "ruolo_campo": "AT",
-          "minuti": 80,
+          "ruolo_campo": "TD",
+          "minuti": 40,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
           "assist": 0,
-          "errori_gravi": 0,
+          "errori_gravi": 1,
           "ammonito": false,
           "espulso": false
         },
         "Matteo Bignotti": {
-          "ruolo_campo": "TD",
+          "ruolo_campo": "TS",
           "minuti": 80,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -2030,21 +2030,21 @@
           "espulso": false
         },
         "Gabriele Buttarelli": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "DC",
           "minuti": 80,
-          "impatto_partita": "Ordinato",
+          "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
           "assist": 0,
-          "errori_gravi": 0,
+          "errori_gravi": 1,
           "ammonito": false,
           "espulso": false
         },
         "Lorenzo Carè": {
-          "ruolo_campo": "CC",
-          "minuti": 80,
-          "impatto_partita": "Ordinato",
-          "gestione_palla": "Pulita",
+          "ruolo_campo": "DC",
+          "minuti": 65,
+          "impatto_partita": "Positivo",
+          "gestione_palla": "Dominante",
           "gol_fatti": 0,
           "assist": 0,
           "errori_gravi": 0,
@@ -2052,9 +2052,9 @@
           "espulso": false
         },
         "Alessandro Grande": {
-          "ruolo_campo": "CC",
+          "ruolo_campo": "CDC",
           "minuti": 80,
-          "impatto_partita": "Ordinato",
+          "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
           "assist": 0,
@@ -2063,10 +2063,10 @@
           "espulso": false
         },
         "Daniele Tonni": {
-          "ruolo_campo": "AT",
-          "minuti": 80,
-          "impatto_partita": "Ordinato",
-          "gestione_palla": "Pulita",
+          "ruolo_campo": "AD",
+          "minuti": 60,
+          "impatto_partita": "Sottotono",
+          "gestione_palla": "Altalenante",
           "gol_fatti": 0,
           "assist": 0,
           "errori_gravi": 0,
@@ -2074,7 +2074,7 @@
           "espulso": false
         },
         "Antonio Cavuoto": {
-          "ruolo_campo": "CC",
+          "ruolo_campo": "CDC",
           "minuti": 80,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -2087,8 +2087,8 @@
         "Pietro Sguaizer": {
           "ruolo_campo": "AT",
           "minuti": 80,
-          "impatto_partita": "Ordinato",
-          "gestione_palla": "Pulita",
+          "impatto_partita": "Positivo",
+          "gestione_palla": "Dominante",
           "gol_fatti": 0,
           "assist": 0,
           "errori_gravi": 0,
@@ -2096,7 +2096,7 @@
           "espulso": false
         },
         "Michele Felice": {
-          "ruolo_campo": "CC",
+          "ruolo_campo": "TQ",
           "minuti": 80,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
@@ -2107,7 +2107,7 @@
           "espulso": false
         },
         "Omar Gueye": {
-          "ruolo_campo": "AT",
+          "ruolo_campo": "AS",
           "minuti": 80,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
