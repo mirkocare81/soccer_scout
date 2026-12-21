@@ -2357,7 +2357,7 @@
           "gol_fatti": 0,
           "assist": 0,
           "errori_gravi": 0,
-          "ammonito": false,
+          "ammonito": true,
           "espulso": false
         },
         "Alessandro Grande": {
