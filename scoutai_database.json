@@ -2179,9 +2179,48 @@
         "rigori": 0,
         "gol_fatti": 0
       }
+    },
+    "Pozzolengo (19/12/2026)": {
+      "avversario": "Pozzolengo",
+      "data": "19/12/2026",
+      "modulo": "4-2-3-1",
+      "risultato": "3-0",
+      "casa_trasferta": "Trasferta",
+      "youtube_link": "",
+      "formazione": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "",
+        "19": "",
+        "20": ""
+      },
+      "dati_prestazione": {},
+      "xg_dati": {
+        "compilato": false,
+        "nd": false,
+        "tiri_area": 0,
+        "tiri_fuori": 0,
+        "rigori": 0,
+        "gol_fatti": null
+      }
     }
   },
-  "partita_attiva": "Alto Garda (16/12/2026)",
+  "partita_attiva": "Pozzolengo (19/12/2026)",
   "pesi_xg": {
     "area": 0.18,
     "fuori": 0.05,
