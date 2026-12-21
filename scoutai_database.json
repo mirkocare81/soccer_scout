@@ -2211,12 +2211,12 @@
       },
       "dati_prestazione": {},
       "xg_dati": {
-        "compilato": false,
+        "compilato": true,
         "nd": false,
-        "tiri_area": 0,
-        "tiri_fuori": 0,
+        "tiri_area": 2,
+        "tiri_fuori": 4,
         "rigori": 0,
-        "gol_fatti": null
+        "gol_fatti": 0
       }
     }
   },
