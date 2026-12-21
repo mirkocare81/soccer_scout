@@ -2226,7 +2226,7 @@
           "gestione_palla": "Altalenante",
           "gol_fatti": 0,
           "assist": 0,
-          "errori_gravi": 0,
+          "errori_gravi": 1,
           "ammonito": false,
           "espulso": false
         },
@@ -2351,8 +2351,8 @@
         },
         "Nicolò Scuri": {
           "ruolo_campo": "CC",
-          "minuti": 0,
-          "impatto_partita": "Ordinato",
+          "minuti": 10,
+          "impatto_partita": "Positivo",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
           "assist": 0,
@@ -2362,7 +2362,7 @@
         },
         "Alessandro Grande": {
           "ruolo_campo": "CC",
-          "minuti": 0,
+          "minuti": 25,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
@@ -2373,7 +2373,7 @@
         },
         "Matteo Lauro": {
           "ruolo_campo": "AT",
-          "minuti": 0,
+          "minuti": 5,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
@@ -2384,7 +2384,7 @@
         },
         "Daniele Tonni": {
           "ruolo_campo": "AT",
-          "minuti": 0,
+          "minuti": 10,
           "impatto_partita": "Ordinato",
           "gestione_palla": "Pulita",
           "gol_fatti": 0,
